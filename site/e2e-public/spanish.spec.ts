@@ -18,13 +18,13 @@ test('Spanish language switch retains reading level, query and anchor', async ({
   await page.goto('en/fundamentals/mitochondrial-genetic-bottleneck/?x=1#advanced')
   await expect(page.locator('.fd-levels')).toHaveAttribute('data-level', 'essentials')
   await page.getByRole('button', { name: 'Advanced', exact: true }).click()
-  await expect(page.getByRole('link', { name: 'Español', exact: true })).toHaveAttribute('href', /\/es\/fundamentals\/mitochondrial-genetic-bottleneck\/\?x=1#advanced$/)
+  await expect(page.getByRole('link', { name: 'Español', exact: true })).toHaveAttribute('href', /\/es\/fundamentals\/mitochondrial-genetic-bottleneck\/\?x=1&level=advanced#advanced$/)
   await page.getByRole('link', { name: 'Español', exact: true }).click()
   await expect(page.locator('.fd-advanced')).toBeVisible()
   await expect(page.locator('.fd-essentials')).toBeHidden()
   await expect(page.locator('h1')).toHaveText('El cuello de botella genético mitocondrial')
   await page.getByRole('link', { name: 'Русский', exact: true }).click()
-  await expect(page).toHaveURL(/\/ru\/fundamentals\/mitochondrial-genetic-bottleneck\/\?x=1#advanced$/)
+  await expect(page).toHaveURL(/\/ru\/fundamentals\/mitochondrial-genetic-bottleneck\/\?x=1&level=advanced#advanced$/)
 })
 
 test('Spanish plots use translated controls and decimal commas', async ({ page }) => {
@@ -45,8 +45,9 @@ test('Spanish plots use translated controls and decimal commas', async ({ page }
   await expect(page.locator('[data-testid="p-eupl"]')).toContainText(es.model.scenarioNote)
   await page.goto('es/science/embryo-concordance/')
   await expect(page.locator('.badge.observed')).toContainText(es.badge.observed)
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.getByText('Tabla de datos', { exact: false }).click()
-  await page.locator('table.data tbody tr', { hasText: 'Tofilo_6' }).click()
+  await page.locator('table.data tbody tr', { hasText: 'Tofilo_6' }).locator('td').first().click()
   // Current published UI reports the corrected values directly in the detail.
   for (const value of ['11,3 %', '11,7 %', '2,2 p. p.']) await expect(page.locator('.detail')).toContainText(value)
   await expect(page.locator('.detail')).toContainText('doi:10.1007/s10815-026-04012-y')
@@ -56,9 +57,9 @@ test('Spanish patient page preserves uncertainty and the distinction between the
   await page.goto('es/patients/')
   await expect(page.locator('h1')).toHaveText(es.patients.title)
   await expect(page.locator('main')).toContainText('reduce el riesgo de transmitir una enfermedad mitocondrial, pero no lo elimina')
-  await expect(page.locator('main')).toContainText('No existe un porcentaje de heteroplasmia «seguro» universal')
+  await expect(page.locator('main')).toContainText('No existe un porcentaje seguro para todos los casos')
   await expect(page.locator('main')).toContainText('una o varias células en un único momento')
-  await expect(page.locator('main')).toContainText('no establece un «0 %»')
+  await expect(page.locator('main')).toContainText('El resultado no demuestra que esa proporción sea cero.')
 })
 
 test('Spanish static content and language links work without JavaScript', async ({ browser }) => {

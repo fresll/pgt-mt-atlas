@@ -145,9 +145,10 @@ def _fig4(atlas, embryo):
 
 def test_tofilo_corrections_follow_esm2_with_provenance(atlas):
     e6 = _fig4(atlas, 'Tofilo_6')
-    assert (e6['icm']['value'], e6['icm']['value_source']) == (11.3, 11.4)
+    assert e6['icm_plus']['fraction_source'] == 'icm'
+    assert (e6['icm_plus']['value'], e6['icm_plus']['value_source']) == (11.3, 11.4)
     assert (e6['remaining_te']['value'], e6['remaining_te']['value_source']) == (11.7, 11.9)
-    assert e6['icm']['corrections'] == ['corr-tofilo2026-e6-icm']
+    assert e6['icm_plus']['corrections'] == ['corr-tofilo2026-e6-icm']
     for emb, value in (('Tofilo_3', 13.5), ('Tofilo_4', 90.0)):
         f = _fig4(atlas, emb)
         assert 'remaining_te' not in f
@@ -312,3 +313,36 @@ def test_round2_censored_deltas_are_not_exported_as_exact_zero(atlas):
     both_nd = [p for p in records if p['delta_qualifier'] == 'both_not_detected']
     assert len(both_nd) == 16 and all(p['delta_pp'] is None for p in both_nd)
     assert all(p['delta_pp'] is not None for p in records if p['delta_qualifier'] in ('lower_bound', 'upper_bound', 'exact'))
+
+
+def test_paired_evidence_materials_and_export_qualifiers(atlas):
+    from collections import Counter
+    tables = b.normalized_tables(b.load_publications(), atlas['fig3'], atlas['fig4'], atlas['cleavage'], atlas['fig5'], b.Vocab())
+    ec = [r for r in tables['measurement'] if r['measurement_id'].startswith('EC-')]
+    cl = [r for r in tables['measurement'] if r['measurement_id'].startswith('CL-')]
+    assert (len(ec), len(cl)) == (91, 44)
+    assert all(r['source_locator'] and r['doi'] for r in ec + cl)
+    assert Counter(r['sample_type'] for r in ec) == {
+        'te_biopsy': 40, 'icm': 16, 'icm_plus': 4, 'combined_te_icm': 2, 'remaining_te': 4,
+        'residual_cells': 21, 'residual_embryo': 4,
+    }
+    assert len([r for r in ec if r.get('replicates_pct')]) == 11
+    treff = [r for r in ec if 'treff' in r['measurement_id']]
+    assert len(treff) == 12 and all('Table 2' in r['source_locator'] for r in treff)
+    assert len([r for r in cl if r['value_pct'] is None and r['qualifier'] == 'not_detected' and r['lod_pct'] == 2]) == 6
+    assert atlas['stats']['fig4']['n_cleavage_quantitative'] == 19
+    records = {r['pair_id']: r for r in tables['offspring_measurement']}
+    assert all(r['embryo_locator'] and r['outcome_locator'] and r['source_locator'] for r in records.values())
+    assert len(records['C2']['review_dois'].split(';')) == 2
+    assert records['C12b']['tissue'] == 'fetal_placental_mean'
+    assert records['C13']['embryo_raw'].startswith('<5%')
+    for row in records.values():
+        if row['qualifier'] == 'not_detected':
+            assert row['value_pct'] is None
+        if row['embryo_qualifier'] == 'not_detected':
+            assert row['embryo_value_pct'] is None
+    for letter in 'efgh':
+        row = records['C5' + letter]
+        assert row['embryo_publication'] == 'treff2012' and 'Table 1' in row['embryo_locator']
+        assert row['publication_id'] == 'mitalipov2014' and 'Table S1' in row['outcome_locator']
+    assert [records[k]['delta_pp'] for k in ('C5b', 'C14b')] == [-12, -1.8]

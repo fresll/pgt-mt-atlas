@@ -1,0 +1,20 @@
+# Heindryckx et al., 2014, doi:10.1016/j.mito.2014.08.005, Table 1, p. 14.
+# Numeric entries in table order, excluding NR. The authors' mean remains the
+# primary observation. The TE-only mean is a sensitivity analysis, not a new row.
+# Table 1 identifies CF in six embryos, whereas section 3.2 mentions five.
+heindryckx2014:
+  HL-heindryckx2014-002: {embryo: 1, te: [42.8, 42.4, 41.2, 41.3, 35.4, 38.2], cf: [40.7]}
+  HL-heindryckx2014-003: {embryo: 2, te: [36.5, 23.7, 27.7, 28.1, 23.2], cf: [31.6, 26.6]}
+  HL-heindryckx2014-006: {embryo: 5, te: [65.5, 60.7, 56.4], cf: [65.2]}
+  HL-heindryckx2014-008: {embryo: 7, te: [31.1, 29.4, 28.8, 21.8, 33.3, 25.8], cf: [24.3]}
+  HL-heindryckx2014-009: {embryo: 8, te: [8.8], cf: [7.9]}
+  HL-heindryckx2014-011: {embryo: 10, te: [7.8], cf: [14.8]}
+
+# Spath et al., 2021, doi:10.1016/j.fertnstert.2021.01.026, pp. 1522–1523,
+# 1526–1527 and Supplemental Table 3. Status refers to the tested maternal
+# specimens only. Do not assign indistinguishable ND rows to A or B by order.
+spath2021:
+  A: {variant: 'm.8993T>G', maternal_status: detected}
+  B: {variant: 'm.8993T>G', maternal_status: not_detected}
+  C: {variant: 'm.10191T>C', maternal_status: not_detected}
+  D: {variant: 'm.3243A>G', maternal_status: detected}

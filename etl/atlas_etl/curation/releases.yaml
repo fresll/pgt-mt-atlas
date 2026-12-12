@@ -37,3 +37,7 @@ changes:
     kind: identifiers
     ru: Введены стабильные идентификаторы записей (HL-, EC-, CL-); прежние идентификаторы по строке xlsx сохранены как алиасы.
     en: Stable record identifiers introduced (HL-, EC-, CL-); former row-based identifiers are kept as aliases.
+  - date: '2026-12-12'
+    kind: annotation
+    ru: Уточнены типы проб и ссылки на первоисточники. Результаты «не выявлено» отделены от числовых значений. Для анализа биоптатов трофэктодермы рассчитаны отдельные средние без цитоплазматических фрагментов.
+    en: Sample types and source locations were revised. Non-detections are distinguished from numerical results. Separate means for trophectoderm biopsies exclude cytoplasmic fragments.

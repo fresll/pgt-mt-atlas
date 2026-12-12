@@ -10,7 +10,7 @@ const es: FundamentalsContent = {
       "essentials": [
         {
           "t": "h",
-          "x": "El genoma de las mitocondrias"
+          "x": "Un segundo genoma en muchas de nuestras células"
         },
         {
           "t": "p",
@@ -26,7 +26,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Una célula no contiene dos copias de ADNmt, sino cientos o miles, y su número varía según el tipo celular: desde unas pocas decenas en un espermatozoide hasta cientos de miles o más de un millón en un ovocito maduro. Un estudio encontró una media de aproximadamente 1,2 millones de moléculas en ovocitos de tres donantes sanas [@xie2026; @floros2018]. El número de copias de ADNmt varía según el tejido, el estadio de desarrollo y, en parte, el contexto genético nuclear [@gupta2023]."
+          "x": "El número de copias de ADNmt varía según el tipo de célula y puede superar el millón en un ovocito maduro. Los ovocitos de tres donantes sanas contenían una media de unos 1,2 millones de moléculas [@floros2018]. El número de copias de ADNmt varía según el tejido, el estadio de desarrollo y, en parte, el contexto genético nuclear [@gupta2023]."
         },
         {
           "t": "h",
@@ -34,7 +34,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "En los seres humanos, el ADNmt se transmite por el ovocito a través de la línea materna [@chinnery2000; @xie2026]. Esto tiene consecuencias sencillas pero importantes. Un hombre portador de una variante patogénica del ADNmt no la transmite a sus hijos. Una mujer portadora puede transmitirla a todos sus hijos, independientemente de su sexo, pero solo sus hijas la transmiten a la siguiente generación [@mavraki2023]."
+          "x": "En los seres humanos, el ADNmt se transmite por el ovocito a través de la línea materna [@chinnery2000; @xie2026]. Esto tiene consecuencias sencillas pero importantes. Un hombre portador de una variante patogénica del ADNmt no la transmite a sus hijos. Tanto los hijos como las hijas pueden heredar la variante de su madre. Solo las hijas que la heredan pueden transmitirla a su vez a sus descendientes [@mavraki2023]."
         },
         {
           "t": "h",
@@ -46,7 +46,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "La mayoría de las variantes patogénicas evaluadas mediante PGT-mt se encuentran en estado heteroplásmico: en una misma célula, incluidos los ovocitos, coexisten copias con y sin la variante. Un hijo puede heredar copias de ADNmt con y sin la variante. Los desenlaces van desde la ausencia de enfermedad hasta una enfermedad grave, según la variante y su nivel de heteroplasmia [@chinnery2000]."
+          "x": "La mayoría de las variantes patogénicas evaluadas mediante el PGT-mt se encuentran en estado heteroplásmico: en una misma célula, incluidos los ovocitos, coexisten copias con y sin la variante. Un hijo puede heredar copias de ADNmt con y sin la variante. Los desenlaces van desde la ausencia de enfermedad hasta una enfermedad grave, según la variante y su nivel de heteroplasmia [@chinnery2000]."
         },
         {
           "t": "h",
@@ -65,11 +65,11 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Las enfermedades mitocondriales pueden manifestarse de formas muy diferentes y a distintas edades. En ocasiones, las mutaciones del ADNmt no causan síntomas clínicos [@gorman2016]. Las variantes patogénicas del ADNmt, a menudo en niveles bajos, aparecen en aproximadamente 1 de cada 200 personas, mientras que las enfermedades del ADNmt afectan a alrededor de 1 de cada 5000–10 000 [@xie2026]. En la mayoría de los portadores, el nivel está por debajo del umbral de manifestaciones clínicas (capítulo 2). La estimación de aproximadamente 1 de cada 5000 adultos incluye tanto a personas afectadas como a portadores en riesgo de enfermedad del ADNmt [@gorman2015]. Una mutación del ADNmt puede aparecer por primera vez o heredarse de la madre. Para una mutación de nueva aparición, el riesgo de recurrencia suele ser bajo, aunque no puede excluirse por completo su presencia en otros ovocitos [@smeets2023]."
+          "x": "Las enfermedades mitocondriales pueden manifestarse de formas muy diferentes y a distintas edades. En ocasiones, las mutaciones del ADNmt no causan síntomas clínicos [@gorman2016]. En un estudio de sangre de cordón umbilical, alrededor de uno de cada 200 recién nacidos presentaba una de las diez variantes patogénicas del ADNmt analizadas [@elliott2008]. En otro estudio, en el noreste de Inglaterra, alrededor de uno de cada 5000 adultos tenía una enfermedad asociada al ADNmt o era portador de una variante que le confería riesgo de desarrollarla [@gorman2015]. Una mutación del ADNmt puede aparecer por primera vez o heredarse de la madre. Para una mutación de nueva aparición, el riesgo de recurrencia suele ser bajo, aunque no puede excluirse por completo su presencia en otros ovocitos [@smeets2023]."
         },
         {
           "t": "key",
-          "x": "PGT-mt mide la proporción de ADNmt con una mutación en una pequeña muestra de biopsia del embrión. Esta proporción se utiliza como medida cuantitativa al elegir un embrión para transferir; se explica en Fundamentos de PGT-mt."
+          "x": "El PGT-mt mide la proporción de ADNmt con una mutación en una pequeña muestra de biopsia del embrión. Esta proporción se utiliza como medida cuantitativa al elegir un embrión para transferir; se explica en Fundamentos de PGT-mt."
         }
       ],
       "advanced": [
@@ -91,7 +91,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "El número de copias de ADNmt difiere entre tejidos e individuos y se relaciona con la variación del genoma nuclear: un análisis poblacional identificó loci nucleares asociados tanto al número de copias como a la heteroplasmia [@gupta2023]. Floros y colaboradores encontraron una media de 1,22×10⁶ moléculas de ADNmt en ovocitos de tres donantes sanas y un número aproximadamente 1000 veces menor en células germinales primordiales de embriones humanos en el estadio Carnegie CS12 (mediana de 1425, media de 1446 copias por célula); el número de mitocondrias apenas cambió, lo que corresponde a unas cinco moléculas por orgánulo [@floros2018]. Se ha descrito una reducción similar del número de copias en la línea germinal de ratones, bovinos y peces cebra, por lo que está conservada evolutivamente [@xie2026]. En el embrión temprano, la replicación del ADNmt está en gran medida suprimida hasta el estadio de blastocisto, de modo que las moléculas existentes se reparten entre un número creciente de células [@rubens2025; @facucho2009]."
+          "x": "El número de copias de ADNmt difiere entre tejidos e individuos y se relaciona con la variación del genoma nuclear: un análisis poblacional identificó loci nucleares asociados tanto al número de copias como a la heteroplasmia [@gupta2023]. Floros y colaboradores encontraron una media de 1,22×10⁶ moléculas de ADNmt en ovocitos de tres donantes sanas y un número aproximadamente 1000 veces menor en células germinales primordiales de embriones humanos en el estadio Carnegie CS12 (mediana de 1425, media de 1446 copias por célula) [@floros2018]. Los autores no observaron cambios en el número de mitocondrias por célula germinal primordial entre los estadios CS12 y CS20–21. Estimaron unas cinco moléculas de ADNmt por mitocondria en estas células [@floros2018]. Se ha descrito una reducción similar del número de copias en la línea germinal de ratones, bovinos y peces cebra, por lo que está conservada evolutivamente [@xie2026]. En el embrión temprano, la replicación del ADNmt está en gran medida suprimida hasta el estadio de blastocisto, de modo que las moléculas existentes se reparten entre un número creciente de células [@rubens2025; @facucho2009]."
         },
         {
           "t": "p",
@@ -114,7 +114,7 @@ const es: FundamentalsContent = {
           "items": [
             [
               "Nivel de heteroplasmia",
-              "Proporción de moléculas que llevan la variante entre todas las moléculas de ADNmt en esa posición de la muestra analizada. Es un promedio de todas las células de la muestra: en una biopsia multicelular se agrupan células con niveles diferentes."
+              "El nivel de heteroplasmia es la proporción de copias de ADNmt de la muestra que presentan la variante estudiada. Si se analizan varias células en conjunto, la contribución de cada una depende del número de copias de ADNmt que contiene."
             ],
             [
               "Homoplasmia",
@@ -137,15 +137,15 @@ const es: FundamentalsContent = {
         {
           "t": "ul",
           "items": [
-            "**Tipo de variante.** Las variantes patogénicas del ADNmt suelen ser heteroplásmicas, aunque también existe homoplasmia. PGT-mt es aplicable a la heteroplasmia: si todos los ovocitos contienen la misma proporción de la variante, no hay un embrión con un nivel de heteroplasmia inferior que pueda seleccionarse y se consideran otras opciones reproductivas [@smeets2023; @castelluccio2025].",
-            "**Origen.** La probabilidad de que la enfermedad recurra en hijos posteriores depende directamente del origen de la mutación: si la variante apareció de novo, el riesgo para futuros hermanos es bajo, aunque no puede excluirse por completo su presencia en otros ovocitos maternos. Si se heredó de la madre, el riesgo de recurrencia es considerable, pero impredecible para un embarazo concreto debido al cuello de botella (capítulo 3) [@smeets2023]. Por ello, antes de hablar de PGT-mt, deben estudiarse los tejidos de la madre y, cuando sea posible, los de otros familiares por línea materna [@mavraki2023].",
+            "**Tipo de variante.** Las variantes patogénicas del ADNmt suelen ser heteroplásmicas, aunque también existe homoplasmia. El PGT-mt es aplicable a la heteroplasmia: si todos los ovocitos contienen la misma proporción de la variante, no hay un embrión con un nivel de heteroplasmia inferior que pueda seleccionarse y se consideran otras opciones reproductivas [@smeets2023; @castelluccio2025].",
+            "**Origen.** La probabilidad de que la enfermedad recurra en hijos posteriores depende directamente del origen de la mutación: si la variante apareció de novo, el riesgo para futuros hermanos es bajo, aunque no puede excluirse por completo su presencia en otros ovocitos maternos. Si se heredó de la madre, el riesgo de recurrencia es considerable, pero impredecible para un embarazo concreto debido al cuello de botella (capítulo 3) [@smeets2023]. Por ello, antes de hablar del PGT-mt, deben estudiarse los tejidos de la madre y, cuando sea posible, los de otros familiares por línea materna [@mavraki2023].",
             "**Penetrancia incompleta y expresividad variable.** Una misma variante causa síndromes diferentes en distintos portadores: desde síntomas aislados hasta enfermedad multisistémica grave; la gravedad depende de la carga mutacional en tejidos concretos. Por ejemplo, para m.8993T>G el cuadro clínico varía según el nivel de heteroplasmia [@gorman2016; @burr2024; @xie2026].",
             "**Genes nucleares.** Las enfermedades mitocondriales causadas por genes nucleares siguen una herencia mendeliana; para ellas se utiliza PGT-M, no PGT-mt [@smeets2023]."
           ]
         },
         {
           "t": "key",
-          "x": "PGT-mt se aplica cuando se ha identificado una variante patogénica concreta del ADNmt en estado heteroplásmico en la mujer que considera un embarazo, preferiblemente en varios tejidos."
+          "x": "El PGT-mt se aplica cuando se ha identificado una variante patogénica concreta del ADNmt en estado heteroplásmico en la mujer que considera un embarazo, preferiblemente en varios tejidos."
         }
       ],
       "widgets": [
@@ -176,7 +176,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "El nivel de heteroplasmia es el porcentaje de moléculas de ADNmt con una variante en una posición dada, en una muestra concreta y medido mediante un método determinado. Las tres precisiones importan. En una misma persona, los valores en sangre, orina, células bucales y músculo pueden diferir [@stewart2015; @burr2024], y distintos métodos pueden producir resultados diferentes para un mismo tejido [@treff2012; @mitalipov2014]."
+          "x": "El nivel de heteroplasmia es el porcentaje de moléculas de ADNmt de una muestra que presentan la variante estudiada en una posición concreta. Para interpretar el resultado hay que saber qué variante se estudió, en qué muestra y con qué método. En una misma persona, los valores en sangre, orina, células bucales y músculo pueden diferir [@stewart2015; @burr2024], y distintos métodos pueden producir resultados diferentes para un mismo tejido [@treff2012; @mitalipov2014]."
         },
         {
           "t": "h",
@@ -184,7 +184,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Cuando las células se dividen, las moléculas de ADNmt se reparten de forma desigual entre las células hijas y los distintos tipos celulares pueden seleccionarlas a favor o en contra de manera diferente. Por ello, los niveles de heteroplasmia de distintos tejidos pueden divergir con el tiempo: es la **segregación somática**. Para m.3243A>G, la heteroplasmia de las células sanguíneas disminuye exponencialmente con la edad, lo que no ocurre, por ejemplo, en el músculo esquelético [@burr2024]. En el estudio de Okazaki y colaboradores, la heteroplasmia de m.3243A>G fue mayor en orina que en sangre en los 80 pares de muestras analizados. La mediana de la diferencia fue de 44,6 puntos porcentuales [@okazaki2026]. El nivel de la sangre materna no determina el nivel de sus ovocitos."
+          "x": "Durante la división celular, las moléculas de ADNmt pueden repartirse de forma desigual entre las células hijas. Según el tipo celular, la selección puede favorecer o desfavorecer la persistencia de una variante. Por ello, los niveles de heteroplasmia de distintos tejidos pueden divergir con el tiempo: es la **segregación somática**. Para m.3243A>G, la heteroplasmia de las células sanguíneas disminuye exponencialmente con la edad, lo que no ocurre, por ejemplo, en el músculo esquelético [@burr2024]. En el estudio de Okazaki y colaboradores, la heteroplasmia de m.3243A>G fue mayor en orina que en sangre en los 80 pares de muestras analizados. La mediana de la diferencia fue de 44,6 puntos porcentuales [@okazaki2026]. El nivel de heteroplasmia medido en la sangre de la madre no permite predecir el de cada uno de sus ovocitos."
         },
         {
           "t": "h",
@@ -225,7 +225,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Los números que aparecen en la literatura sobre PGT-mt —por ejemplo, el 18 % y el 30 %— responden a preguntas distintas y proceden de datos diferentes [@hellebrekers2012; @hyslop2025]. Ninguno garantiza que un niño vaya a estar sano y ninguno puede aplicarse automáticamente a todas las variantes. El capítulo 6 examina estos valores de referencia en detalle."
+          "x": "Los números que aparecen en la literatura sobre el PGT-mt —por ejemplo, el 18 % y el 30 %— responden a preguntas distintas y proceden de datos diferentes [@hellebrekers2012; @hyslop2025]. Ninguno garantiza que un niño vaya a estar sano y ninguno puede aplicarse automáticamente a todas las variantes. El capítulo 6 examina estos valores de referencia en detalle."
         },
         {
           "t": "key",
@@ -247,7 +247,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "La replicación del ADNmt no está vinculada al ciclo celular y, durante la división, el ADNmt se distribuye al azar entre las células hijas. Como resultado, la proporción de ADNmt mutante puede aumentar o disminuir por segregación aleatoria en las generaciones celulares posteriores [@chinnery2000; @stewart2015; @mavraki2023]. Además actúa una selección específica del tipo celular: los tejidos de renovación rápida y las células posmitóticas se comportan de manera diferente, lo que ayuda a explicar la especificidad tisular de las enfermedades del ADNmt [@burr2024]. Para m.3243A>G, la heteroplasmia sanguínea disminuye exponencialmente con la edad, mientras que en el músculo esquelético no lo hace [@burr2024]. Okazaki y colaboradores analizaron muestras de 164 pacientes y familiares mediante PCR digital en gotas. En portadores de m.3243A>G, la mediana de heteroplasmia fue del 20,9 % en sangre y del 76,6 % en orina. Con un umbral exploratorio del 10 %, en 24 de los 94 pares de muestras del conjunto de variantes estudiadas, el nivel en sangre quedó por debajo del umbral y el nivel en orina lo alcanzó o superó. Para m.8993T>G, el nivel también fue alto en sangre [@okazaki2026]. En los datos de GTEx de 47 tejidos de 947 donantes, el 39 % de las variantes distintas del ADNmt se detectó en un solo tejido de un mismo donante. Los autores estimaron que la mayoría de las variantes heteroplásmicas de este conjunto surgió después de la diferenciación de los tejidos [@fisher2026]. El mosaicismo entre células puede surgir bastante pronto en el desarrollo embrionario. Para algunas variantes se han demostrado diferencias de ADNmt entre blastómeros individuales ya en el día 3, y esta diversidad puede persistir después [@mertens2022]."
+          "x": "La replicación del ADNmt no está vinculada al ciclo celular y, durante la división, el ADNmt se distribuye al azar entre las células hijas. Como resultado, la proporción de ADNmt mutante puede aumentar o disminuir por segregación aleatoria en las generaciones celulares posteriores [@chinnery2000; @stewart2015; @mavraki2023]. Además actúa una selección específica del tipo celular: los tejidos de renovación rápida y las células posmitóticas se comportan de manera diferente, lo que ayuda a explicar la especificidad tisular de las enfermedades del ADNmt [@burr2024]. Para m.3243A>G, la heteroplasmia sanguínea disminuye exponencialmente con la edad, mientras que en el músculo esquelético no lo hace [@burr2024]. Okazaki y colaboradores analizaron muestras de 164 pacientes y familiares mediante PCR digital en gotas. En portadores de m.3243A>G, la mediana de heteroplasmia fue del 20,9 % en sangre y del 76,6 % en orina [@okazaki2026]. Con un umbral exploratorio del 10 %, en 24 de los 94 pares de muestras del conjunto de variantes estudiadas, el nivel en sangre quedó por debajo del umbral y el nivel en orina lo alcanzó o superó. Para m.8993T>G, el nivel también fue alto en sangre [@okazaki2026]. En los datos de GTEx de 47 tejidos de 947 donantes, el 39 % de las variantes distintas del ADNmt se detectó en un solo tejido de un mismo donante. Los autores estimaron que la mayoría de las variantes heteroplásmicas de este conjunto surgió después de la diferenciación de los tejidos [@fisher2026]. El mosaicismo entre células puede surgir bastante pronto en el desarrollo embrionario. Para algunas variantes se han demostrado diferencias de ADNmt entre blastómeros individuales ya en el día 3, y esta diversidad puede persistir después [@mertens2022]."
         },
         {
           "t": "h",
@@ -259,7 +259,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "La especificidad de cada variante también se aprecia en los datos clínicos. A partir de datos familiares de 137 genealogías, Hellebrekers y colaboradores calcularon que un nivel de mutación en músculo del 18 % o menos corresponde a una probabilidad de al menos el 95 % de permanecer sin afectación; para m.3243A>G, esta probabilidad fue significativamente inferior (p < 0,001) [@hellebrekers2012]. Ji y colaboradores estimaron umbrales sintomáticos por separado para distintas variantes [@ji2023]. En la línea germinal, distintas mutaciones del ADNmt pueden producir distintos números de embriones que cumplan los criterios de transferencia: las portadoras de m.3243A>G no presentaron ovocitos ni embriones con cargas muy elevadas, mientras que los valores de m.8993T>G fueron predominantemente extremos y, en datos genealógicos, los niveles de la descendencia fueron más frecuentemente superiores a los maternos [@otten2018]."
+          "x": "La especificidad de cada variante también se aprecia en los datos clínicos. A partir de datos familiares de 137 genealogías, Hellebrekers y colaboradores calcularon que un nivel de mutación en músculo del 18 % o menos corresponde a una probabilidad de al menos el 95 % de permanecer sin afectación; para m.3243A>G, esta probabilidad fue significativamente inferior (p < 0,001) [@hellebrekers2012]. Ji y colaboradores estimaron umbrales sintomáticos por separado para distintas variantes [@ji2023]. En la serie de Otten y colaboradores, entre las cinco portadoras de m.3243A>G hubo menos muestras de lo esperado con niveles altos de heteroplasmia [@otten2018]. En otra serie se observaron niveles superiores al 90 % en embriones [@treff2012]."
         },
         {
           "t": "h",
@@ -271,7 +271,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "El error analítico puede ser de una magnitud comparable a las diferencias que se interpretan. Tajima y colaboradores describieron un error de −5 a +6 puntos porcentuales para su método [@tajima2007]. Incluso las muestras del mismo músculo pueden dar resultados distintos. En biopsias musculares post mortem de 4 pacientes con m.3243A>G, analizadas mediante pirosecuenciación, las diferencias de hasta 8,2 puntos porcentuales entre muestras del mismo músculo se situaron dentro de la variabilidad esperada. Los autores propusieron considerar relevantes las diferencias superiores a ese valor para este método y tipo de muestra [@bernardinogomes2025]. Un caso publicado ilustrativo se refiere a m.3243A>G: tras la transferencia de un blastocisto con una heteroplasmia del 12 %, el nivel en células bucales del niño fue del 15 % al mes; un laboratorio comercial informó de menos del 10 % en sangre a los 5 y 12 meses; un nuevo análisis mediante ARMS-qPCR a las 6 semanas y los 18 meses dio un 47 % y un 46 % en sangre, y un 52 % y un 42 % en orina [@treff2012; @mitalipov2014]. Estos datos aparecieron en la respuesta de Mitalipov y colaboradores a Steffann y colaboradores [@mitalipov2014; @steffann2014]. Las muestras se obtuvieron a distintas edades y se analizaron mediante métodos diferentes, por lo que la discrepancia no puede atribuirse únicamente al método."
+          "x": "El error analítico puede ser de una magnitud comparable a las diferencias que se interpretan. Tajima y colaboradores describieron un error de −5 a +6 puntos porcentuales para su método [@tajima2007]. Incluso las muestras del mismo músculo pueden dar resultados distintos. En biopsias musculares post mortem de 4 pacientes con m.3243A>G, analizadas mediante pirosecuenciación, las diferencias de hasta 8,2 puntos porcentuales entre muestras del mismo músculo se situaron dentro de la variabilidad esperada. Los autores propusieron considerar relevantes las diferencias superiores a ese valor para este método y tipo de muestra [@bernardinogomes2025]. Un caso publicado ilustrativo se refiere a m.3243A>G: tras la transferencia de un blastocisto con una heteroplasmia del 12 %, el nivel en células bucales del niño fue del 15 % al mes; un laboratorio comercial informó de menos del 10 % en sangre a los 5 y 12 meses [@treff2012]; un nuevo análisis mediante ARMS-qPCR a las 6 semanas y los 18 meses dio un 47 % y un 46 % en sangre, y un 52 % y un 42 % en orina [@mitalipov2014]. Estos datos aparecieron en la respuesta de Mitalipov y colaboradores a Steffann y colaboradores [@mitalipov2014; @steffann2014]. Las muestras se obtuvieron a distintas edades y se analizaron mediante métodos diferentes, por lo que la discrepancia no puede atribuirse únicamente al método."
         },
         {
           "t": "key",
@@ -285,7 +285,7 @@ const es: FundamentalsContent = {
         {
           "to": "science/embryo-concordance/",
           "label": "Dentro de un mismo embrión",
-          "text": "Concordancia de los niveles de heteroplasmia entre muestras de un embrión. La banda gris de ±5 p. p. es una referencia ilustrativa, no una estimación validada de la incertidumbre analítica."
+          "text": "Heteroplasmia en distintas partes de un mismo embrión. La banda de ±5 puntos porcentuales sirve de guía visual."
         },
         {
           "to": "science/embryo-to-offspring/",
@@ -303,7 +303,7 @@ const es: FundamentalsContent = {
       "slug": "mitochondrial-genetic-bottleneck",
       "title": "El cuello de botella genético mitocondrial",
       "short": "Por qué difieren los ovocitos de una misma mujer: deriva, replicación y selección",
-      "lead": "En una mujer portadora de una variante del ADNmt en estado heteroplásmico, los niveles de heteroplasmia pueden variar ampliamente entre sus ovocitos, desde niveles muy bajos hasta casi la homoplasmia. Esta variabilidad se atribuye al cuello de botella genético mitocondrial y hace posible PGT-mt.",
+      "lead": "En una mujer portadora de una variante del ADNmt en estado heteroplásmico, los niveles de heteroplasmia pueden variar ampliamente entre sus ovocitos, desde niveles muy bajos hasta casi la homoplasmia. Esta variabilidad se atribuye al cuello de botella genético mitocondrial y hace posible el PGT-mt.",
       "essentials": [
         {
           "t": "h",
@@ -311,7 +311,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "En una portadora de m.3243A>G de 30 años con un 35 % de heteroplasmia sanguínea, la carga mutacional osciló entre el 9 % y el 90 % en los ovocitos, y entre el 7 % y el 91 % en los embriones [@treff2012]. Este ejemplo muestra que el nivel de heteroplasmia puede diferir considerablemente entre los ovocitos de una misma portadora. El nivel de un ovocito individual no puede predecirse únicamente a partir de una medición en los tejidos somáticos de la madre [@smeets2023]."
+          "x": "Treff y colaboradores describieron el caso de una mujer de 30 años con un nivel de heteroplasmia del 35 % para m.3243A>G. Según el resumen del artículo, el nivel osciló entre el 9 % y el 90 % aproximadamente en los ovocitos y entre el 7 % y el 91 % en los embriones [@treff2012]. Este ejemplo muestra que el nivel de heteroplasmia puede diferir considerablemente entre los ovocitos de una misma portadora. El nivel de un ovocito individual no puede predecirse únicamente a partir de una medición en los tejidos somáticos de la madre [@smeets2023]."
         },
         {
           "t": "h",
@@ -319,7 +319,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "El cuello de botella genético mitocondrial es el proceso por el que, en la línea germinal femenina, la composición de ADNmt de cada ovocito en desarrollo queda determinada por un conjunto de unidades segregantes mucho menor que el número total de moléculas de un ovocito maduro [@stewart2015; @xie2026]. Si se extraen 1000 canicas de una bolsa en la que el 30 % son rojas, la proporción de rojas será casi con seguridad cercana al 30 %. Si se extraen 10, podría ser del 0 % o del 60 %. Lo mismo ocurre con el ADNmt: cuanto menor es el tamaño efectivo del conjunto, mayores son los cambios aleatorios de heteroplasmia entre ovocitos."
+          "x": "Durante el desarrollo de los ovocitos, un número reducido de unidades de segregación determina la composición del ADNmt de cada uno de ellos. El número efectivo de estas unidades es muy inferior al número de moléculas de ADNmt de un ovocito maduro. Este fenómeno se conoce como cuello de botella mitocondrial [@stewart2015; @xie2026]. Si se extraen 1000 canicas de una bolsa en la que el 30 % son rojas, la proporción de rojas será casi con seguridad cercana al 30 %. Si se extraen 10, podría ser del 0 % o del 60 %. Lo mismo ocurre con el ADNmt: cuanto menor es el tamaño efectivo del conjunto, mayores son los cambios aleatorios de heteroplasmia entre ovocitos."
         },
         {
           "t": "h",
@@ -388,8 +388,8 @@ const es: FundamentalsContent = {
             "**Ovocitos humanos.** La secuenciación dúplex del ADNmt de ovocitos individuales no encontró un aumento de nuevas mutaciones con la edad y apuntó a selección purificadora dependiente de la frecuencia [@arbeithuber2025]; una prepublicación que reanaliza los mismos datos llega a una conclusión diferente: la selección positiva predomina en promedio, para mutaciones de la región de control no codificante y, según los autores, incluso para mutaciones codificantes [@franco2026].",
             "**Distintas ventanas de selección.** En ratón, la eliminación de ADNmt defectuoso está vinculada a distintos estadios de desarrollo según la mutación concreta. La selección puede comenzar después de los estadios de célula germinal primordial y ovocito (m.3875delC), durante la maduración folicular (m.2820G>A, m.12918G>A), en el estadio de folículo secundario (m.3177G>A) o durante la embriogénesis temprana mediante mitofagia (m.5019A>G). Todavía no está claro qué parte de estas diferencias refleja biología real y qué parte refleja los métodos de investigación utilizados [@xie2026].",
             "**Niveles de actuación de la selección.** Se han descrito mecanismos a nivel de células (atresia folicular), orgánulos (fisión mitocondrial, mitofagia) y moléculas (replicación preferencial); la mayoría de los datos procede de ratones, Drosophila y nematodos [@xie2026].",
-            "**Datos poblacionales.** Las variantes patogénicas del ADNmt con niveles bajos de heteroplasmia aparecen en aproximadamente 1 de cada 200 personas, mientras que las enfermedades del ADNmt afectan a alrededor de 1 de cada 5000–10 000; esta discrepancia apunta a selección contra la transmisión de variantes perjudiciales. Los datos humanos son menos consistentes que los de ratón: las grandes deleciones rara vez se heredan; en un estudio amplio de pares madre–hijo, las mutaciones de genes de ARNr se transmitieron a la descendencia con menor frecuencia de la esperada, mientras que las variantes de la región del bucle D se heredaron de forma neutra o con ventaja [@xie2026].",
-            "**Especificidad de cada variante en portadoras.** Para m.3243A>G, los datos se describieron mejor mediante una distribución de Kimura truncada en el 76,5 % (sin cargas elevadas); para m.8993T>G, los valores fueron predominantemente extremos y, en los datos genealógicos, los niveles de la descendencia fueron más frecuentemente superiores a los maternos; para m.14487T>C no se encontraron indicios de selección [@otten2018]."
+            "**Datos poblacionales.** Los niveles bajos de heteroplasmia, la penetrancia incompleta y las diferencias en la detección pueden explicar en parte que se detecten más variantes patogénicas del ADNmt que casos de enfermedad [@elliott2008; @gorman2015]. La selección durante la transmisión se investiga en parejas de madres e hijos. En un estudio de este tipo, las variantes de genes del ARNr se transmitieron con menos frecuencia de la esperada y las de la región del bucle D mostraron una transmisión neutra o preferente [@xie2026].",
+            "**Diferencias entre variantes.** En una serie de 160 muestras de siete portadoras, el punto de truncamiento de la distribución de Kimura para m.3243A>G se estimó en el 76,5 %. En el análisis embriológico participaron una portadora de m.8993T>G y otra de m.14487T>C [@otten2018]. Es un parámetro del modelo estimado para esta muestra. En otra serie se observaron niveles de m.3243A>G superiores al 90 % [@treff2012]."
           ]
         },
         {
@@ -398,7 +398,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "El nivel de heteroplasmia somática de una madre no permite predecir el de un ovocito concreto. En el estudio de Spath y colaboradores, las mujeres con heteroplasmia somática detectable presentaron una mayor proporción de embriones con la variante, pero también produjeron embriones sin una variante detectable; m.8993T>G mostró una segregación sesgada [@spath2021]. Hellebrekers y colaboradores señalaron que la mayoría de las portadoras de variantes puntuales tendrá algunos ovocitos con cargas inferiores al valor de referencia del 18 % [@hellebrekers2012]. También puede haber diferencias considerables entre hijos de la misma madre. En una familia se detectó un 0,1 % de m.3243A>G en sangre de la madre a los 78 años, justo en el límite de detección del método Invader. Su hija con MELAS tenía un 20 % en sangre, y los autores comunicaron un 4 % para la hermana mayor [@kobayashi2026]. La heteroplasmia de m.3243A>G en sangre disminuye con la edad [@burr2024], por lo que la diferencia entre la madre y sus hijas no puede atribuirse por completo al cuello de botella. Este caso muestra que la madre puede transmitir la variante incluso si su nivel en sangre es muy bajo."
+          "x": "El nivel de heteroplasmia somática de una madre no permite predecir el de un ovocito concreto. En el estudio de Spath y colaboradores, las mujeres con heteroplasmia somática detectable presentaron una mayor proporción de embriones con la variante, pero también produjeron embriones sin una variante detectable; m.8993T>G mostró una segregación sesgada [@spath2021]. Hellebrekers y colaboradores señalaron que la mayoría de las portadoras de variantes puntuales tendrá algunos ovocitos con cargas inferiores al valor de referencia del 18 % [@hellebrekers2012]. También puede haber diferencias considerables entre hijos de la misma madre. En una familia se detectó un 0,1 % de m.3243A>G en sangre de la madre a los 78 años, justo en el límite de detección del método Invader. Su hija con MELAS tenía un 20 % en sangre, y los autores comunicaron un 4 % para la hermana mayor [@kobayashi2026]. La heteroplasmia de m.3243A>G en sangre disminuye con la edad [@burr2024], por lo que la diferencia entre la madre y sus hijas no puede atribuirse por completo al cuello de botella. El nivel muy bajo de heteroplasmia en sangre medido a los 78 años no excluye que la madre hubiera transmitido la variante a sus hijos décadas antes."
         },
         {
           "t": "h",
@@ -410,12 +410,12 @@ const es: FundamentalsContent = {
         },
         {
           "t": "h",
-          "x": "Implicaciones para PGT-mt"
+          "x": "Implicaciones para el PGT-mt"
         },
         {
           "t": "ul",
           "items": [
-            "La viabilidad de PGT-mt depende de la dispersión de la heteroplasmia entre los embriones de una paciente concreta, no del promedio de una variante patogénica específica del ADNmt.",
+            "La viabilidad del PGT-mt depende de la dispersión de la heteroplasmia entre los embriones de una paciente concreta, no del promedio de una variante patogénica específica del ADNmt.",
             "Los modelos matemáticos estiman riesgos y posibilidades de éxito antes de un ciclo de tratamiento utilizando la heteroplasmia materna como entrada; el modelo se desarrolló a partir de datos genealógicos [@ji2023]; estas estimaciones se basan en supuestos sobre el tamaño del cuello de botella y los umbrales.",
             "En el programa de Newcastle, cinco pacientes sometidas a PGT no obtuvieron ningún embrión con heteroplasmia inferior al 30 % [@hyslop2025]. Esta observación muestra que el PGT-mt no siempre produce un embrión que cumpla el criterio elegido."
           ]
@@ -445,7 +445,7 @@ const es: FundamentalsContent = {
       "slug": "embryo-development-and-biopsy",
       "title": "Desarrollo embrionario y biopsia",
       "short": "Estadios preimplantacionales, biopsia de blastómeros y del trofoectodermo, representatividad de la biopsia",
-      "lead": "PGT-mt analiza células obtenidas mediante biopsia embrionaria. La interpretación del resultado depende del estadio de desarrollo del embrión, del lugar de la biopsia y de hasta qué punto la heteroplasmia de la muestra refleja la del resto del embrión.",
+      "lead": "El PGT-mt analiza células obtenidas mediante biopsia embrionaria. La interpretación del resultado depende del estadio de desarrollo del embrión, del lugar de la biopsia y de hasta qué punto la heteroplasmia de la muestra refleja la del resto del embrión.",
       "essentials": [
         {
           "t": "h",
@@ -453,7 +453,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Después de la fecundación, el embrión pasa por varias etapas de desarrollo. En los programas de test preimplantacional, la fecundación suele realizarse mediante inyección intracitoplasmática de espermatozoides (ICSI), en la que se inyecta un único espermatozoide en el ovocito [@hyslop2025]. El día 1 es un cigoto; los días 2–3, un embrión en segmentación de varias células (blastómeros); el día 4, una mórula compactada; los días 5–6, un blastocisto [@rubens2025]. El esquema «Estadios preimplantacionales» inferior muestra esta secuencia y los momentos en los que se realiza la biopsia."
+          "x": "Después de la fecundación, el embrión pasa por varias etapas de desarrollo. En los programas de test preimplantacional, la fecundación suele realizarse mediante inyección intracitoplasmática de espermatozoides (ICSI), en la que se inyecta un único espermatozoide en el ovocito [@hyslop2025]. El día 1, el embrión se encuentra en la fase de cigoto. Durante los días 2 y 3 se divide en células llamadas blastómeros. Hacia el día 4 suele alcanzar la fase de mórula compacta y, hacia los días 5 o 6, la de blastocisto [@rubens2025]. El esquema «Estadios preimplantacionales» inferior muestra esta secuencia y los momentos en los que se realiza la biopsia."
         },
         {
           "t": "p",
@@ -468,11 +468,11 @@ const es: FundamentalsContent = {
           "items": [
             [
               "Biopsia de blastómero (día 3)",
-              "Se toma uno (a veces dos) de los blastómeros de un embrión de seis a ocho células. El programa de Newcastle utiliza este enfoque, por ejemplo [@hyslop2025]; el uso de un solo blastómero fue respaldado por un estudio de embriones de portadoras de m.3243A>G [@sallevelt2017a]."
+              "Se toma uno (a veces dos) de los blastómeros de un embrión de seis a ocho células. El programa de Newcastle utiliza este enfoque, por ejemplo [@hyslop2025]. Para m.3243A>G, con un valor de corte del 15 %, se observó un posible falso negativo entre 294 blastómeros de 73 embriones de nueve portadoras [@sallevelt2017a]."
             ],
             [
               "Biopsia del trofoectodermo (días 5–6)",
-              "Se toman varias células del TE del blastocisto sin tocar la ICM. La misma muestra puede utilizarse para PGT-A [@spath2021; @hu2026]. La biopsia del TE se ha convertido en el enfoque predominante en el test preimplantacional en general; en PGT-mt, algunos centros siguen analizando un único blastómero del día 3 [@hyslop2025]."
+              "Se toman varias células del TE del blastocisto sin tocar la ICM. La misma muestra puede utilizarse para PGT-A [@spath2021; @hu2026]. La biopsia del TE se ha convertido en el enfoque predominante en el test preimplantacional en general; en el PGT-mt, algunos centros siguen analizando un único blastómero del día 3 [@hyslop2025]."
             ]
           ]
         },
@@ -531,10 +531,10 @@ const es: FundamentalsContent = {
         {
           "t": "ul",
           "items": [
-            "Treff y colaboradores: para m.3243A>G, el nivel del TE predijo el de la ICM (r² = 0,97) [@treff2012].",
-            "Rubens y colaboradores: 112 embriones con variantes patogénicas y 28 controles; las variantes se distribuyeron uniformemente entre blastómeros del día 4 y entre partes del blastocisto, y los niveles permanecieron estables de la segmentación al blastocisto; sin embargo, en 1 de 8 embriones de control, algunas células TE individuales diferían considerablemente [@rubens2025].",
-            "Tofilo y colaboradores: seis blastocistos de una portadora de m.14487T>C con una distribución bimodal; tras la desvitrificación y la división en partes, los valores del TE restante y de la ICM concordaron estrechamente con los de la biopsia original [@tofilo2026].",
-            "Hu y colaboradores: un blastocisto con un 17,8 % de m.3250T>C en la biopsia se dividió en 16 muestras de 3–5 células; los valores oscilaron entre el 14,7 % y el 21,9 %, con una media del 18,2 %: los resultados de las muestras celulares pequeñas fueron más variables, pero su media concordó con el resultado de la biopsia [@hu2026].",
+            "En seis blastocistos de una portadora de m.3243A>G, la diferencia absoluta entre los niveles medios de heteroplasmia del trofoectodermo y de la masa celular interna osciló entre 0,67 y 6,25 puntos porcentuales (cálculos del Atlas a partir de la tabla 2) [@treff2012].",
+            "Rubens y colaboradores: 112 embriones con variantes patogénicas y 28 controles [@rubens2025]; las variantes se distribuyeron uniformemente entre blastómeros del día 4 y entre partes del blastocisto, y los niveles permanecieron estables de la segmentación al blastocisto; sin embargo, en 1 de 8 embriones de control, algunas células TE individuales diferían considerablemente [@rubens2025].",
+            "Tofilo y colaboradores estudiaron seis blastocistos de una portadora de m.14487T>C. En cuatro analizaron por separado el trofoectodermo restante y la masa celular interna con células adyacentes del trofoectodermo (ICM+). En los otros dos analizaron ambas partes juntas [@tofilo2026].",
+            "Para m.3250T>C, se dividió un blastocisto en 16 muestras de 3 a 5 células. Los niveles oscilaron entre el 14,7 % y el 21,9 %. La media de las 16 muestras de un mismo blastocisto fue del 18,2 %, 0,4 puntos porcentuales por encima del resultado de la biopsia (17,8 %) [@hu2026].",
             "Los enfoques de genoma completo permiten realizar distintas formas de PGT, incluida la evaluación del ADNmt, en una sola biopsia [@janssen2024]."
           ]
         },
@@ -544,7 +544,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "La sección [[Dentro de un mismo embrión|science/embryo-concordance/]] reúne mediciones pareadas de la biopsia del TE, la ICM y el TE restante, así como pares de blastómeros. La dispersión dentro de un embrión suele ser un orden de magnitud menor que entre embriones. Consecuencia práctica: una diferencia de unos pocos puntos porcentuales no cambia la decisión para embriones con valores extremos, pero puede situar un embrión al otro lado del valor de corte elegido si el nivel medido está próximo a él."
+          "x": "La sección [[Dentro de un mismo embrión|science/embryo-concordance/]] compara las biopsias del trofoectodermo con otras partes del mismo blastocisto y presenta mediciones de pares de blastómeros. La composición del material restante depende de las células que se hayan separado. Una pequeña diferencia puede cambiar el orden de los embriones con valores próximos y, cerca del valor de corte, determinar si cumplen el criterio de selección."
         },
         {
           "t": "h",
@@ -560,7 +560,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "La biopsia es un procedimiento invasivo y sus parámetros (estadio, número de células, apertura de la zona pelúcida, cultivo y criopreservación) son definidos y validados por cada clínica y laboratorio. No existe un protocolo universal para PGT-mt; las recomendaciones publicadas se refieren al número mínimo de células del TE para una estimación fiable de la heteroplasmia [@rubens2025] y a la elección entre uno y dos blastómeros [@sallevelt2017a]."
+          "x": "La biopsia es un procedimiento invasivo y sus parámetros (estadio, número de células, apertura de la zona pelúcida, cultivo y criopreservación) son definidos y validados por cada clínica y laboratorio. No existe un protocolo universal para el PGT-mt; las recomendaciones publicadas se refieren al número mínimo de células del TE para una estimación fiable de la heteroplasmia [@rubens2025] y a la elección entre uno y dos blastómeros [@sallevelt2017a]."
         },
         {
           "t": "caution",
@@ -575,7 +575,7 @@ const es: FundamentalsContent = {
         {
           "to": "science/embryo-concordance/",
           "label": "Dentro de un mismo embrión",
-          "text": "Valores emparejados en biopsia TE, ICM y TE restante, y pares de blastómeros: datos observados de variabilidad intraembrionaria."
+          "text": "Mediciones de distintas partes de un mismo blastocisto y de pares de blastómeros."
         },
         {
           "to": "science/cases/",
@@ -592,7 +592,7 @@ const es: FundamentalsContent = {
       "essentials": [
         {
           "t": "p",
-          "x": "PGT-mt comparte métodos de laboratorio con las pruebas genéticas preimplantacionales para enfermedades monogénicas (PGT-M): ambas analizan ADN de una muestra de biopsia embrionaria. Sin embargo, su interpretación difiere. PGT-M determina si un embrión ha heredado una variante de un gen nuclear; PGT-mt evalúa el nivel de heteroplasmia del ADNmt. Por tanto, el resultado de PGT-mt es un porcentaje y los embriones se ordenan según la carga mutante [@smeets2023]."
+          "x": "Tanto en el PGT-mt como en el test genético preimplantacional para enfermedades monogénicas (PGT-M) se analiza el ADN de una biopsia embrionaria. La diferencia está en cómo se interpretan los resultados. PGT-M determina si un embrión ha heredado una variante de un gen nuclear; el PGT-mt evalúa el nivel de heteroplasmia del ADNmt. Por tanto, el resultado del PGT-mt es un porcentaje y los embriones se ordenan según la carga mutante [@smeets2023]."
         },
         {
           "t": "flow",
@@ -664,11 +664,11 @@ const es: FundamentalsContent = {
             ],
             [
               "Control de calidad",
-              "Para comprobar la exactitud del método se utilizan mezclas de ADN preparadas artificialmente con proporciones de ADN de tipo silvestre y mutante definidas con precisión (por ejemplo, 1 %, 5 %, 10 %, etc.). Estas mezclas permiten construir una curva de calibración y evaluar la exactitud con la que el método cuantifica el ADNmt mutante en todo el intervalo de 0–100 % [@mavraki2023]."
+              "La exactitud de la cuantificación del ADNmt se evalúa con muestras en las que se conoce la proporción de la variante [@eshre2020]. Los valores del 1 %, 5 % y 10 % son ejemplos. Unos pocos valores no bastan para demostrar la exactitud en todo el intervalo."
             ],
             [
               "Evaluación conjunta con PGT-A",
-              "Si se realiza PGT-A, se evalúan tanto la carga mutante como la dotación cromosómica del embrión; véase el capítulo 6 [@spath2021; @hanson2021]."
+              "Si se realiza el PGT-A, en la misma muestra pueden evaluarse el nivel de heteroplasmia y el número de cromosomas [@spath2021]. Las implicaciones clínicas se analizan por separado [@hanson2021]. Véase el capítulo 6."
             ],
             [
               "Interpretación y decisión sobre la transferencia",
@@ -692,7 +692,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "El punto de partida es un diagnóstico molecular establecido. La investigación diagnóstica comienza cada vez más con el análisis genómico de ADN de sangre y/o de orina, y se estudia músculo cuando es necesario [@mavraki2023]. Para planificar PGT-mt se necesitan la descripción exacta de la variante, pruebas de su patogenicidad, los niveles de heteroplasmia en los tejidos accesibles de la portadora y los antecedentes familiares por línea materna.  En el estudio de Okazaki y colaboradores, la heteroplasmia de m.3243A>G solía ser mayor en orina que en sangre. En el conjunto de variantes estudiadas, en 24 de los 94 pares de muestras el nivel en sangre quedó por debajo del umbral exploratorio del 10 %, mientras que en orina lo alcanzó o superó [@okazaki2026]. La madre puede transmitir la variante incluso si su nivel en sangre es muy bajo [@kobayashi2026].En el caso de una variante de significado incierto, la decisión de realizar PGT-mt requiere una justificación especial. En un estudio de variantes raras en genes mitocondriales de ARNt, los marcos de Yarham, Wong y ClinGen dieron resultados distintos. Incluso las pruebas funcionales sólidas obtenidas de fibras musculares individuales fueron insuficientes por sí solas para cambiar las clasificaciones según los criterios de ClinGen [@prosper2026]."
+          "x": "El punto de partida es un diagnóstico molecular establecido. La investigación diagnóstica comienza cada vez más con el análisis genómico de ADN de sangre y/o de orina, y se estudia músculo cuando es necesario [@mavraki2023]. Para planificar el PGT-mt se necesitan la descripción exacta de la variante, pruebas de su patogenicidad, los niveles de heteroplasmia en los tejidos accesibles de la portadora y los antecedentes familiares por línea materna.  En el estudio de Okazaki y colaboradores, la heteroplasmia de m.3243A>G solía ser mayor en orina que en sangre. En el conjunto de variantes estudiadas, en 24 de los 94 pares de muestras el nivel en sangre quedó por debajo del umbral exploratorio del 10 %, mientras que en orina lo alcanzó o superó [@okazaki2026]. El nivel muy bajo de heteroplasmia en sangre medido a los 78 años no excluye que la madre hubiera transmitido la variante a sus hijos décadas antes [@kobayashi2026]. En el caso de una variante de significado incierto, la decisión de realizar el PGT-mt requiere una justificación especial. En un estudio de variantes raras en genes mitocondriales de ARNt, los marcos de Yarham, Wong y ClinGen dieron resultados distintos. Incluso las pruebas funcionales sólidas obtenidas de fibras musculares individuales fueron insuficientes por sí solas para cambiar las clasificaciones según los criterios de ClinGen [@prosper2026]."
         },
         {
           "t": "h",
@@ -700,7 +700,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Las opciones incluyen la concepción natural con diagnóstico prenatal, PGT-mt, ovocitos de donante, donación mitocondrial (transferencia de material nuclear, por ejemplo, el huso del ovocito o los pronúcleos del cigoto) donde esté permitida, y renunciar al vínculo genético [@smeets2023; @castelluccio2025; @steffann2025]. En el programa de Newcastle, la elección entre PGT y donación mitocondrial se basó en la probabilidad prevista de obtener un embrión con heteroplasmia baja [@hyslop2025; @mcfarland2025; @pickett2019]. Los modelos matemáticos pueden estimar los riesgos y las probabilidades de éxito antes de la estimulación ovárica [@ji2023]. Los aspectos éticos de PGT-mt —riesgo residual, elección de un nivel aceptable de heteroplasmia y consentimiento informado— se tratan por separado [@bredenoord2009]."
+          "x": "Las opciones incluyen la concepción natural con diagnóstico prenatal, PGT-mt, ovocitos de donante, donación mitocondrial (transferencia de material nuclear, por ejemplo, el huso del ovocito o los pronúcleos del cigoto) donde esté permitida, y renunciar al vínculo genético [@smeets2023; @castelluccio2025; @steffann2025]. En el programa de Newcastle, la elección entre PGT y donación mitocondrial se basó en la probabilidad prevista de obtener un embrión con heteroplasmia baja [@hyslop2025; @mcfarland2025; @pickett2019]. Los modelos matemáticos pueden estimar los riesgos y las probabilidades de éxito antes de la estimulación ovárica [@ji2023]. Los aspectos éticos del PGT-mt —riesgo residual, elección de un nivel aceptable de heteroplasmia y consentimiento informado— se tratan por separado [@bredenoord2009]."
         },
         {
           "t": "h",
@@ -769,7 +769,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "El laboratorio debe demostrar la linealidad en todo el intervalo de 0–100 % mediante mezclas de composición conocida, establecer los límites de detección y cuantificación, evaluar la reproducibilidad mediante mediciones repetidas y utilizar controles positivos y negativos [@mavraki2023]. En las muestras de pocas células son importantes el control de la contaminación y la pérdida alélica. «Variante no detectada» significa que el ensayo no detectó la variante en las condiciones de la prueba validada; no demuestra que el nivel real de heteroplasmia sea del 0 %."
+          "x": "El laboratorio debe demostrar la linealidad en todo el intervalo de 0–100 % mediante mezclas de composición conocida, establecer los límites de detección y cuantificación, evaluar la reproducibilidad mediante mediciones repetidas y utilizar controles positivos y negativos [@eshre2020]. En las muestras de pocas células son importantes el control de la contaminación y la pérdida alélica. «Variante no detectada» significa que el ensayo no detectó la variante en las condiciones de la prueba validada; no demuestra que el nivel real de heteroplasmia sea del 0 %."
         },
         {
           "t": "h",
@@ -777,7 +777,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Un nivel bajo de heteroplasmia no basta para que un embrión sea apto para la transferencia. En el estudio de Spath y colaboradores, la mitad de los embriones analizados (16 de 33) eran aneuploides [@spath2021]; la tasa de aneuploidía aumenta con la edad de la mujer [@volodyaev2025]. En una cohorte de un solo centro que utilizó secuenciación de nueva generación (NGS), se obtuvieron resultados genéticos de 2906 blastocistos de 719 ciclos de PGT. En el grupo de PGT-M, el 52,3 % de los blastocistos fueron euploides y el 16,5 % presentaron mosaicismo. Se obtuvo al menos un blastocisto euploide en el 84,9 % de los ciclos de PGT-M [@liu2026]. Se evaluó el uso clínico de la NGS para analizar simultáneamente el ADNmt y la aneuploidía [@spath2021] y se planteó como un objetivo importante para las pruebas clínicas [@hanson2021]. La combinación cuantitativa de ambos criterios se muestra en la sección [[Modelo PGT-mt × PGT-A|science/pgt-mt-pgt-a-model/]]."
+          "x": "Un nivel bajo de heteroplasmia no basta para que un embrión sea apto para la transferencia. En el estudio de Spath y colaboradores, la mitad de los embriones analizados (16 de 33) eran aneuploides [@spath2021]; la tasa de aneuploidía aumenta con la edad de la mujer [@volodyaev2025]. En un estudio de un solo centro, Liu y colaboradores obtuvieron resultados de 2906 blastocistos de 719 ciclos de PGT [@liu2026]. En el grupo de PGT-M, 280 de 535 blastocistos (52,3 %) se clasificaron como euploides y 88 de 535 (16,5 %) como mosaicos. En 101 de 119 ciclos (84,9 %) se obtuvo al menos un blastocisto euploide [@liu2026]. Estas frecuencias no estiman la probabilidad de cumplir ambos criterios en las portadoras de variantes del ADNmt. Spath y colaboradores estudiaron la detección simultánea de una variante del ADNmt y de aneuploidías mediante secuenciación de nueva generación (NGS) [@spath2021]. Hanson y Seli analizaron sus implicaciones clínicas [@hanson2021]. La combinación cuantitativa de ambos criterios se muestra en la sección [[Modelo PGT-mt × PGT-A|science/pgt-mt-pgt-a-model/]]."
         },
         {
           "t": "h",
@@ -785,7 +785,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Los embriones se ordenan según la carga mutante; cuando no hay ninguno sin variante detectable, se considera el que presenta la menor carga disponible. El programa elige y justifica de antemano su valor de corte: en Newcastle, por ejemplo, se preferían para la transferencia los embriones con una heteroplasmia inferior al 30 % en un único blastómero del día 3 [@hyslop2025]. La decisión se toma junto con la familia, teniendo en cuenta el riesgo residual (capítulo 6)."
+          "x": "Los embriones se ordenan según el nivel de heteroplasmia medido en la biopsia. Si se detecta la variante en todas las muestras, se valora para la transferencia el embrión con el nivel más bajo. El programa elige y justifica de antemano su valor de corte: en Newcastle, por ejemplo, se preferían para la transferencia los embriones con una heteroplasmia inferior al 30 % en un único blastómero del día 3 [@hyslop2025]. La decisión se toma junto con la familia, teniendo en cuenta el riesgo residual (capítulo 6)."
         },
         {
           "t": "h",
@@ -793,7 +793,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Después de la transferencia se recomienda comentar la posibilidad de un diagnóstico prenatal de confirmación [@rubens2025]. Su interpretación depende de la variante patogénica estudiada, del tejido analizado (vellosidades coriales, amniocitos) y de la edad gestacional. Las vellosidades coriales son menos fiables por la heterogeneidad placentaria; el análisis de amniocitos es fiable a lo largo de la gestación [@steffann2021]. Las mediciones posnatales deben indicar el tejido, la edad del niño y el método; de otro modo, no pueden compararse con el resultado de PGT-mt."
+          "x": "Antes de la transferencia se valoran las opciones de diagnóstico prenatal [@rubens2025]. En una serie retrospectiva de 120 fetos de 80 mujeres, los niveles de heteroplasmia en el líquido amniótico se mantuvieron relativamente estables en las edades gestacionales estudiadas [@steffann2021]. La interpretación depende de la variante del ADNmt, del tipo de muestra y de la edad gestacional [@mavraki2023]. Las mediciones posnatales deben indicar el tejido, la edad del niño y el método; de otro modo, no pueden compararse con el resultado del PGT-mt."
         },
         {
           "t": "caution",
@@ -823,15 +823,15 @@ const es: FundamentalsContent = {
       "slug": "interpretation-and-limitations",
       "title": "Interpretación de los resultados y sus limitaciones",
       "short": "Ordenación de embriones, referencias del 18 % y 30 %, aneuploidía y lagunas en la evidencia",
-      "lead": "PGT-mt reduce el riesgo de transmitir una enfermedad mitocondrial, pero no lo elimina por completo. Interpretar un resultado exige comprender qué se midió, en qué se basan los valores de referencia publicados y qué incertidumbres persisten.",
+      "lead": "El PGT-mt reduce el riesgo de transmitir una enfermedad mitocondrial, pero no lo elimina por completo. Interpretar un resultado exige comprender qué se midió, en qué se basan los valores de referencia publicados y qué incertidumbres persisten.",
       "essentials": [
         {
           "t": "h",
-          "x": "Ordenación, no diagnóstico"
+          "x": "Cómo se establece el orden de prioridad para la transferencia embrionaria"
         },
         {
           "t": "p",
-          "x": "Los embriones con un 5 % y un 80 % pueden portar la misma variante patogénica, pero difieren mucho en su carga mutante y en el riesgo esperado. Por ello, PGT-mt permite ordenar los embriones: entre los disponibles, se elige el de menor heteroplasmia cuando no hay ninguno sin variante patogénica detectable [@smeets2023]. El porcentaje medido describe la muestra de biopsia; no constituye un diagnóstico del futuro niño."
+          "x": "Los embriones con un 5 % y un 80 % pueden portar la misma variante patogénica, pero difieren mucho en su carga mutante y en el riesgo esperado. Si se detecta la variante en todas las muestras, puede valorarse para la transferencia el embrión con el nivel más bajo [@smeets2023]. El porcentaje medido describe la muestra de biopsia; no constituye un diagnóstico del futuro niño."
         },
         {
           "t": "h",
@@ -850,11 +850,11 @@ const es: FundamentalsContent = {
           "items": [
             [
               "18 %",
-              "un valor de referencia calculado: en el músculo de portadores de variantes puntuales patogénicas, una carga mutante ≤18 % correspondía a una probabilidad ≥95 % de permanecer sin manifestaciones; para m.3243A>G, la probabilidad era menor [@hellebrekers2012]."
+              "Para varias variantes puntuales del ADNmt en un estudio de familias, un nivel de heteroplasmia muscular del 18 % o inferior se asoció a una probabilidad estimada de al menos el 95 % de no presentar la enfermedad. Para m.3243A>G la estimación fue menor [@hellebrekers2012]."
             ],
             [
               "30 %",
-              "un criterio operativo del programa de Newcastle: se prefirieron para transferencia los embriones con menos del 30 % [@hyslop2025]."
+              "En el programa de Newcastle se dio preferencia para la transferencia a los embriones con un nivel de heteroplasmia inferior al 30 % [@hyslop2025]."
             ]
           ]
         },
@@ -868,7 +868,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "Si se realiza PGT-A, se selecciona para la transferencia un embrión con heteroplasmia baja y una dotación cromosómica euploide. La tasa de aneuploidía aumenta con la edad de la mujer [@volodyaev2025], por lo que combinar PGT-mt con PGT-A puede ser adecuado a una edad materna más avanzada [@spath2021]."
+          "x": "La frecuencia de aneuploidías aumenta con la edad materna [@volodyaev2025]. El PGT-mt y el PGT-A pueden realizarse en la misma muestra [@spath2021]. La conveniencia de añadir el PGT-A se valora de forma individual según la edad y la situación clínica [@asrm2024]."
         },
         {
           "t": "h",
@@ -930,11 +930,11 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "La experiencia publicada de PGT-mt consiste principalmente en familias individuales, series pequeñas y unos pocos programas especializados [@castelluccio2025; @hyslop2025]. Los ciclos con éxito se publican más que los que no lo tienen, y no hay datos para corregir este sesgo de publicación. Por ello, cada ciclo descrito de forma completa —incluidos los ciclos sin embriones aptos— es valioso para la ciencia."
+          "x": "Los datos publicados sobre el PGT-mt proceden principalmente de estudios de una sola familia, de pequeñas series de casos y de unos pocos programas especializados [@castelluccio2025; @hyslop2025]. Los ciclos con éxito se publican más que los que no lo tienen, y no hay datos para corregir este sesgo de publicación. Por ello, cada ciclo descrito de forma completa —incluidos los ciclos sin embriones aptos— es valioso para la ciencia."
         },
         {
           "t": "key",
-          "x": "PGT-mt ayuda a seleccionar embriones a partir de los niveles de heteroplasmia medidos y de la evidencia específica de cada variante, pero no garantiza de forma absoluta el nacimiento de un niño sano ni establece un umbral universal de heteroplasmia segura."
+          "x": "El PGT-mt ayuda a seleccionar embriones a partir de los niveles de heteroplasmia medidos y de la evidencia específica de cada variante, pero no garantiza de forma absoluta el nacimiento de un niño sano ni establece un umbral universal de heteroplasmia segura."
         }
       ],
       "advanced": [
@@ -944,7 +944,7 @@ const es: FundamentalsContent = {
         },
         {
           "t": "p",
-          "x": "En PGT-M, el objetivo es un embrión sin el genotipo patogénico (o con un único alelo, según el modo de herencia). En PGT-mt se comparan valores cuantitativos de heteroplasmia entre embriones del mismo ciclo. La decisión se toma respecto a los embriones disponibles y al valor de corte elegido. Una diferencia de pocos puntos porcentuales influye en la elección solo cuando el nivel medido está próximo al valor de corte; para valores extremos (0–5 % o carga alta), esa corrección no cambia la decisión."
+          "x": "Los resultados del PGT-M se interpretan según el patrón de herencia. En una enfermedad autosómica recesiva, por ejemplo, un embrión puede ser portador de una variante patogénica en una sola de las dos copias del gen [@eshre2020]. En el PGT-mt se comparan los niveles de heteroplasmia de los embriones de un mismo ciclo. Cerca del valor de corte, la incertidumbre de la medición puede cambiar si un embrión cumple el criterio. También puede alterar el orden de los embriones con valores próximos entre sí, incluso lejos del valor de corte."
         },
         {
           "t": "h",
@@ -966,13 +966,13 @@ const es: FundamentalsContent = {
           "t": "ul",
           "items": [
             "**18 %** es un valor de referencia que Hellebrekers y colaboradores calcularon a partir de la heteroplasmia muscular en una muestra familiar de 137 genealogías, con una probabilidad a priori de presentar la enfermedad de 0,477. La revisión abarcó en total 159 variantes puntuales del ADNmt. A ese nivel, la probabilidad de permanecer sin manifestaciones fue significativamente menor para m.3243A>G [@hellebrekers2012]. Este valor de referencia se utilizó para estimar qué mujeres podrían beneficiarse de la donación mitocondrial [@pickett2019] y para seleccionar embriones en casos individuales [@hu2026].",
-            "**15–30 %**: intervalo del umbral de síntomas para m.3243A>G descrito en la literatura y utilizado en estimaciones mediante modelos [@ji2023].",
-            "**30 %**: criterio operativo de transferencia del programa de Newcastle con biopsia de un blastómero del día 3; es la única de estas referencias con un desenlace clínico publicado de una serie [@hyslop2025]."
+            "**15–30 %** es el intervalo de umbrales de aparición de síntomas para m.3243A>G citado en la bibliografía. Ji y colaboradores no pudieron estimar un umbral fiable a partir de sus datos y adoptaron el 15 % para el modelo [@ji2023].",
+            "**30 %** — en el programa de Newcastle se dio preferencia a los embriones con un nivel de heteroplasmia inferior al 30 % en un único blastómero del día 3. Se registraron 18 nacidos vivos y se dispuso de resultados en sangre de 10 niños [@hyslop2025]."
           ]
         },
         {
           "t": "p",
-          "x": "Un valor de corte utilizado para seleccionar embriones cumple una función distinta de la de un umbral bioquímico o clínico específico de un tejido y puede ser más conservador: se mide una parte en un momento concreto, mientras que lo clínicamente relevante es la carga en todos los tejidos a lo largo de la vida. Ninguna de estas cifras define un umbral seguro para un embrión individual."
+          "x": "Un criterio de selección de embriones y el nivel asociado a manifestaciones de la enfermedad en un tejido responden a preguntas distintas. No se ha establecido una relación universal entre ambos. Ninguno permite hacer un pronóstico individual a partir de una biopsia del trofoectodermo."
         },
         {
           "t": "h",

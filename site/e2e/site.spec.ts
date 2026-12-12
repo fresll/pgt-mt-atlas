@@ -69,14 +69,13 @@ test('heteroplasmy landscape shows reference fractions', async ({ page }) => {
   for (const s of ['0,47 (41/88)', '0,60 (53/88)', '0,21 (6/28)', '0,92 (24/26)', '0,05 (1/20)', '0,56 (5/9)']) expect(text).toContain(s.replace(' ', ''))
 })
 
-// Расхождения Tofilo 2026 с ESM 2 исправлены слоем корректировок; карточка эмбриона больше не выводит список
-// сверки (64f6686). Открытых флагов ⚠ нет, сверка опубликована в verification.csv.
+// Карточка эмбриона показывает исходные значения в отдельном блоке. Сверка опубликована в verification.csv.
 test('embryo concordance: ESM 2 discrepancies are resolved and recorded in verification.csv', async ({ page }) => {
   await page.goto('ru/science/embryo-concordance/')
   await page.locator('summary', { hasText: 'Таблица данных' }).click()
   const row = page.locator('table.data tbody tr', { hasText: 'Tofilo_6' })
   await expect(row).not.toContainText('⚠')
-  await row.click()
+  await row.locator('td').first().click()
   await expect(page.locator('.detail')).toContainText('Tofilo et al., 2026')
   await page.goto('ru/science/data/')
   const href = await page.locator('a[download][href$="data/csv/verification.csv"]').getAttribute('href')
@@ -108,7 +107,7 @@ test('curator page shows the portrait and the homepage keeps the biography link 
 test('an English section address keeps the section', async ({ page }) => {
   await page.goto('en/science/embryo-concordance/')
   await expect(page).toHaveURL(/\/ru\/science\/embryo-concordance\/?$/)
-  await expect(page.locator('h1')).toHaveText('Внутри индивидуальных эмбрионов')
+  await expect(page.locator('h1')).toHaveText('Разные части одного эмбриона')
 })
 
 // Страница куратора сокращена до биографии и избранных публикаций (64f6686).

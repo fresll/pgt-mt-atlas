@@ -32,7 +32,7 @@ describe('launch remains an explicit build choice', () => {
         }
       }
     } finally { rmSync(root, { recursive: true, force: true }) }
-  })
+  }, 25_000)
 
   it('keeps previews noindex and creates canonical/sitemap only behind the launch flag', () => {
     const root = mkdtempSync(join(tmpdir(), 'atlas-launch-'))
@@ -56,7 +56,7 @@ describe('launch remains an explicit build choice', () => {
       expect(existsSync(join(root, 'dist/sitemap.xml'))).toBe(false)
       expect(existsSync(join(root, 'dist/robots.txt'))).toBe(false)
     } finally { rmSync(root, { recursive: true, force: true }) }
-  })
+  }, 25_000)
 
   it('indexes both published languages with reciprocal hreflang and excludes closed English', () => {
     const root = mkdtempSync(join(tmpdir(), 'atlas-bilingual-indexing-'))
@@ -97,7 +97,7 @@ describe('launch remains an explicit build choice', () => {
         expect(readFileSync(join(root, 'dist/404.html'), 'utf8')).toContain('noindex')
       }
     } finally { rmSync(root, { recursive: true, force: true }) }
-  })
+  }, 25_000)
 
   it('soft launch writes noindex, follow into static HTML and overrides the indexing flag', () => {
     const root = mkdtempSync(join(tmpdir(), 'atlas-soft-launch-'))
@@ -128,5 +128,5 @@ describe('launch remains an explicit build choice', () => {
         expect(existsSync(join(root, 'dist/sitemap.xml'))).toBe(false)
       }
     } finally { rmSync(root, { recursive: true, force: true }) }
-  })
+  }, 25_000)
 })

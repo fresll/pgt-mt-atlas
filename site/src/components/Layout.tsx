@@ -7,7 +7,7 @@ import { LangProvider, useT } from '../i18n'
 import { Illustration } from './Sketch'
 import { arabicEnabled, chineseEnabled, englishEnabled } from '../lib/languages'
 
-const ATLAS_UPDATED_ON = '2026-11-09'
+export const ATLAS_UPDATED_ON = '2026-12-12'
 
 type Theme = 'system' | 'light' | 'dark'
 
@@ -255,7 +255,11 @@ function PageScroll() {
         return
       }
       try {
-        document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
+        const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+        if (target && hash.startsWith('#cite-')) {
+          target.focus({ preventScroll: true })
+          target.scrollIntoView({ block: 'center' })
+        } else target?.scrollIntoView()
       } catch {
         // Некорректный якорь не должен мешать открытию страницы.
       }

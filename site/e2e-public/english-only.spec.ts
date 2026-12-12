@@ -8,7 +8,7 @@ const paths = ['', 'patients/', 'about/', 'ilya-mazunin/', 'contribute/', 'scien
   'fundamentals/mitochondrial-genetic-bottleneck/', 'fundamentals/embryo-development-and-biopsy/',
   'fundamentals/how-pgt-mt-works/', 'fundamentals/interpretation-and-limitations/', 'fundamentals/references/']
 
-test('all English pages, expanded tables, 446 details and chart text contain no Cyrillic', async ({ page }) => {
+test('all English pages, expanded tables, 468 details and chart text contain no Cyrillic', async ({ page }) => {
   test.setTimeout(180_000)
   let selections = 0
   for (const path of paths) {
@@ -49,7 +49,7 @@ test('all English pages, expanded tables, 446 details and chart text contain no 
     expect(untranslated, path).toEqual([])
     await expect(page.locator('header .language-switch a[lang=ru]')).toHaveAttribute('title', 'Language: Русский')
   }
-  expect(selections).toBe(446)
+  expect(selections).toBe(468)
 })
 
 test('static English CSV links and downloaded visible rows are English', async ({ page, request }) => {

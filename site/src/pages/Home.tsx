@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { HandRule, Illustration } from '../components/Sketch'
 import { plural } from '../lib/format'
+import { REFS } from '../content/fundamentals/references'
 import { atlas } from '../data/atlas'
 import { useCountWord, useLang, useT } from '../i18n'
 import labels from '../illustrations/labels.json'
@@ -18,9 +19,10 @@ export default function Home() {
     ['embryo-to-offspring/', 'offspring.title', 'offspring.subtitle', false],
     ['pgt-mt-pgt-a-model/', 'model.title', 'model.subtitle', true],
   ]
+  const countICM = (onlyPlus = false) => new Set(atlas.concordance.filter(f => f.fraction === 'icm_plus' || (!onlyPlus && f.fraction === 'icm')).map(f => f.embryo)).size
   const ledger: [number, string][] = [
     [s.fig3.n, t('home.k1')],
-    [s.fig4.n_embryos, t('home.k2', { icm: new Set(atlas.concordance.filter((f) => f.fraction === 'icm').map((f) => f.embryo)).size, word: plural(s.fig4.n_embryos, lang, lang === 'ar' ? ['كيسة أريمية', 'كيسات أريمية', 'كيسة أريمية'] : lang === 'zh-Hans' ? ['个囊胚', '个囊胚', '个囊胚'] : lang === 'ru' ? ['бластоциста', 'бластоцисты', 'бластоцист'] : lang === 'es' ? ['blastocisto', 'blastocistos', 'blastocistos'] : ['blastocyst', 'blastocysts', 'blastocysts']) })],
+    [s.fig4.n_embryos, t('home.k2', { icm: countICM(), icmPlus: countICM(true), word: plural(s.fig4.n_embryos, lang, lang === 'ar' ? ['كيسة أريمية', 'كيسات أريمية', 'كيسة أريمية'] : lang === 'zh-Hans' ? ['个囊胚', '个囊胚', '个囊胚'] : lang === 'ru' ? ['бластоциста', 'бластоцисты', 'бластоцист'] : lang === 'es' ? ['blastocisto', 'blastocistos', 'blastocistos'] : ['blastocyst', 'blastocysts', 'blastocysts']) })],
     [s.fig5.n_pairs, t('home.k3', { children: s.fig5.n_children, ndChildren: s.fig5.n_both_nd_children, word: word(s.fig5.n_pairs, 'comparison') })],
     [atlas.publications.length, t('home.k4', { doi: atlas.publications.filter((p) => p.doi).length, word: plural(atlas.publications.length, lang, lang === 'ar' ? ['منشور', 'منشورات', 'منشورًا'] : lang === 'zh-Hans' ? ['篇文献', '篇文献', '篇文献'] : lang === 'ru' ? ['публикация', 'публикации', 'публикаций'] : lang === 'es' ? ['publicación', 'publicaciones', 'publicaciones'] : ['publication', 'publications', 'publications']) })],
   ]
@@ -71,6 +73,7 @@ export default function Home() {
             <Link to={`/${lang}/fundamentals/`}>{t('home.fundTitle')}</Link>
           </h2>
           <p>{t('home.fundText')}</p>
+          <Link className="sk-link" to={`/${lang}/fundamentals/references/`}>{t('fundamentals.bibliography')} ({REFS.length})</Link>
         </div>
         <div>
           <h2>
@@ -88,10 +91,10 @@ export default function Home() {
         <div>
           <p className="sk-lead">{t('home.lead')}</p>
           <dl className="sk-ledger">
-            {ledger.map(([n, label]) => (
+            {ledger.map(([n, label], index) => (
               <div key={label}>
                 <dt>{n}</dt>
-                <dd>{label}</dd>
+                <dd>{index === 3 ? <Link to={sci + 'sources/'}>{label}</Link> : label}</dd>
               </div>
             ))}
           </dl>

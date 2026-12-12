@@ -130,7 +130,7 @@ test('changing language preserves filters, selection, zoom, pan and reset on eve
         // (notably Offspring after selecting an observation). Mouse coordinates
         // do not scroll automatically, so bring the primary XY surface into view.
         const area = chart.locator('.nsewdrag[data-subplot="xy"]')
-        await area.scrollIntoViewIfNeeded()
+        await area.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }))
         const box = await area.boundingBox()
         expect(box).not.toBeNull()
         if (box) {

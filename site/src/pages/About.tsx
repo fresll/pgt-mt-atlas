@@ -1,11 +1,23 @@
+import { HandRule } from '../components/Sketch'
 import { arabicText } from '../i18n/arabic-text'
 import { chineseText } from '../i18n/chinese-text'
 import { spanishText } from '../i18n/spanish-text'
 import { Link } from 'react-router-dom'
 import { Photo } from '../components/Photo'
 import { useLang, useT } from '../i18n'
-import { PageTitle } from '../components/Layout'
-import { HandRule } from '../components/Sketch'
+import { ATLAS_UPDATED_ON, PageTitle, formatDate } from '../components/Layout'
+import { atlas } from '../data/atlas'
+import { REFS } from '../content/fundamentals/references'
+import { model_version } from '../../public/model-version.json'
+import { SITE_BASE } from '../lib/base'
+
+const info = {
+  ru: ['Для каждой записи указан источник. DOI и PMID приведены при наличии.', 'Версия данных', 'Версия формул', 'Редакция сайта'],
+  en: ['Each record identifies its source. DOI and PMID are included where available.', 'Dataset version', 'Formula version', 'Site revision'],
+  es: ['Cada registro indica su fuente. Se incluyen el DOI y el PMID cuando están disponibles.', 'Versión de los datos', 'Versión de las fórmulas', 'Actualización del sitio'],
+  'zh-Hans': ['每条记录均注明来源。如有 DOI 和 PMID，也会一并列出。', '数据版本', '公式版本', '网站更新日期'],
+  ar: ['يُذكر مصدر كلّ سجلّ، ويُدرج معرّفا DOI وPMID عند توفّرهما.', 'نسخة البيانات', 'نسخة المعادلات', 'تاريخ تحديث الموقع'],
+}
 
 export default function About() {
   const t = useT()
@@ -50,12 +62,20 @@ export default function About() {
 
       <h2>{ru ? 'Принципы' : text('Principles')}</h2>
       <ul>
-        <li>{ru ? 'Источники и научные исследования: у каждого значения указаны публикация, её авторы и DOI.' : text('Attribution of primary research: every value is linked to its publication, its authors and DOI.')}</li>
+        <li>{info[lang][0]}{' '}
+          <Link to={`/${lang}/science/sources/`}>{t('nav.sources')} ({atlas.publications.length})</Link>
+          {' · '}<Link to={`/${lang}/fundamentals/references/`}>{t('fundamentals.bibliography')} ({REFS.length})</Link>
+        </li>
         <li>{ru ? 'Значения проверяются по опубликованным научным источникам перед включением в Атлас.' : text('Values are checked against published scientific sources before inclusion in the Atlas. Discrepancies are documented rather than corrected silently.')}</li>
         <li>{ru ? 'Наблюдаемые данные и модельные расчёты разделены в данных и в интерфейсе.' : text('Observed data and model calculations are distinguished both in the dataset and in the interface.')}</li>
         <li>{ru ? 'Только опубликованные источники: медицинские сведения и неопубликованные материалы автоматически не публикуются.' : text('The current public dataset contains published observations. Unpublished submissions require separate review before inclusion; medical information and unpublished material are never published automatically.')}</li>
       </ul>
 
+      <p className="small">
+        <Link to={`/${lang}/science/data/`}>{info[lang][1]}</Link> <bdi>{atlas.meta.dataset_version}</bdi>
+        {' · '}<a href={SITE_BASE + 'model-version.json'}>{info[lang][2]}</a> <bdi>{model_version}</bdi>
+        {' · '}{info[lang][3]} <time dateTime={ATLAS_UPDATED_ON}>{formatDate(ATLAS_UPDATED_ON, lang)}</time>
+      </p>
       {ru && (
         <>
           <h2>Конфиденциальность и защита данных</h2>

@@ -105,7 +105,7 @@ test('Heteroplasmy Explorer recolours mtDNA molecules with the slider', async ({
   await expect(w).toContainText('75 из 100 молекул мтДНК несут патогенный вариант')
   await w.locator('input[type=range]').fill('0')
   await expect(w).toContainText('гомоплазмия: только мтДНК дикого типа')
-  await expect(w).toContainText('а не модель развития заболевания')
+  await expect(w).toContainText('По этой схеме нельзя предсказать развитие болезни')
 })
 
 test('Bottleneck Simulator is labelled as a model and responds to N and redraw', async ({ page }) => {

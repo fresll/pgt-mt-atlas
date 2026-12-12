@@ -1,4 +1,7 @@
 {
+  "Sample types and source locations were revised. Non-detections are distinguished from numerical results. Separate means for trophectoderm biopsies exclude cytoplasmic fragments.": "本次更新细化了样本类型，并标明数据在原始文献中的位置。未检出变异的结果与定量结果分开列示。单独计算滋养外胚层活检样本的均值时，排除了细胞质碎片。",
+  "TE biopsies and cytoplasmic fragments": "滋养外胚层活检样本和细胞质碎片",
+  "Mean across TE biopsies and cytoplasmic fragments": "滋养外胚层活检样本和细胞质碎片的平均值",
   "initial frozen dataset (first Atlas release)": "初始冻结数据集（图谱首版）",
   "Tofilo et al. 2026: embryo 6 values (ICM, remaining TE) and the fraction category of embryos 3 and 4 follow the published ESM 2 (curation/corrections.yaml). The median range for pathogenic blastocysts was recalculated.": "Tofilo等2026：胚胎6的ICM、剩余TE数值及胚胎3、4的样本类别依据已发表ESM 2（curation/corrections.yaml）。已重新计算致病性变异囊胚的极差中位数。",
   "Stable record identifiers introduced (HL-, EC-, CL-); former row-based identifiers are kept as aliases.": "引入稳定记录标识符（HL-、EC-、CL-）；原基于行的编号保留为别名。",
@@ -578,5 +581,9 @@
   "Samples_Measurements": "样本与测量",
   "Methods": "方法",
   "Clinical_Outcomes": "临床结局",
-  "Table 1, Maternal Pathogenic Variant Heteroplasmy in Infants; PGT": "表1，婴儿中母源致病性变异的异质性水平；PGT"
+  "Table 1, Maternal Pathogenic Variant Heteroplasmy in Infants; PGT": "表1，婴儿中母源致病性变异的异质性水平；PGT",
+  "Embryo remaining after TE biopsy": "滋养外胚层活检后剩余的胚胎",
+  "Cells remaining after sampling (composition varies)": "取样后剩余的细胞（组成不一）",
+  "ICM with adjacent TE cells (ICM+)": "内细胞团及邻近的滋养外胚层细胞（ICM+）",
+  "Mean across five foetal tissues and two placental samples": "五种胎儿组织和两份胎盘样本的平均值"
 }

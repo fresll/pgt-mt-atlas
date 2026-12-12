@@ -2,6 +2,8 @@
 // Порядок блоков и источников — из etl/atlas_etl/curation/rules.yaml (как в Рисунок_3.py::BLOCKS).
 import type { EmbryoObservation } from '../data/atlas'
 
+/** Dedicated ND lane below the numeric scale. This is a display coordinate only. */
+export const ND_LANE = -8
 export interface Column { x: number; variant: string; pub: string; obs: EmbryoObservation[] }
 export interface Block { variant: string; x0: number; x1: number; columns: Column[] }
 export interface PlacedPoint { x: number; y: number; ids: string[]; count: number; derived: boolean; obs: EmbryoObservation }
@@ -34,7 +36,7 @@ export function placeColumn(col: Column, opts: { aggregate: boolean; minAgg?: nu
   const exact = col.obs.filter((o) => o.q !== 'interval' && o.value !== null)
   const counts = new Map<number, EmbryoObservation[]>()
   for (const o of exact) {
-    const v = o.value as number
+    const v = o.q === 'not_detected' ? ND_LANE : o.value as number
     if (!counts.has(v)) counts.set(v, [])
     counts.get(v)!.push(o)
   }

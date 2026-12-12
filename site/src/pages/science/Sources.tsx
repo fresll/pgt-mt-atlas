@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom'
+import { ReviewLinks } from '../../components/EvidenceLink'
+import { pairedCopy } from '../../i18n/paired'
 import { publicationText } from '../../i18n/arabic-text'
 import { sourceText } from '../../i18n/source-text-en'
 import { useState } from 'react'
@@ -25,6 +28,7 @@ export default function Sources() {
     return t(`sources.roles.${r.role}`, { section: r.section })
   }
   const [filter, setFilter] = useState<'all' | 'data' | 'other'>('all')
+  const withData = pubs.filter(p => count(p.id) > 0).length
   const shown = pubs.filter((p) => filter === 'all' || (filter === 'data' ? count(p.id) > 0 : count(p.id) === 0))
   const roleShort = (r: Publication['roles'][number]) =>
     r.role === 'observations' ? t(`sources.sections.${r.section}`) : t(`sources.roleShort.${r.role}`)
@@ -40,8 +44,8 @@ export default function Sources() {
           onChange={setFilter}
           options={[
             { v: 'all', label: `${t('common.all')} (${pubs.length})` },
-            { v: 'data', label: t('sources.filterData') },
-            { v: 'other', label: t('sources.filterOther') },
+            { v: 'data', label: `${t('sources.filterData')} (${withData})` },
+            { v: 'other', label: `${t('sources.filterOther')} (${pubs.length - withData})` },
           ]}
         />
       </div>
@@ -70,9 +74,12 @@ export default function Sources() {
                         <strong>{t('sources.rolesTitle')}:</strong> {p.roles.map(roleText).join('; ')}
                       </p>
                     )}
-                    {p.id !== 'tofilo2026' && p.data_access_note && <p className="small muted">{p.data_access_note[lang]}</p>}
-                    {p.id !== 'tofilo2026' && p.doi_exception && <p className="small muted" lang={lang}>{t('sources.doiException')}: {sourceText(p.doi_exception, lang)}</p>}
-                    {p.id !== 'tofilo2026' && p.supplementary && <p className="small">{t('sources.supplementary')}: {p.supplementary.map((x) => lang === 'ar' ? sourceText(x.label, lang) : x.label).join(', ')}</p>}
+                    {p.data_access_note && <p className="small muted">{p.data_access_note[lang]}</p>}
+                    {p.doi_exception && <p className="small muted" lang={lang}>{t('sources.doiException')}: {sourceText(p.doi_exception, lang)}</p>}
+                    {p.id === 'tajima2007' && <p className="small"><Link to={`/${lang}/fundamentals/embryo-development-and-biopsy/#ref-tajima2007`}>{pairedCopy(lang).tajima} · 3PN</Link></p>}
+                    {atlas.offspring.filter(row => row.pub === p.id && row.reviews.length).map(row =>
+                      <p className="small" key={row.id}><bdi>{row.id}</bdi> · <ReviewLinks reviews={row.reviews} /></p>)}
+                    {p.supplementary && <p className="small">{t('sources.supplementary')}: {p.supplementary.map((x) => lang === 'ar' ? sourceText(x.label, lang) : x.label).join(', ')}</p>}
                   </details>
                 </td>
                 <td data-label={t('sources.colType')}><PubStatus p={p} /></td>
@@ -80,6 +87,7 @@ export default function Sources() {
                 <td data-label={t('sources.colRoles')}>{[...new Set(p.roles.map(roleShort))].join(', ') || '—'}</td>
                 <td className="sources-ids" data-label="DOI / PMID">
                   {p.doi ? <a href={doiUrl(p.doi)} target="_blank" rel="noreferrer">doi:{p.doi}</a> : <span className="muted">{t('common.noDoi')}</span>}
+                  {p.id === 'tofilo2026' && <><br /><a href="https://link.springer.com/article/10.1007/s10815-026-04012-y" target="_blank" rel="noreferrer"><bdi>ESM 1 · Fig. S2 / ESM 2 · Table S2</bdi></a></>}
                   {p.pmid && <><br />PMID <a href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`} target="_blank" rel="noreferrer">{p.pmid}</a></>}
                 </td>
               </tr>

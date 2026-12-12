@@ -1,5 +1,6 @@
 // Типизированный доступ к atlas.json (генерируется etl/atlas_etl/build.py — не редактировать вручную).
 // Правила выборок совпадают с ETL (etl/atlas_etl/curation/rules.yaml).
+import { counted } from '../model/observations'
 import { arabicText } from '../i18n/arabic-text'
 import { chineseText } from '../i18n/chinese-text'
 import raw from './atlas.json'
@@ -52,6 +53,11 @@ export interface Correction {
 
 export interface EmbryoObservation {
   source_locator?: string
+  participant_id?: string
+  maternal_status?: 'detected' | 'not_detected' | 'unresolved'
+  te_only_pct?: number
+  te_values_pct?: number[]
+  cf_values_pct?: number[]
   non_candidate?: string
   carrier_id?: string | null
   /** стабильный идентификатор (не зависит от строки xlsx) */
@@ -81,7 +87,9 @@ export interface FractionObservation {
   pub: string
   variant: string
   cls: 'pathogenic' | 'neutral_polymorphism' | 'uncertain_significance'
-  fraction: 'te_biopsy' | 'icm' | 'remaining_te' | 'combined_te_icm'
+  fraction: 'te_biopsy' | 'icm' | 'icm_plus' | 'remaining_te' | 'residual_embryo' | 'residual_cells' | 'combined_te_icm'
+  source_locator: string
+  replicates_pct?: number[]
   fraction_raw: string
   value: number
   src: SrcRef
@@ -94,6 +102,8 @@ export interface FractionObservation {
 }
 
 export interface CleavagePair {
+  source_locator: string
+  range_qualifier: 'exact' | 'both_not_detected'
   id: string
   legacy_id: string
   embryo: string
@@ -107,7 +117,14 @@ export interface CleavagePair {
 }
 
 export interface OffspringPair {
-  source_locator?: string
+  source_locator: string
+  embryo_publication: string
+  embryo_locator: string
+  outcome_locator: string
+  source_type: 'primary' | 'secondary'
+  reviews: {author: string; year: number; doi: string; locator: string}[]
+  linkage?: 'double_transfer_concordant_category' | 'double_transfer_upper_bound'
+  components_pct?: number[]
   carrier_id?: string
   lod?: number
   emb_lod?: number
@@ -212,7 +229,7 @@ export interface Atlas {
   tajima2007_excluded: { pub: string; excluded_reason: string; items: unknown[] }
   thresholds: Threshold[]
   model: {
-    p_eupl: { age: number; value: number }[]
+    p_eupl: { id: string; value: number }[]
     p_eupl_publication: string
     p_eupl_locator: string | null
     p_eupl_status: 'scenario'
@@ -228,6 +245,8 @@ export interface Atlas {
     /** те же статистики по исходной таблице, до слоя корректировок */
     fig4_source_xlsx: Record<string, number>
     fig5: { n_pairs: number; n_children: number; n_records: number
+    n_quantitative: number
+    n_single_nd: number
     n_low_children: number
     n_concordant_children: number
     n_both_nd_pairs: number
@@ -250,11 +269,8 @@ export function doiUrl(doi: string): string {
   return `https://doi.org/${doi}`
 }
 
-/** Засчитывается ли эмбрион как ≤ границы: интервал — только по верхней границе (середина не импутируется). */
-export function atOrBelow(o: Pick<EmbryoObservation, 'q' | 'value' | 'high'>, threshold: number): boolean {
-  const v = o.q === 'interval' ? o.high : o.value
-  return v !== null && v <= threshold
-}
+/** Reference numerators include ND by convention at 18% and 30% only. */
+export const atOrBelow = counted
 
 export function fractionAtOrBelow(obs: EmbryoObservation[], threshold: number): { k: number; n: number } {
   return { k: obs.filter((o) => atOrBelow(o, threshold)).length, n: obs.length }

@@ -19,7 +19,13 @@ const flat = (v: unknown): string[] => (typeof v === 'string' ? [v] : Array.isAr
 describe('Fundamentals content', () => {
   it('uses the curator-approved terminology without changing citation structure', () => {
     const text = ru.chapters.flatMap(chapterStrings).join('\n') + flat(ruDict).join('\n')
-    expect(text).not.toMatch(/яйцеклет|фракц|бипарент/iu)
+    // Общеупотребительный синоним допустим в двух пояснениях для семей.
+    const donorEgg = ruDict.patientContent.sections[5].items![1]
+    const oocyte = ruDict.patientContent.glossary.items[8][1]
+    expect(donorEgg).toContain('Донорские яйцеклетки.')
+    expect(oocyte).toContain('Ооцит — яйцеклетка.')
+    expect(text.replace(donorEgg, '').replace(oocyte, '')).not.toMatch(/яйцеклет/iu)
+    expect(text).not.toMatch(/фракц|бипарент/iu)
     expect(text).toContain('наследовании от обоих родителей')
     expect(text).toContain('WGA (Whole-genome amplification)')
   })

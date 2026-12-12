@@ -1,4 +1,6 @@
 {
+  "TE biopsies and cytoplasmic fragments": "Biopsias del trofoectodermo y fragmentos citoplasmáticos",
+  "Mean across TE biopsies and cytoplasmic fragments": "Media de las biopsias del trofoectodermo y los fragmentos citoplasmáticos",
   "Ilya Mazunin": "Ilya Mazunin",
   "Doctor of Biological Sciences (DSc), Genetics": "Doctor en Ciencias Biológicas (DSc), Genética",
   "Geneticist, Doctor of Biological Sciences (DSc). For about two decades he has studied human mitochondrial DNA: its diversity, mutations, heteroplasmy and approaches to preventing the transmission of mitochondrial disease.": "Genetista, doctor en Ciencias Biológicas (DSc). Desde hace unas dos décadas estudia el ADN mitocondrial humano: su diversidad, mutaciones, heteroplasmia y los enfoques para prevenir la transmisión de enfermedades mitocondriales.",
@@ -509,5 +511,9 @@
   "pp. 700–701; Supplementary Table SI.": "pp. 700–701; tabla suplementaria SI.",
   "Foetal tissues": "Tejidos fetales",
   "Franco et al., 2026, preprint": "Franco et al., 2026, prepublicación",
-  "bioRxiv (preprint, not peer reviewed)": "bioRxiv (prepublicación, sin revisión por pares)"
+  "bioRxiv (preprint, not peer reviewed)": "bioRxiv (prepublicación, sin revisión por pares)",
+  "Embryo remaining after TE biopsy": "Embrión restante tras la biopsia del TE",
+  "Cells remaining after sampling (composition varies)": "Células restantes tras la toma de muestras (composición variable)",
+  "ICM with adjacent TE cells (ICM+)": "Masa celular interna con células del TE adyacentes (ICM+)",
+  "Mean across five foetal tissues and two placental samples": "Media de cinco tejidos fetales y dos muestras de placenta"
 }

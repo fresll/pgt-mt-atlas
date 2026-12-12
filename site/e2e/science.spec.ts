@@ -79,22 +79,24 @@ test('×n point opens every observation of the group; table and filters stay con
   await expect(page.locator('.detail')).toContainText(single[0])
 })
 
-// Карточка эмбриона и страница «Методы» больше не показывают слой корректировок (64f6686); исходное значение
-// и ссылка на корректировку сохраняются в публикуемом measurement.csv, сверка — в verification.csv.
+// Основные значения и пояснение к исходным пробам сверяются независимо.
 test('Tofilo 2026 corrections follow ESM 2 and keep the source value (A3)', async ({ page }) => {
   await page.goto('ru/science/embryo-concordance/')
   // зависимые статистики пересчитаны из исправленного набора (по исходной таблице было бы 2,1 п.п.)
   await expect(page.locator('article')).toContainText('Медиана размаха: 2,2 п. п. (21 бластоциста с патогенным вариантом)')
   await page.locator('summary', { hasText: 'Таблица данных' }).click()
-  await page.locator('table.data tbody tr', { hasText: 'Tofilo_6' }).click()
+  await page.locator('table.data tbody tr', { hasText: 'Tofilo_6' }).locator('td').first().click()
   const card = page.locator('.detail')
   // на сайте — значения опубликованного ESM 2, у каждого — строка исходной таблицы
   await expect(card.locator('dl')).toContainText('11,3%')
   await expect(card.locator('dl')).toContainText('11,7%')
   await expect(card.locator('dl')).not.toContainText('11,4%')
   await expect(card).toContainText('лист «Рисунок 4», строка 81')
+  await expect(card.locator('[data-corrections]')).toContainText('11,4%')
+  await expect(card.locator('dl')).toContainText('ICM+')
+  await expect(card.locator('dl')).toContainText('Табл. S2')
   // категория части эмбрионов 3 и 4 приведена к ESM 2: объединённая часть ВКМ+ТЭ
-  await page.locator('table.data tbody tr', { hasText: 'Tofilo_3' }).click()
+  await page.locator('table.data tbody tr', { hasText: 'Tofilo_3' }).locator('td').first().click()
   await expect(page.locator('.detail')).toContainText('ВКМ+ТЭ (объединённая часть)')
 
   const measurements = await csvFromDataPage(page, 'measurement')
@@ -126,7 +128,7 @@ test('visible concordance CSV includes the combined ICM+TE column and values', a
   expect(Object.keys(rows[0])).toContain('combined_te_icm')
   expect(rows.find((row) => row.embryo === 'Tofilo_3')).toMatchObject({ combined_te_icm: '13.5', icm: '', remaining_te: '' })
   expect(rows.find((row) => row.embryo === 'Tofilo_4')).toMatchObject({ combined_te_icm: '90', icm: '', remaining_te: '' })
-  expect(rows.find((row) => row.embryo === 'Tofilo_6')).toMatchObject({ combined_te_icm: '', icm: '11.3', remaining_te: '11.7' })
+  expect(rows.find((row) => row.embryo === 'Tofilo_6')).toMatchObject({ combined_te_icm: '', icm: '', icm_plus: '11.3', remaining_te: '11.7' })
 })
 
 // Сравнение с исходной зафиксированной версией 2026-10-10 со страниц снято (64f6686): «Методы» показывают
@@ -134,7 +136,7 @@ test('visible concordance CSV includes the combined ICM+TE column and values', a
 test('dataset size: current counts on Methods and Data; former IDs resolve (B2)', async ({ page }) => {
   await page.goto('ru/science/methods/')
   const counts = page.getByTestId('release-counts')
-  await expect(counts.locator('tbody tr').first()).toContainText('значения гетероплазмии эмбрионов')
+  await expect(counts.locator('tbody tr').first()).toContainText('записи о гетероплазмии у эмбрионов')
   await expect(counts.locator('tbody tr').first()).toContainText('187')
   await expect(counts.locator('tbody tr', { hasText: 'публикации' })).toContainText('22')
   for (const entry of ['ru', 'en']) {
@@ -143,7 +145,7 @@ test('dataset size: current counts on Methods and Data; former IDs resolve (B2)'
     const card = page.locator('.detail')
     await expect(card).toContainText(/HL-hu2026-\d{3}/)
     await expect(card).toContainText('f3-183')
-    await expect(page.locator('[data-release="current"]')).toContainText('В наборе: 187 значений гетероплазмии эмбрионов')
+    await expect(page.locator('[data-release="current"]')).toContainText('В наборе 187 записей о гетероплазмии у эмбрионов')
   }
 })
 

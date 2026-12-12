@@ -101,11 +101,11 @@ thresholds:
     threshold.'
 model:
   p_eupl:
-  - age: 30
+  - id: E70
     value: 0.7
-  - age: 35
+  - id: E50
     value: 0.5
-  - age: 40
+  - id: E30
     value: 0.3
   p_eupl_publication: volodyaev2025
   p_eupl_status: scenario

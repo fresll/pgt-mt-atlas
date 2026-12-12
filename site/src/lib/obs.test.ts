@@ -24,8 +24,11 @@ describe('result wording', () => {
     expect(obsValueText({ q: 'interval', value: null, low: 26, high: 45, lod: null }, 'en', t)).toBe('published interval only: 26–45%')
   })
 
-  it('preserves the existing Russian display convention', () => {
-    expect(pairValueText(0, 'not_detected', null, 'ru', i18n.getFixedT('ru'))).toBe('0% — не выявлено')
+  it('does not call non-detection a measured zero in Russian', () => {
+    expect(pairValueText(0, 'not_detected', null, 'ru', i18n.getFixedT('ru'))).toBe('не выявлено')
+    const row = atlas.offspring.find(p => p.id === 'C13')!
+    expect(pairValueText(row.emb, row.emb_q, row.emb_raw, 'ru', i18n.getFixedT('ru'))).toContain('<5%')
+    expect(obsValueText({ q: 'not_detected', value: 0, low: null, high: null, lod: null }, 'ru', i18n.getFixedT('ru'))).toBe('не выявлено')
   })
 
   it('retains the C13 embryo bound and the authors’ interpretation of the qualitative signal', () => {

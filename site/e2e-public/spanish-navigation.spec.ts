@@ -44,12 +44,15 @@ test('every Spanish internal link and anchor resolves; real page transitions and
     const next = page.locator('article a[href*="/es/"]').filter({ visible: true }).first()
     const candidate = await next.count() ? next : page.locator('nav.primary a[href*="/es/"]').filter({ visible: true }).first()
     const destination = await candidate.getAttribute('href')
+    const originId = await candidate.evaluate(el => el.closest('.fd-ref-used')
+      ? el.closest('li')!.id
+      : el.closest('.fd-cite') ? el.id : '')
     await candidate.click()
     await expect(page).toHaveURL(new URL(destination!, url).href)
     await expect(page.locator('html')).toHaveAttribute('lang', 'es')
     await expect(page.locator('h1').first()).toBeVisible()
     await page.goBack()
-    await expect(page).toHaveURL(url)
+    await expect(page).toHaveURL(originId ? url + '#' + originId : url)
     await page.goForward()
     await expect(page).toHaveURL(new URL(destination!, url).href)
   }

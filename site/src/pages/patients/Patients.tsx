@@ -6,7 +6,6 @@ import { Inline } from '../../content/fundamentals/markup'
 import { Widget } from '../../components/fundamentals/Widgets'
 import { PageTitle } from '../../components/Layout'
 
-// ЧЕРНОВИК пациентского раздела. Публикация — только после проверки медицинским генетиком (вопрос В8).
 // Тексты опираются на данные атласа и первичные публикации и не содержат утверждений сверх них.
 type PatientSection = {
   title: string
@@ -55,8 +54,13 @@ export default function Patients() {
         {c.sections.map((section, i) => (
           <section key={section.title} id={ids[i]}>
             <h2>{section.title}</h2>
-            {section.paragraphs.map((p) => <p key={p}><Inline s={p} lang={lang} /></p>)}
-            {section.items && <ul>{section.items.map((item) => <li key={item}><Inline s={item} lang={lang} /></li>)}</ul>}
+            {section.paragraphs.map((p, index) => (
+              <p key={p}>
+                <Inline s={p} lang={lang} citeScope={`p-${i + 1}-${index + 1}`} bibliography={fd + 'references/'} />
+                {i === 2 && index === 2 && <> <Link to={`/${lang}/science/methods/#methods-4`}>{t('interfaceCopy.Methods.guidesTitle')}</Link></>}
+              </p>
+            ))}
+            {section.items && <ul>{section.items.map((item) => <li key={item}><Inline s={item} lang={lang} bibliography={fd + 'references/'} /></li>)}</ul>}
             {section.closingTitle && <h3>{section.closingTitle}</h3>}
             {section.closing && <p>{section.closing}</p>}
           </section>
@@ -65,7 +69,7 @@ export default function Patients() {
         <Widget id="blastocyst" showReferences={false} />
         <section id="p-glossary">
           <h2>{c.glossary.title}</h2>
-          <dl>{c.glossary.items.map(([term, definition]) => <div key={term}><dt><strong>{term}</strong></dt><dd>{definition}</dd></div>)}</dl>
+          <dl>{c.glossary.items.map(([term, definition]) => <div key={term}><dt><strong>{term}</strong></dt><dd><Inline s={definition} lang={lang} bibliography={fd + 'references/'} /></dd></div>)}</dl>
         </section>
         <section id="p-questions" className="pt-questions">
           <h2>{c.questions.title}</h2>
@@ -73,7 +77,7 @@ export default function Patients() {
           {c.questions.groups.map((group) => (
             <div key={group.title}>
               <h3>{group.title}</h3>
-              <ul>{group.items.map((question) => <li key={question}>{question}</li>)}</ul>
+              <ul>{group.items.map((question) => <li key={question}><Inline s={question} lang={lang} bibliography={fd + 'references/'} /></li>)}</ul>
             </div>
           ))}
           <p>{c.questions.closing}</p>

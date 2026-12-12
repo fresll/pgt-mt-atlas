@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { sourceText } from '../../i18n/source-text-en'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { SectionSelect, useHydrated } from '../../components/Layout'
 import { HandRule } from '../../components/Sketch'
@@ -8,7 +8,7 @@ import { WIDGET_KEYS, Widget } from '../../components/fundamentals/Widgets'
 import type { Lang } from '../../data/atlas'
 import { useLang, useT } from '../../i18n'
 import { FUNDAMENTALS } from '../../content/fundamentals'
-import { Blocks, chapterRefs, citeIds } from '../../content/fundamentals/markup'
+import { Blocks, blockStrings, chapterRefs, citeIds } from '../../content/fundamentals/markup'
 import { REFS, doiHref, refById, type Ref } from '../../content/fundamentals/references'
 import type { WidgetId } from '../../content/fundamentals/types'
 
@@ -151,6 +151,16 @@ export function FundamentalsIndex() {
   )
 }
 
+// Prefer the first textual mention over figures, which can have interactive tabs.
+function chapterTarget(c: typeof FUNDAMENTALS.ru.chapters[number], id: string) {
+  for (const level of ['essentials', 'advanced'] as const) {
+    if (c[level].some(block => blockStrings(block).some(s => citeIds(s).includes(id)))) {
+      return { level, to: c.slug + '/' + (level === 'advanced' ? '?level=advanced' : '') + '#cite-' + id + '-1' }
+    }
+  }
+  return { level: 'figures', to: c.slug + '/#' + c.slug + '-figures' }
+}
+
 function RefItem({ r, chapters }: { r: Ref; chapters?: number[] }) {
   const t = useT()
   const lang = useLang()
@@ -161,18 +171,25 @@ function RefItem({ r, chapters }: { r: Ref; chapters?: number[] }) {
       <a href={doiHref(r.doi)} target="_blank" rel="noreferrer">
         doi:{r.doi}
       </a>
-      {r.pmid && <span className="muted"> · PMID {r.pmid}</span>}{' '}
+      {r.pmid && <span className="muted"> · PMID <a href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`} target="_blank" rel="noreferrer">{r.pmid}</a></span>}{' '}
       {r.verified !== 'pubmed' && <span className={`fd-ref-status ${r.verified}`}>{t(`fundamentals.refStatus.${r.verified}`)}</span>}
       {chapters && chapters.length > 0 && (
         <span className="fd-ref-used">
           {' '}
           · {t('fundamentals.usedIn')}:{' '}
-          {chapters.map((n, k) => (
-            <span key={n}>
-              {k > 0 && ', '}
-              <Link to={`${base(lang)}${list[n].slug}/`}>{n + 1}</Link>
-            </span>
-          ))}
+          {chapters.map((n, k) => {
+            const target = chapterTarget(list[n], r.id)
+            return (
+              <span key={n}>
+                {k > 0 && ', '}
+                <Link to={base(lang) + target.to} onClick={event => {
+                  if (!event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                    window.history.replaceState(window.history.state, '', '#ref-' + r.id)
+                  }
+                }}>{n + 1} · {t('fundamentals.' + target.level)}</Link>
+              </span>
+            )
+          })}
         </span>
       )}
     </li>
@@ -223,33 +240,34 @@ export function ChapterPage({ slug }: { slug: string }) {
   const c = chapters[i]
   const refs = useChapterRefs(lang)[i]
   // до гидратации (и без JavaScript) показаны оба уровня; затем — выбранный
-  const [level, setLevel] = useState<Level | null>(null)
-  useEffect(() => {
-    setLevel('essentials')
-  }, [slug])
+  const { search, hash } = useLocation()
+  const navigate = useNavigate()
+  const params = new URLSearchParams(search)
+  const level: Level | null = useHydrated() ? (params.get('level') === 'advanced' ? 'advanced' : 'essentials') : null
   const choose = (l: Level) => {
-    setLevel(l)
+    if (level === l) return
+    if (l === 'advanced') params.set('level', l)
+    else params.delete('level')
+    // Keep unrelated fragments. A citation in the hidden level would be unreachable.
+    const nextHash = hash.startsWith('#cite-') ? '' : hash
+    navigate({ search: params.toString(), hash: nextHash }, { replace: true })
   }
-  // Список источников свёрнут; переход по ссылке-цитате [Автор, год] раскрывает его.
   const refsRef = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
     const open = () => {
-      if (window.location.hash.startsWith('#ref-') && refsRef.current) {
-        let id: string
-        try {
-          id = decodeURIComponent(window.location.hash.slice(1))
-        } catch {
-          // Некорректный якорь не должен мешать открытию главы.
-          return
-        }
+      if (!window.location.hash.startsWith('#ref-') || !refsRef.current) return
+      let id: string
+      try { id = decodeURIComponent(window.location.hash.slice(1)) } catch { return }
+      const target = document.getElementById(id)
+      if (target && refsRef.current.contains(target)) {
         refsRef.current.open = true
-        document.getElementById(id)?.scrollIntoView()
+        target.scrollIntoView()
       }
     }
     open()
     window.addEventListener('hashchange', open)
     return () => window.removeEventListener('hashchange', open)
-  }, [slug])
+  }, [slug, hash, lang])
   const prev = chapters[i - 1], next = chapters[i + 1]
   return (
     <article className="fd-chapter">
@@ -279,7 +297,7 @@ export function ChapterPage({ slug }: { slug: string }) {
         </section>
         <section className="fd-text fd-advanced" aria-labelledby={`${slug}-advanced`}>
           <h2 className="fd-level-title" id={`${slug}-advanced`}>{t('fundamentals.advanced')}</h2>
-          <Blocks blocks={c.advanced} lang={lang} />
+          <Blocks blocks={c.advanced} lang={lang} preceding={c.essentials} />
         </section>
       </div>
 
@@ -320,11 +338,9 @@ export function ChapterPage({ slug }: { slug: string }) {
             <RefItem key={id} r={refById[id]} />
           ))}
         </ol>
-        {slug !== 'mtdna-and-maternal-inheritance' && (
         <p>
           <Link className="sk-link" to={`${base(lang)}references/`}>{t('fundamentals.bibliography')} →</Link>
         </p>
-        )}
       </details>
 
       <nav className="fd-pager" aria-label={t('fundamentals.chapters')}>

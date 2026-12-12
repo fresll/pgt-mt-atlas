@@ -633,9 +633,14 @@ def derive_stats(fig3, fig4, cleav, fig5, fig6_sheet, rules) -> dict:
                  'median_range_all': statistics.median(rng.values()), 'max_range_pathogenic': max(pat),
                  'share_le5_pathogenic': sum(x <= 5 for x in pat) / len(pat),
                  'share_le5_all': sum(x <= 5 for x in rng.values()) / len(rng),
-                 'n_cleavage': len(cleav), 'median_range_cleavage': statistics.median(c['range'] for c in cleav),
+                 'n_cleavage': len(cleav),
+                 'n_cleavage_quantitative': sum(c['range_qualifier'] == 'exact' for c in cleav),
+                 'median_range_quantitative': statistics.median(c['range'] for c in cleav if c['range_qualifier'] == 'exact'),
+                 'median_range_cleavage': statistics.median(c['range'] for c in cleav),
                  'max_range_cleavage': max(c['range'] for c in cleav)},
         'fig5': {'n_records': len(fig5), 'n_low_children': len(low_children),
+                 'n_quantitative': sum(p['q'] == p['emb_q'] == 'exact' for p in plotted),
+                 'n_single_nd': sum((p['q'] == 'not_detected') != (p['emb_q'] == 'not_detected') for p in plotted),
                  'n_concordant_children': len(low_children - discordant_children),
                  'n_both_nd_pairs': sum(p['q'] == p['emb_q'] == 'not_detected' for p in plotted),
                  'n_both_nd_children': len({p['child'] for p in plotted if p['q'] == p['emb_q'] == 'not_detected'}),
@@ -706,6 +711,95 @@ def current_counts(fig3, fig4, cleav, fig5, used_pubs) -> dict:
 
 # ---------------------------------------------------------------- нормализованные таблицы (CSV)
 
+def annotate_model_inputs(records, embryos):
+    """Add source-specific context after ID assignment, preserving raw values and fingerprints."""
+    sources = load_yaml('curation/scenario_sources.yaml')
+    indexed = {r['id']: r for r in records}
+    for key, samples in sources['heindryckx2014'].items():
+        row = indexed.get(key)
+        te, cf = samples['te'], samples['cf']
+        if (not row or row['pub'] != 'heindryckx2014' or row['sample'] != 'te_biopsy'
+                or str(samples['embryo']) != embryos.get(key) or not te or not cf
+                or abs(sum(te + cf) / len(te + cf) - row['value']) > 0.05000001):
+            raise EtlError(f'{key}: published TE + CF mean or sample mismatch')
+        row.update(sample='te_with_cf', derivation='mean_te_with_cf', te_values_pct=te,
+                   cf_values_pct=cf, te_only_pct=sum(te) / len(te))
+
+    patients = sources['spath2021']
+    for row in records:
+        if row['pub'] != 'spath2021':
+            continue
+        candidates = [p for p, meta in patients.items() if meta['variant'] == row['variant']]
+        sample = embryos.get(row['id'])
+        if candidates == ['A', 'B'] and row['q'] == 'exact' and row['value'] == 88.7:
+            candidates, sample = ['A'], 'A3'
+        if candidates == ['A', 'B'] and row['sample'] == 'multiple_blastomeres':
+            candidates = ['B']
+        if len(candidates) == 1:
+            participant = candidates[0]
+            row['participant_id'] = 'spath2021-' + participant
+            row['maternal_status'] = patients[participant]['maternal_status']
+            locator = 'Supplemental Table 3, patient ' + participant
+            if sample:
+                if not sample.startswith(participant):
+                    raise EtlError(f"{row['id']}: Spath sample mismatch")
+                locator += ', sample ' + sample[1:]
+        else:
+            row['maternal_status'] = 'unresolved'
+            locator = 'Supplemental Table 3, patients A/B (individual assignment unresolved)'
+        row['source_locator'] = locator
+
+
+def annotate_paired_evidence(fig4, cleav, fig5, pubs):
+    """Refine the material and article location, preserving workbook measurements and identifiers."""
+    evidence = load_yaml('curation/paired_evidence.yaml')
+    for f in fig4:
+        article = evidence['blastocysts'][f['pub']]
+        n = int(re.search(r'\d+$', f['embryo'])[0])
+        f['source_locator'] = article['locator'].format(n=n)
+        # Keep the pre-refinement ID for stable joins to previous versions of sample.csv.
+        old = f['fraction']
+        if old in article.get('materials', {}):
+            f['fraction_source'] = old
+            f['legacy_fraction'] = old
+            f['fraction'] = article['materials'][old]
+        repeats = article.get('repeats', {}).get(n, {}).get(old)
+        if repeats:
+            if abs(statistics.mean(repeats) - f['value']) > 1e-8:
+                raise EtlError(f"{f['id']}: published mean does not match the Atlas")
+            f['replicates_pct'] = repeats
+    for c in cleav:
+        n = int(c['embryo'].split('_emb')[-1])
+        c['source_locator'] = evidence['cleavage'][c['pub']].format(n=n)
+        c['range_qualifier'] = 'both_not_detected' if c['b1'] == c['b2'] == 0 else 'exact'
+    by_id = {p['id']: p for p in fig5}
+    for case in evidence['cases']:
+        for index, key in enumerate(case['ids']):
+            p = by_id.pop(key, None)
+            if p is None or p['pub'] != case['publication']:
+                raise EtlError(f'{key}: missing record or publication mismatch')
+            p['embryo_publication'] = case.get('embryo_publication', p['pub'])
+            if p['embryo_publication'] not in pubs.by_id:
+                raise EtlError(f'{key}: unknown embryo publication')
+            if case.get('from_addition'):
+                p['embryo_locator'] = p['outcome_locator'] = p['source']['locator']
+            else:
+                p['embryo_locator'] = case['embryo']
+                p['outcome_locator'] = case['outcomes'][index] if 'outcomes' in case else case['outcome']
+            p['source_locator'] = (p['embryo_locator'] if p['embryo_locator'] == p['outcome_locator'] else
+                                   f"{p['embryo_publication']}: {p['embryo_locator']}. {p['pub']}: {p['outcome_locator']}")
+            p['source_type'] = 'secondary' if case.get('reviews') else 'primary'
+            p['reviews'] = [evidence['reviews'][k] for k in case.get('reviews', [])]
+            if 'linkage' in case:
+                p['linkage'] = case['linkage']
+            if mean := case.get('means', {}).get(key):
+                if p['tissue'] != mean['expected'] or round(statistics.mean(mean['values']), 1) != p['value']:
+                    raise EtlError(f'{key}: check tissues and published mean')
+                p.update(tissue_source=p['tissue'], tissue=mean['tissue'], components_pct=mean['values'])
+    if by_id:
+        raise EtlError(f'No article locator for {sorted(by_id)}')
+
+
 def normalized_tables(pubs, fig3, fig4, cleav, fig5, vocab):
     publication = [{k: p[k] for k in ('id', 'short', 'doi', 'pmid', 'pub_status',
                                       'published_date', 'citation')} for p in pubs.by_id.values()]
@@ -721,10 +815,15 @@ def normalized_tables(pubs, fig3, fig4, cleav, fig5, vocab):
                        'stage': m['stage'], 'stage_raw': m['stage_raw']})
         sid = eid + '-s1'
         sample.append({'sample_id': sid, 'embryo_id': eid, 'sample_type': m['sample'], 'material_raw': m['material_raw']})
-        measurement.append({'measurement_id': m['id'], 'legacy_id': m['legacy_id'], 'sample_id': sid, 'value_pct': m['value'], 'qualifier': m['q'],
+        measurement.append({'measurement_id': m['id'], 'legacy_id': m['legacy_id'], 'sample_id': sid, 'value_pct': None if m['q'] == 'not_detected' else m['value'], 'qualifier': m['q'],
+                            'te_only_pct': m.get('te_only_pct'),
+                            'te_values_pct': json.dumps(m['te_values_pct']) if 'te_values_pct' in m else None,
+                            'cf_values_pct': json.dumps(m['cf_values_pct']) if 'cf_values_pct' in m else None,
+                            'participant_id': m.get('participant_id'), 'maternal_status': m.get('maternal_status'),
                             'value_low_pct': m['low'], 'value_high_pct': m['high'], 'lod_pct': m['lod'],
                             'derivation': m['derivation'], 'note_raw': m['note'],
                             'source_locator': m.get('source_locator'), 'carrier_id': m.get('carrier_id'),
+                            'sample_type': m['sample'], 'doi': pubs.by_id[m['pub']]['doi'],
                             'src_sheet': m['src']['sheet'], 'src_row': m['src']['row']})
         membership.append({'analysis': 'landscape', 'record_id': m['id'], 'included': True, 'exclusion_reason': None})
     seen = set()
@@ -734,12 +833,16 @@ def normalized_tables(pubs, fig3, fig4, cleav, fig5, vocab):
             seen.add(eid)
             embryo.append({'embryo_id': eid, 'publication_id': f['pub'], 'variant_id': f['variant'],
                            'stage': 'blastocyst', 'stage_raw': None})
-        sid = f"{eid}-{f['fraction']}"
+        sid = f"{eid}-{f.get('legacy_fraction', f['fraction'])}"
         sample.append({'sample_id': sid, 'embryo_id': eid, 'sample_type': f['fraction'], 'material_raw': f['fraction_raw']})
         mid = f['id']
         measurement.append({'measurement_id': mid, 'legacy_id': f['legacy_id'], 'sample_id': sid, 'value_pct': f['value'],
                             'qualifier': 'not_detected' if f['value'] == 0 else 'exact', 'value_low_pct': None,
-                            'value_high_pct': None, 'lod_pct': None, 'derivation': 'as_reported_in_dataset',
+                            'value_high_pct': None, 'lod_pct': None,
+                            'derivation': 'mean_of_samples' if 'replicates_pct' in f else 'as_reported_in_dataset',
+                            'replicates_pct': json.dumps(f['replicates_pct']) if 'replicates_pct' in f else None,
+                            'sample_type': f['fraction'], 'source_locator': f['source_locator'],
+                            'doi': pubs.by_id[f['pub']]['doi'],
                             'note_raw': None, 'value_source_pct': f.get('value_source', f['value']),
                             'fraction_source': f.get('fraction_source', f['fraction']),
                             'correction_ids': ';'.join(f.get('corrections', [])) or None,
@@ -753,9 +856,11 @@ def normalized_tables(pubs, fig3, fig4, cleav, fig5, vocab):
             sid = f'{eid}-{k}'
             sample.append({'sample_id': sid, 'embryo_id': eid, 'sample_type': 'single_blastomeres', 'material_raw': k})
             mid = f"{c['id']}-{k}"
-            measurement.append({'measurement_id': mid, 'legacy_id': f"{c['legacy_id']}-{k}", 'sample_id': sid, 'value_pct': c[k],
+            measurement.append({'measurement_id': mid, 'legacy_id': f"{c['legacy_id']}-{k}", 'sample_id': sid, 'value_pct': c[k] or None,
                                 'qualifier': 'not_detected' if c[k] == 0 else 'exact', 'value_low_pct': None,
-                                'value_high_pct': None, 'lod_pct': c['lod'] if c[k] == 0 else None,
+                                'value_high_pct': None, 'lod_pct': c['lod'],
+                                'sample_type': 'single_blastomeres', 'source_locator': c['source_locator'],
+                                'doi': pubs.by_id[c['pub']]['doi'],
                                 'derivation': 'as_reported_in_dataset', 'note_raw': None,
                                 'src_sheet': c['src']['sheet'], 'src_row': c['src']['row']})
             membership.append({'analysis': 'cleavage-concordance', 'record_id': mid, 'included': True, 'exclusion_reason': None})
@@ -763,8 +868,14 @@ def normalized_tables(pubs, fig3, fig4, cleav, fig5, vocab):
     for p in fig5:
         offspring_measurement.append({
             'pair_id': p['id'], 'child_id': p['child'], 'publication_id': p['pub'], 'variant_id': p['variant'],
-            'embryo_value_pct': p['emb'], 'embryo_qualifier': p['emb_q'], 'embryo_raw': p['emb_raw'],
-            'phase': p['phase'], 'tissue': p['tissue'], 'tissue_raw': p['tissue_raw'], 'value_pct': p['value'],
+            'embryo_value_pct': None if p['emb_q'] == 'not_detected' else p['emb'], 'embryo_qualifier': p['emb_q'], 'embryo_raw': p['emb_raw'],
+            'phase': p['phase'], 'tissue': p['tissue'], 'tissue_raw': p['tissue_raw'],
+            'value_pct': None if p['q'] == 'not_detected' else p['value'],
+            'components_pct': json.dumps(p['components_pct']) if 'components_pct' in p else None,
+            'embryo_publication': p['embryo_publication'], 'embryo_locator': p['embryo_locator'],
+            'embryo_doi': pubs.by_id[p['embryo_publication']]['doi'], 'outcome_locator': p['outcome_locator'],
+            'doi': pubs.by_id[p['pub']]['doi'], 'source_type': p['source_type'], 'linkage': p.get('linkage'),
+            'review_dois': ';'.join(r['doi'] for r in p['reviews']), 'in_figure': p['in_figure'],
             'qualifier': p['q'], 'value_raw': p['value_raw'], 'age_raw': p['age'], 'method_raw': p['method'],
             'delta_pp': round(p['value'] - p['emb'], 10) if p['in_figure'] and not (p['q'] == p['emb_q'] == 'not_detected') else None,
             'delta_qualifier': ('both_not_detected' if p['q'] == p['emb_q'] == 'not_detected' else 'lower_bound' if p['q'] == 'not_detected' else 'upper_bound' if p['emb_q'] == 'not_detected' else 'exact') if p['in_figure'] else None,
@@ -809,16 +920,19 @@ def build(allow_new_ids: bool = False) -> dict:
             raise EtlError('Duplicate offspring ID')
         fig5.append(record)
     locators = load_yaml('curation/provenance.yaml')['locators']
-    for record in [*fig3, *fig4, *fig5]:
+    for record in fig3:
         primary = locators.get(record['pub'])
         if primary:
             record['source_locator'] = primary + (('; embryo ' + record['embryo']) if 'embryo' in record else '') + ('; ' + record['source_locator'] if record.get('source_locator') else '')
     registry, new_ids = assign_ids({'fig3': fig3, 'fig4': fig4, 'cleavage': cleav}, load_registry(), allow_new_ids,
                                    dt.date.today().isoformat())
+    annotate_paired_evidence(fig4, cleav, fig5, pubs)
+    embryos = load_yaml('curation/provenance.yaml')['record_embryos']
     for record in fig3:
-        embryo = load_yaml('curation/provenance.yaml')['record_embryos'].get(record['id'])
+        embryo = embryos.get(record['id'])
         if embryo:
             record['source_locator'] += '; embryo / sample: ' + embryo
+    annotate_model_inputs(fig3, embryos)
     table1 = read_table1(wb['Таблица 1'], pubs)
     apply_case_corrections(table1, correction_layer['case_corrections'])
     fig6_sheet = read_fig6_sheet(wb['Рисунок 6'])

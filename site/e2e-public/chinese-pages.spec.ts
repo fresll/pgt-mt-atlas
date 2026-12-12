@@ -73,7 +73,7 @@ test('all 22 Chinese pages and every data detail: language and disclosure audit'
   }
   writeFileSync(info.outputPath('page-audit.json'), JSON.stringify({ audit, selections, errors },null,2))
   expect(errors).toEqual([])
-  expect(selections).toBe(446)
+  expect(selections).toBe(468)
   const bad = (audit as any[]).flatMap(a=>[...a.foreign,...a.cyrillic,...a.details.flatMap((d:any)=>[...d.foreign,...d.cyrillic])])
   expect(bad).toEqual([])
 })

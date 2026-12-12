@@ -36,7 +36,7 @@ const es: Dict = {
   },
   "site": {
     "title": "PGT-mt Atlas",
-    "tagline": "Base de datos abierta de valores publicados de heteroplasmia embrionaria en el test genético preimplantacional de variantes del ADN mitocondrial (PGT-mt). Cada valor está vinculado a su fuente.",
+    "tagline": "El Atlas reúne datos publicados sobre los niveles de heteroplasmia en embriones estudiados mediante el test genético preimplantacional para variantes del ADN mitocondrial (PGT-mt). La base de datos es de acceso abierto. Cada valor está vinculado a su fuente.",
     "curated": "Creador del Atlas y responsable de la curación de sus datos: Ilya Mazunin",
     "preview": "Versión preliminar. El sitio todavía no está publicado; los datos y los textos están pendientes de revisión por el curador.",
     "skip": "Ir al contenido"
@@ -123,7 +123,7 @@ const es: Dict = {
     "downloadVisibleCsv": "Descargar filas visibles (CSV)",
     "close": "Cerrar",
     "selected": "Registro seleccionado",
-    "clickHint": "Seleccione un punto para ver su fuente y la procedencia del valor.",
+    "clickHint": "Seleccione un punto para consultar la fuente del dato y ver cómo se obtuvo.",
     "n": "n",
     "notDetected": "variante no detectada",
     "lod": "límite de detección: {{lod}} %",
@@ -181,7 +181,7 @@ const es: Dict = {
   "home": {
     "lead": "El Atlas presenta niveles de heteroplasmia publicados y explica cómo interpretar estos valores.",
     "k1": "valores de heteroplasmia embrionaria",
-    "k2": "{{word}} en los que una muestra de biopsia se comparó con otras partes del mismo embrión (incluida la masa celular interna en {{icm}})",
+    "k2": "{{word}} con mediciones de la biopsia y de otras partes del embrión. En {{icm}} se analizó la masa celular interna, en {{icmPlus}} de ellos junto con células adyacentes del trofoectodermo",
     "k3": "{{word}} entre muestras embrionarias y muestras de tejidos de {{children}} fetos y niños; en ambas muestras de {{ndChildren}} fetos y niños la variante no fue detectada",
     "sciTitle": "Para especialistas",
     "sciText": "Gráficos interactivos, una tabla de datos con enlaces a las fuentes y una explicación de los métodos y las limitaciones.",
@@ -217,8 +217,8 @@ const es: Dict = {
     "dataLink": "Conjunto completo de datos",
     "sourcesLink": "Fuentes",
     "methodsLink": "Métodos y limitaciones",
-    "dataTitle": "Solo valores publicados",
-    "dataText": "Cada valor del Atlas está vinculado a su fuente primaria. Estas fuentes también sustentan el modelo matemático.",
+    "dataTitle": "Origen de los datos",
+    "dataText": "Cada registro indica la fuente y cómo se obtuvo el valor. Se identifican las medias, los valores extraídos de gráficos y los procedentes de revisiones.",
     "mitoCaption": "Una mitocondria con crestas y moléculas circulares de ADNmt.",
     "curatorBio": "Doctor en Ciencias Biológicas, genetista",
     "biography": "Biografía científica"
@@ -241,7 +241,7 @@ const es: Dict = {
     "showAll": "Mostrar todas las observaciones",
     "groupClick": "seleccione para ver todas las observaciones del grupo",
     "main": "La proporción de embriones con heteroplasmia igual o inferior al 18 % varía mucho entre variantes: {{list}}. Estas proporciones describen series publicadas; no estiman la probabilidad para una familia concreta.",
-    "intervalNote": "Para dos embriones con m.10197G>A solo se publicaron intervalos. Se muestran como barras; no se imputa un punto medio. Un intervalo se incluye en la proporción ≤ al valor de corte únicamente cuando su límite superior es igual o inferior a dicho valor.",
+    "intervalNote": "Para dos embriones con m.10197G>A solo se publicaron intervalos. Se muestran como barras; no se imputa un punto medio. El embrión solo se cuenta en el numerador si el límite superior del intervalo no supera el valor de corte.",
     "guide18": "Estimación del 18 % (músculo; Hellebrekers 2012)",
     "guide30": "Criterio del 30 % (Newcastle)"
   },
@@ -252,7 +252,7 @@ const es: Dict = {
     "lead": "Los paneles A y B muestran los mismos blastocistos (n = {{n}}). El panel C también incluye {{c}} embriones en segmentación de una misma mujer portadora de m.3243A>G (Monnot et al., 2011; dos blastómeros por embrión).",
     "main": "Los niveles de heteroplasmia suelen ser similares entre muestras de un mismo blastocisto. La mediana de la amplitud intraembrionaria es de {{all}} puntos porcentuales, o {{pat}} puntos porcentuales para las variantes patogénicas (máximo de {{max}} puntos porcentuales). En el {{share}} % de los blastocistos con variantes patogénicas, la amplitud es de 5 puntos porcentuales o menos.",
     "a": "A. Muestras de un mismo embrión",
-    "b": "B. Diferencia: muestra analizada − muestra de biopsia clínica",
+    "b": "B. Nivel de heteroplasmia en la parte estudiada menos el de la biopsia del trofoectodermo, en puntos porcentuales. Si hay varias muestras de una misma parte, se muestra la media.",
     "c": "C. Amplitud intraembrionaria (máximo − mínimo)",
     "yA": "Nivel de heteroplasmia, %",
     "yB": "Δ de heteroplasmia, p. p.",
@@ -260,7 +260,7 @@ const es: Dict = {
     "pathogenic": "variantes patogénicas",
     "hv2": "HV2: embriones de control",
     "showHv2": "Mostrar HV2",
-    "band5": "banda gris: ±5 puntos porcentuales; referencia ilustrativa sin una fuente publicada",
+    "band5": "La banda de ±5 puntos porcentuales sirve de guía visual",
     "median": "mediana",
     "cleavage": "Segmentación, 2 blastómeros",
     "blastPat": "Blastocisto, variante patogénica",
@@ -275,9 +275,9 @@ const es: Dict = {
   },
   "offspring": {
     "bothNDPair": "ND → ND",
-    "bothNDChildren": "En {{pairs}} comparaciones pareadas de {{children}} fetos y niños, la variante no fue detectada (ND) en ninguna de las dos muestras. Estos resultados no son mediciones exactas de cero.",
+    "bothNDChildren": "En los {{pairs}} pares de muestras correspondientes a {{children}} fetos y niños, no se detectó la variante en ninguna de las dos muestras de cada par (ND). Este resultado no equivale a un valor medido de cero.",
     "bothND": "Pares ND → ND: {{n}}",
-    "recordSummary": "{{records}} registros, incluidos {{pairs}} pares de muestras de embrión y tejido correspondientes a {{children}} fetos y niños",
+    "recordSummary": "De {{records}} registros, el gráfico incluye {{pairs}} comparaciones de {{children}} fetos y niños",
     "childSummary": "El nivel de heteroplasmia embrionaria fue bajo en {{low}} de los {{all}} fetos y niños. En {{concordant}} de ellos, todos los resultados tisulares fueron bajos o la variante no fue detectada. Los resultados de distintos laboratorios discrepan en un niño (C5).",
     "deltaBound": "Δ se expresa en puntos porcentuales. Cuando solo el resultado tisular es ND, Δ tiene un límite inferior, representado por un marcador sin relleno y una flecha hacia arriba. Cuando solo el resultado embrionario es ND, Δ tiene un límite superior. Los pares ND → ND se contabilizan debajo del grupo y no se representan en Δ = 0.",
     "ndBand": "ND (sin eje numérico)",
@@ -285,7 +285,7 @@ const es: Dict = {
     "subtitle": "Heteroplasmia en biopsias embrionarias y muestras prenatales o posnatales",
     "lead": "Comparaciones entre el embrión transferido y tejidos del feto o del niño. Las observaciones no son independientes: varias mediciones pueden proceder de distintos tejidos o momentos de un mismo niño. Los niveles de distintos tejidos no se pueden comparar directamente. Por ejemplo, la heteroplasmia de m.3243A>G suele ser mayor en orina que en sangre (capítulo 2, «Heteroplasmia y efectos umbral»).",
     "main": "{{pairs}} de {{children}} fetos y niños. {{disc}}",
-    "discOne": "Todas las comparaciones clasificadas aquí como discordantes ({{ids}}) corresponden a un niño cuyas muestras posnatales se analizaron mediante otro método. Aquí, discordante significa un resultado embrionario igual o inferior al 18 % junto con un resultado tisular superior al 18 %; es una agrupación descriptiva, no un umbral clínico.",
+    "discOne": "En las comparaciones {{ids}}, el nivel en el embrión no superó el 18 % y en el tejido fue superior al 18 %. Todas corresponden a un solo niño. Se utilizaron métodos distintos. Esta agrupación no permite estimar el riesgo clínico.",
     "discMany": "Discrepancias entre embrión y tejido: {{ids}}.",
     "pairForms": [
       "comparación",
@@ -315,11 +315,11 @@ const es: Dict = {
     "xAxis": "Número de blastocistos, N",
     "panelTabs": "Proporción de blastocistos euploides del escenario",
     "panel": "Escenario E = {{p}}",
-    "pHet": "H es la proporción de valores de heteroplasmia publicados iguales o inferiores al umbral seleccionado. Describe las series incluidas, no a una paciente concreta.",
-    "pEupl": "E es la proporción de blastocistos euploides supuesta en el escenario",
+    "pHet": "h es el nivel de heteroplasmia de una muestra. H es la proporción de registros incluidos para esta variante que cumplen el criterio elegido.",
+    "pEupl": "E es la proporción de resultados euploides del PGT-A que se supone en el escenario.",
     "pEuplSource": "Referencia",
     "meaningTitle": "Qué significa el resultado",
-    "meaning": "P(≥1) es la probabilidad del modelo de que al menos uno de N blastocistos cumpla ambos criterios: euploide según PGT-A y con heteroplasmia igual o inferior al valor de corte elegido. No es la probabilidad de embarazo, de nacimiento vivo ni de tener un hijo sano, ni un pronóstico para una paciente concreta.",
+    "meaning": "P(≥1) es la probabilidad estimada por el modelo de que al menos uno de N blastocistos cumpla ambos criterios de laboratorio. No es la probabilidad de embarazo, de nacimiento vivo ni de tener un hijo sano. Tampoco es un pronóstico individual.",
     "improvement": "Para estimar los efectos de la familia y de la variante se necesitan datos completos y vinculados de los ciclos de varias familias independientes. Las proporciones de blastocistos euploides de los escenarios no están calibradas por edad.",
     "formula": "Fórmulas",
     "assumptions": "Supuestos del modelo (no demostrados)",
@@ -327,7 +327,7 @@ const es: Dict = {
     "a2": "con ρ = 0, los blastocistos son ensayos independientes con la misma probabilidad; N es un número dado de blastocistos, no el número de ovocitos ni el rendimiento medio de un ciclo;",
     "a3": "con ρ > 0, los embriones comparten una probabilidad aleatoria de cumplir ambos criterios. El ρ seleccionado es un parámetro de escenario; no se ha estimado a partir de los datos del Atlas;",
     "a4": "H describe registros publicados agrupados de distintos estadios de desarrollo y métodos analíticos; E es una proporción supuesta de blastocistos euploides.",
-    "a5": "El modelo distingue dos categorías según la ploidía. Los blastocistos con mosaicismo se incluyen entre los no euploides. En una cohorte de un solo centro, entre aproximadamente el 12 % y el 20 % de los blastocistos presentaron mosaicismo, según la indicación del PGT (Liu et al., 2026).",
+    "a5": "En el numerador de E solo se incluyen los resultados del PGT-A clasificados como euploides por el laboratorio. Los resultados con indicios de mosaicismo no cumplen este criterio. En un estudio de un solo centro, alrededor del 12–20 % de los resultados se clasificaron como mosaicos según la indicación del PGT",
     "tableTitle": "P(≥1) para todas las variantes del conjunto de datos",
     "smallN": "n pequeño: la proporción estimada es inestable",
     "dashed": "líneas finas de trazos largos: valor de corte del 30 %, cuando difiere del 18 %; los patrones de las líneas principales distinguen las variantes",
@@ -354,7 +354,7 @@ const es: Dict = {
     "boundsNote": "Las proporciones marginales H y E solo determinan límites de la probabilidad conjunta q para un embrión. La tabla muestra esos límites, no intervalos de confianza. Están condicionados a las proporciones de entrada y no describen la dependencia entre embriones.",
     "evidenceTitle": "Resultados conjuntos de estudios primarios",
     "evidenceNote": "El criterio de valoración se fija aquí en H≤18 % y euploidía estricta. Cada denominador comprende blastocistos evaluados mediante biopsia del TE en una serie publicada. Estas series pequeñas describen a mujeres concretas portadoras de variantes del ADNmt; sus proporciones no calibran las curvas de escenario para otras familias.",
-    "confirmedEuploid": "Euploidía confirmada",
+    "confirmedEuploid": "Resultado euploide del PGT-A",
     "jointPass": "Cumplen ambos criterios",
     "evidence": {
       "tofilo": "Una mujer portadora de la variante; una de las seis muestras de biopsia cumple ambos criterios.",
@@ -363,11 +363,11 @@ const es: Dict = {
       "spathB": "Paciente B. La variante no fue detectada en ninguna muestra de biopsia; no se indicó el límite de detección. Las proporciones suponen que los resultados ND están por debajo del 18 %. Al no haber variación en el estado de H, no puede evaluarse la independencia de los dos criterios.",
       "spathD": "Paciente D. Las proporciones que incluyen resultados ND suponen un límite de detección inferior al 18 %. La proporción conjunta, 3/9, difiere del producto de las proporciones marginales, 8/27. Esta serie pequeña no permite establecer una asociación."
     },
-    "salleveltNote": "Sallevelt 2017: los 3/22 registros numéricos por debajo del 18 % incluyen un valor bajo en un embrión 3PN. El rendimiento diagnóstico confirmado para 2PN es de 2/23. Cuatro análisis no son concluyentes debido a un control blanco positivo; si se aceptan las otras 19 clasificaciones, la fracción por debajo del 18 % queda limitada a 2/23–6/23. Son límites por datos incompletos, no un intervalo de confianza.",
+    "salleveltNote": "Sallevelt 2017: los 3/22 registros numéricos por debajo del 18 % incluyen un valor bajo en un embrión 3PN. En dos de los 23 embriones procedentes de cigotos con dos pronúcleos (2PN) se confirmó un nivel de heteroplasmia inferior al 18 %. Cuatro análisis no son concluyentes debido a un control blanco positivo; si se aceptan las otras 19 clasificaciones, la fracción por debajo del 18 % queda limitada a 2/23–6/23. Son límites por datos incompletos, no un intervalo de confianza.",
     "publicationCarriers": "Portadoras indicadas por publicación (no sumar)",
     "correlationExample": "Ejemplo didáctico con los datos actuales: H = {{h}}, E = {{e}}, N = 6 da {{p0}} con ρ = 0 y {{p2}} con ρ = 0,2. Es un cálculo de escenario, no un pronóstico individual.",
-    "scenarioNote": "Los valores de E en el escenario no se asignan a edades concretas. Como referencia, en el grupo de PGT-M de una cohorte de un solo centro, el 52,3 % de los blastocistos fueron euploides. La edad media de las mujeres de ese grupo fue de 31,3 años (Liu et al., 2026).",
-    "symbols": "H: proporción igual o inferior al valor de corte seleccionado; E: proporción supuesta de blastocistos euploides; ◆ cálculo del modelo.",
+    "scenarioNote": "Los valores de E no corresponden a edades concretas. Como referencia, en el grupo de PGT-M de un centro, 280 de 535 blastocistos con resultados concluyentes (52,3 %) se clasificaron como euploides. La edad media de las mujeres era de 31,3 años",
+    "symbols": "h es el nivel de heteroplasmia de la muestra. H es la proporción de registros que cumplen el criterio para h. E es la proporción supuesta de resultados euploides del PGT-A. ◆ indica un cálculo del modelo.",
     "teOnly": "Solo biopsias del TE de blastocistos",
     "carrierCaveat": "Con 1–2 mujeres portadoras de una variante, la proporción describe a esas mujeres, no a la variante en general. Los registros se vinculan entre publicaciones solo cuando la información disponible respalda esa correspondencia. Los recuentos se indican por separado para cada publicación; la misma mujer puede aparecer en varios artículos, por lo que no deben sumarse.",
     "unknown": "no establecido",
@@ -378,7 +378,7 @@ const es: Dict = {
     "embryoSample": "Muestra embrionaria",
     "day3Blastomere": "Un blastómero del día 3",
     "atlasRow": "Hoja de origen del Atlas, fila {{row}}",
-    "countSummary": "{{records}} registros, incluidos {{pairs}} pares de muestras de embrión y tejido de {{children}} fetos y niños. {{pubs}} publicaciones, de las que {{embryoPubs}} aportan valores embrionarios.",
+    "countSummary": "La sección 03 contiene {{records}} registros. El gráfico incluye {{pairs}} comparaciones de {{children}} fetos y niños. De las {{pubs}} publicaciones del Atlas, {{embryoPubs}} aportan datos a la sección 01.",
     "locator": "Ubicación en la fuente",
     "title": "Tabla de valores",
     "lead": "Todas las observaciones, con la procedencia de cada valor. Las descargas CSV utilizan etiquetas y notas en inglés; los identificadores y los datos numéricos no cambian.",
@@ -387,7 +387,7 @@ const es: Dict = {
     "filterVariant": "Variante",
     "filterSource": "Fuente",
     "search": "Buscar (ID, ID anterior, variante, fuente)",
-    "release": "Versión actual: {{n}} valores de heteroplasmia embrionaria. Versión inicial congelada {{base}}: {{nBase}} valores. Cambios desde la versión inicial: {{changes}} (véase Métodos).",
+    "release": "El conjunto actual contiene {{n}} registros de heteroplasmia embrionaria. La versión inicial del {{base}} incluía {{nBase}} registros. {{changes}}",
     "csvTitle": "Tablas de la base de datos (CSV)",
     "version": "Versión {{v}}; archivo de origen {{file}} (SHA-256 {{sha}}…)"
   },
@@ -404,10 +404,10 @@ const es: Dict = {
   "sources": {
     "verificationSummary": "DOI contrastados con PubMed el 11 de octubre de 2026; los PMID se muestran en la tabla. Las excepciones identifican publicaciones sin registro en PubMed.",
     "title": "Fuentes",
-    "lead": "Publicaciones que sustentan los valores del conjunto de datos, las líneas de referencia de los gráficos y los parámetros del modelo. Cada entrada identifica el estudio primario, sus autores y su DOI.",
+    "lead": "Publicaciones de las que proceden las observaciones, los valores de referencia y los parámetros del modelo. Se indican los autores, el DOI y los datos de verificación cuando están disponibles.",
     "rolesTitle": "Uso en el Atlas",
     "filter": "Mostrar",
-    "filterData": "con valores en el conjunto de datos",
+    "filterData": "con datos en al menos una de las secciones 01–03",
     "filterOther": "referencias, modelo y casos",
     "colPublication": "Publicación",
     "colType": "Tipo",
@@ -736,7 +736,7 @@ const es: Dict = {
       "legendWt": "ADNmt de tipo silvestre",
       "legendMut": "ADNmt con una variante patogénica",
       "caption": "Una célula con un núcleo y cinco mitocondrias; los anillos son moléculas de ADNmt.",
-      "note": "Este esquema ilustra la heteroplasmia; no modeliza el desarrollo de una enfermedad. Una célula real contiene cientos o miles de copias de ADNmt; aquí se muestran 100. La medición de una muestra promedia muchas células, que pueden tener distintos niveles de heteroplasmia. Las consecuencias funcionales dependen de la variante y del tejido (capítulo 2)."
+      "note": "La ilustración muestra 100 copias de ADNmt. El nivel de heteroplasmia es la proporción de copias con la variante entre todas las copias de ADNmt analizadas en la muestra. Si hay varias células, las que contienen más copias contribuyen más. El esquema no permite predecir la enfermedad. La interpretación depende de la variante y del tejido (capítulo 2)."
     },
     "thr": {
       "title": "El efecto umbral",
@@ -757,7 +757,7 @@ const es: Dict = {
       "redraw": "Nuevo muestreo aleatorio",
       "axis": "Heteroplasmia en un ovocito simulado, %",
       "start": "nivel inicial",
-      "summary": "Mediana {{med}} %; la mitad de los valores se sitúa entre {{q1}} % y {{q3}} %; intervalo {{min}}–{{max}} %. Desviación estándar teórica: {{sd}} p. p.",
+      "summary": "Mediana del {{med}} %. Cuartiles Q1–Q3: {{q1}}–{{q3}} %. Intervalo: {{min}}–{{max}} %. Desviación estándar teórica: {{sd}} puntos porcentuales.",
       "banner": "Un modelo estocástico simplificado que muestra cómo el tamaño efectivo del conjunto afecta a la variación de la heteroplasmia entre ovocitos. No predice la distribución entre los embriones de una paciente concreta.",
       "modelTitle": "Modelo matemático",
       "model": "Cada ovocito virtual recibe N unidades segregantes extraídas al azar e independientemente de un conjunto en el que la proporción de ADNmt mutante es h₀. El número de unidades mutantes K sigue una distribución binomial, K ~ Bin(N, h₀); la heteroplasmia del ovocito es h = K / N. La media de h es h₀ y su varianza es h₀(1 − h₀) / N. Es un único paso de muestreo de Wright–Fisher; la distribución de Kimura utilizada para describir la segregación en portadoras lo generaliza a una deriva repetida [@otten2018].",
@@ -818,28 +818,28 @@ const es: Dict = {
           "name": "Biopsia del trofoectodermo",
           "origin": "Varias células TE extraídas con una pipeta de biopsia a través de una abertura en la zona pelúcida, sin tocar la ICM.",
           "fate": "La placenta y las membranas extraembrionarias; las células del TE no contribuyen a los tejidos fetales. En este caso, sin embargo, la biopsia se utiliza para el análisis genético.",
-          "diagnostic": "El nivel de heteroplasmia medido es un promedio de las células muestreadas. Los datos publicados indican que se necesitan 5–10 células para una estimación fiable [@rubens2025].",
+          "diagnostic": "El nivel de heteroplasmia en la biopsia es la proporción de moléculas de ADNmt que presentan la variante en el conjunto de la muestra. Los autores de un estudio señalaron que para obtener una estimación fiable se necesitan entre 5 y 10 células del trofoectodermo [@rubens2025].",
           "caveat": "Es una muestra de células del linaje que formará la placenta, tomada en un momento concreto. El laboratorio define y valida el número de células, el procedimiento de biopsia y los métodos analíticos."
         }
       }
     }
   },
   "patientContent": {
-    "intro": "Esta sección explica el test genético preimplantacional de variantes del ADN mitocondrial (PGT-mt), cómo puede ayudar y cuáles son los límites de la información que proporciona. Puede ayudarle a preparar una conversación con un especialista en genética clínica; no sustituye esa consulta.",
+    "intro": "Aquí le explicamos en qué consiste el test genético preimplantacional para variantes del ADN mitocondrial (PGT-mt), qué información ofrece y cuáles son sus limitaciones. El texto puede ayudarle a preparar la consulta con el especialista en genética clínica, aunque no la sustituye.",
     "sections": [
       {
         "title": "¿Qué es el ADN mitocondrial?",
         "paragraphs": [
           "Las mitocondrias contribuyen al suministro de energía de las células. Contienen un pequeño genoma propio, denominado ADN mitocondrial (ADNmt), que los hijos heredan de su madre.",
           "Las células suelen contener cientos o miles de copias de ADNmt. Una variante patogénica es un cambio que puede causar enfermedad. Habitualmente se hereda de la madre, aunque puede aparecer por primera vez. A menudo, solo algunas copias de ADNmt contienen la variante. Su proporción se denomina nivel de heteroplasmia y se expresa como porcentaje.",
-          "En una misma mujer, los niveles de heteroplasmia pueden diferir entre sangre, orina, músculo y cada uno de sus óvulos (ovocitos). Aunque la proporción de ADNmt con la variante sea muy baja en la sangre de la madre, la variante puede transmitirse a sus hijos. Para algunas variantes, como m.3243A>G, un análisis de orina puede mostrar un nivel mayor que un análisis de sangre.",
-          "PGT-mt es útil cuando una mujer porta una variante patogénica del ADNmt en estado heteroplásmico: algunas copias contienen la variante y otras no. Si todas las copias la contienen (homoplasmia), el análisis no permite identificar un embrión con una proporción inferior. Si la enfermedad se debe a una variante de un gen nuclear, se necesita otro análisis, PGT-M. Los hombres no transmiten variantes del ADNmt a sus hijos."
+          "En una misma mujer, el porcentaje de copias de ADNmt con la variante puede variar entre las muestras de sangre, orina y músculo. También puede variar de un óvulo a otro. Un nivel muy bajo en la sangre de la madre en el momento del análisis no descarta que transmitiera la variante a sus hijos años antes [@kobayashi2026]. Para algunas variantes, como m.3243A>G, un análisis de orina puede mostrar un nivel mayor que un análisis de sangre [@okazaki2026].",
+          "El PGT-mt es útil cuando una mujer porta una variante patogénica del ADNmt en estado heteroplásmico: algunas copias contienen la variante y otras no. Si todas las copias la contienen (homoplasmia), el análisis no permite identificar un embrión con una proporción inferior. Si la enfermedad se debe a una variante de un gen nuclear, se necesita otro análisis, PGT-M. Los hombres no transmiten variantes del ADNmt a sus hijos."
         ]
       },
       {
         "title": "Cómo funciona PGT-mt",
         "paragraphs": [
-          "Durante la fecundación in vitro (FIV), se toman células el día 3 o los días 5–6. Normalmente, se trata de un blastómero (una célula del embrión temprano) el día 3, o de varias células del trofoectodermo los días 5–6. El trofoectodermo es la capa externa que contribuye a la placenta. El laboratorio mide la proporción de ADNmt con la variante en esa muestra.",
+          "En un ciclo de fecundación in vitro (FIV), el momento de la biopsia depende de la fase de desarrollo del embrión (día 3 o días 5–6). Si se hace el día 3 después de la fecundación, suele tomarse una célula, llamada blastómero. Si se hace los días 5–6, se toman varias células del trofoectodermo, la capa externa del blastocisto que contribuye a formar la placenta. El laboratorio mide qué porcentaje de las copias de ADNmt de la muestra contiene la variante.",
           "Los embriones de una misma mujer pueden tener distintos niveles de heteroplasmia. El análisis ayuda a identificar el embrión con el nivel más bajo, siempre que esté por debajo de un valor de corte acordado previamente con el especialista en genética clínica para la variante concreta. Si todos los embriones superan ese valor, generalmente no se recomienda la transferencia.",
           "El resultado no puede predecirse con precisión antes de comenzar un ciclo. El número de embriones con heteroplasmia baja varía entre pacientes y entre ciclos de tratamiento; algunos ciclos no producen ninguno."
         ]
@@ -847,23 +847,23 @@ const es: Dict = {
       {
         "title": "¿Por qué un porcentaje no es un diagnóstico?",
         "paragraphs": [
-          "PGT-mt compara los niveles de heteroplasmia embrionaria con un valor de corte acordado. No permite determinar si el futuro niño desarrollará una enfermedad mitocondrial.",
-          "El análisis mide la proporción de ADNmt con la variante en una o varias células en un único momento. La salud del niño depende de cómo se distribuya esa variante entre los tejidos y órganos en etapas posteriores del desarrollo.",
-          "No existe un porcentaje de heteroplasmia «seguro» universal. Los valores de referencia publicados proceden de distintos tipos de evidencia: el 18 % es una estimación basada en mediciones musculares de portadores adultos, mientras que el 30 % es un criterio de selección embrionaria utilizado por un programa clínico. Los umbrales difieren entre variantes del ADNmt y ningún valor garantiza un niño sano. El capítulo 6 del curso de fundamentos explica estas diferencias."
+          "El PGT-mt compara los niveles de heteroplasmia embrionaria con un valor de corte acordado. No permite determinar si el futuro niño desarrollará una enfermedad mitocondrial.",
+          "El análisis mide la proporción de ADNmt con la variante en una o varias células en un único momento. El riesgo de enfermedad depende, entre otros factores, de la variante concreta y de su proporción en los distintos tejidos durante el desarrollo.",
+          "No existe un porcentaje seguro para todos los casos. La estimación del 18 % procede de mediciones en tejido muscular en un estudio de familias [@hellebrekers2012]. En el programa de Newcastle se dio preferencia para la transferencia a embriones con un nivel de heteroplasmia inferior al 30 % [@hyslop2025]. El valor de corte depende de la variante del ADNmt. Ninguna cifra garantiza la salud del bebé. Más información en el [[capítulo 6|fundamentals/interpretation-and-limitations/]]."
         ]
       },
       {
         "title": "PGT-mt y análisis cromosómico (PGT-A)",
         "paragraphs": [
-          "El número de cromosomas también influye en las posibilidades de embarazo y en la salud del niño. PGT-mt puede combinarse en la misma muestra con el test genético preimplantacional de aneuploidías (PGT-A), que evalúa el número de cromosomas. El médico y la familia deciden si utilizarlo, teniendo en cuenta la edad materna.",
+          "El número de cromosomas también influye en las posibilidades de embarazo y en la salud del niño. El PGT-mt puede combinarse en la misma muestra con el test genético preimplantacional de aneuploidías (PGT-A), que evalúa el número de cromosomas. El médico y la familia deciden si utilizarlo, teniendo en cuenta la edad materna.",
           "A medida que aumenta la edad materna, disminuye la proporción de embriones con el número esperado de cromosomas. Con frecuencia, esto limita la selección embrionaria más que la heteroplasmia del ADNmt."
         ]
       },
       {
         "title": "El riesgo se reduce, no se elimina",
         "paragraphs": [
-          "Los datos publicados indican que PGT-mt reduce el riesgo de transmitir una enfermedad mitocondrial, pero no lo elimina.",
-          "Hable con su médico sobre el diagnóstico prenatal antes de cualquier transferencia tras PGT-mt, incluso si la variante no fue detectada en la muestra de biopsia. «No detectada» significa que el análisis no detectó la variante dentro de sus límites analíticos; no establece un «0 %».",
+          "Los datos publicados indican que el PGT-mt reduce el riesgo de transmitir una enfermedad mitocondrial, pero no lo elimina.",
+          "Antes de transferir el embrión, consulte con su médico si conviene realizar un diagnóstico prenatal, incluso si no se ha detectado la variante en la biopsia [@steffann2021; @mavraki2023]. «No se ha detectado» significa que el laboratorio no ha encontrado la variante en la muestra analizada. Si está presente en una proporción muy baja, puede pasar inadvertida. El resultado no demuestra que esa proporción sea cero.",
           "Puede que no haya ningún embrión en el que la variante esté completamente ausente. Por ello, los médicos planifican de antemano el seguimiento durante el embarazo y después del nacimiento.",
           "Su médico también puede ayudarle a preparar un plan individual de seguimiento de la salud y el desarrollo del niño después del nacimiento."
         ]
@@ -871,11 +871,11 @@ const es: Dict = {
       {
         "title": "¿Qué otras opciones existen?",
         "paragraphs": [
-          "PGT-mt es una de varias opciones reproductivas:"
+          "El PGT-mt es una de varias opciones reproductivas:"
         ],
         "items": [
           "Diagnóstico prenatal: análisis durante el embarazo mediante vellosidades coriónicas o líquido amniótico. Para una variante homoplásmica, medir únicamente su proporción no permite predecir si el niño estará afectado.",
-          "Óvulos de donante: uso de ovocitos de una donante sana. El niño heredará el ADN nuclear y el ADNmt de la donante del óvulo, en lugar de los de la madre receptora.",
+          "Óvulos de donante. El óvulo de la donante aporta el ADN mitocondrial y un juego de cromosomas nucleares. El espermatozoide aporta el otro juego.",
           "Donación mitocondrial: transferencia del material nuclear de la paciente a un ovocito o cigoto de donante que contiene ADNmt sin la variante patogénica. Su disponibilidad depende de la legislación de cada país. Una pequeña cantidad de ADNmt materno puede transferirse junto con el material nuclear, por lo que el riesgo se reduce, pero no se elimina."
         ],
         "closingTitle": "¿Cómo elegir?",
@@ -889,7 +889,7 @@ const es: Dict = {
         {
           "title": "Sobre su situación",
           "items": [
-            "«¿Qué variante patogénica del ADNmt porto y qué indica la evidencia actual sobre ella?»",
+            "«¿Qué variante patogénica se ha identificado en mi ADN mitocondrial? ¿Qué se sabe hoy sobre ella?»",
             "«¿Qué proporción de mi ADNmt tiene la variante en muestras de sangre, orina o células de la cara interna de la mejilla? ¿Habría que analizar otro tipo de muestra? ¿Qué pueden indicar estos resultados sobre la transmisión de la variante a mis óvulos?»"
           ]
         },
@@ -897,7 +897,7 @@ const es: Dict = {
           "title": "Sobre el test preimplantacional y la selección embrionaria",
           "items": [
             "«¿Qué valor de corte de heteroplasmia recomienda para la selección embrionaria en mi caso y por qué?»",
-            "«¿Se realizará PGT-mt al mismo tiempo que PGT-A (análisis de alteraciones cromosómicas)?»"
+            "«Cuando analicen la variante del ADNmt, ¿comprobarán también el número de cromosomas de los embriones (PGT-A)?»"
           ]
         },
         {
@@ -964,17 +964,17 @@ const es: Dict = {
   "interfaceCopy": {
     "Methods": {
       "collectedTitle": "Recopilación de datos",
-      "datasetSummary": "Los valores individuales de heteroplasmia embrionaria se extrajeron de estudios publicados. El conjunto actual contiene {{v0}} valores de {{v1}} variantes del ADNmt; {{v2}} blastocistos con mediciones en varias muestras (biopsia TE, ICM, TE restante o ICM+TE combinada); y mediciones prenatales o posnatales de {{v3}} fetos y niños con un resultado de heteroplasmia correspondiente al embrión transferido. Se utilizaron publicaciones primarias cuando estaban disponibles. Los valores obtenidos de revisiones por no disponer de la fuente primaria se identifican explícitamente.",
+      "datasetSummary": "El Atlas reúne datos de embriones individuales procedentes de estudios originales y revisiones. Cada registro indica cómo se obtuvo el valor. La sección 01 contiene {{v0}} observaciones de {{v1}} variantes del ADNmt. La sección 02 compara muestras de distintas partes de un mismo embrión ({{v2}} blastocistos). La composición de las muestras restantes varía entre estudios. La sección 03 incluye comparaciones de {{v3}} fetos y niños.",
       "incompleteCycles": "Los estudios no siempre describen todos los embriones de un ciclo, por lo que el conjunto de datos no representa todos los embriones de los ciclos incluidos. Agrupar casos publicados no proporciona una tasa de éxito clínico de PGT-mt.",
       "sizeTitle": "Tamaño del conjunto de datos",
       "measure": "Medida",
       "count": "Recuento",
       "representationTitle": "Cómo se representan los valores",
-      "undetectedMeaning": "Cuando «0» representa un resultado indicado como no detectado, no establece la ausencia molecular completa de la variante. El límite de detección se muestra solo cuando la fuente lo indica.",
+      "undetectedMeaning": "«Variante no detectada» significa que el método no detectó la variante en la muestra. No demuestra que la proporción sea cero. Se indica el límite de detección si consta en la fuente.",
       "intervalMeaning": "Si solo se publicó un intervalo, se conservan sus límites; no se imputa un punto medio.",
       "derivationMeaning": "Cada valor va acompañado de información sobre cómo se obtuvo. Solo se asigna una etiqueta de obtención cuando la regla correspondiente está documentada en el libro de datos suplementarios:",
       "landscapeValues": "Valores de la sección «Entre distintos embriones»",
-      "pointProvenance": "Cada punto remite a su fila del libro de datos suplementarios y a la publicación (DOI).",
+      "pointProvenance": "Cada punto permite consultar la fuente del valor. Se indica el DOI si está disponible.",
       "guidesTitle": "Líneas de referencia en los gráficos",
       "checked": "Comprobado",
       "guideCaveat": "Ninguno de estos valores define un umbral seguro para un embrión concreto. Los tres valores de referencia publicados (18, 15–30 y 30 %) abordan preguntas diferentes y proceden de distintos tejidos, métodos y desenlaces.",
@@ -983,9 +983,9 @@ const es: Dict = {
       "publicationBias": "Los ciclos con éxito se publican con más frecuencia que los ciclos sin éxito; no hay datos para corregir este sesgo.",
       "dependentEmbryos": "Los embriones no son observaciones independientes. Muchos proceden de la misma paciente y del mismo ciclo, y las variantes están representadas de forma desigual. Una proporción agrupada no estima el riesgo individual.",
       "dependentChildSamples": "En las comparaciones entre embrión y niño, varias mediciones corresponden al mismo niño (distintos tejidos, edades, métodos y laboratorios).",
-      "scenarioModel": "El modelo PGT-mt × PGT-A calcula escenarios, no pronósticos individuales. La dependencia entre embriones es un parámetro de escenario supuesto, no una correlación estimada a partir de datos familiares.",
+      "scenarioModel": "El modelo conjunto de PGT-mt y PGT-A describe escenarios. Si ρ = 0, se supone que los resultados de distintos blastocistos son independientes. Si ρ > 0, el usuario fija una correlación positiva entre los resultados de cumplir ambos criterios. La correlación intrafamiliar no se estimó con los datos del Atlas. El cálculo no ofrece un pronóstico individual.",
       "classificationTitle": "Clasificación de la variante",
-      "classificationMeaning": "Las clasificaciones de las variantes proceden del libro de datos suplementarios. El Atlas no clasifica las variantes de forma independiente, tampoco a partir del nivel de heteroplasmia. Cada clasificación va acompañada de la afirmación que la sustenta en la publicación primaria y de la fecha de comprobación. En esta revisión no se contrastaron las variantes con MITOMAP ni con ClinVar.",
+      "classificationMeaning": "El Atlas recoge la clasificación publicada de cada variante cuando se conoce. No se asigna una clase según el nivel de heteroplasmia. La fuente y la fecha de verificación se indican cuando están disponibles. Se señalan las clasificaciones sin verificar. No se contrastaron con MITOMAP ni con ClinVar.",
       "variant": "Variante",
       "variantClass": "Clase",
       "basis": "Fundamento",
@@ -1011,7 +1011,7 @@ const es: Dict = {
     "Offspring": {
       "panelA": "A",
       "panelB": "B",
-      "comparisonSummary": "De {{v0}} comparaciones con heteroplasmia embrionaria baja, {{v1}} presentaron heteroplasmia tisular baja o un resultado indicado como no detectado. Todas las comparaciones clasificadas aquí como discordantes ({{v2}}) corresponden a un niño cuyas muestras posnatales se analizaron mediante otro método.",
+      "comparisonSummary": "En {{v0}} comparaciones, el nivel en el embrión no superaba el 18 % o no se detectó la variante. En {{v1}} se cumplió el mismo criterio descriptivo en el tejido. Los demás resultados ({{v2}}) corresponden a un solo niño. Si se desconoce el límite de detección, «variante no detectada» no demuestra que el nivel fuera igual o inferior al 18 %.",
       "referenceView": "En la vista de referencia",
       "yes": "sí",
       "no": "no"
@@ -1026,14 +1026,14 @@ const es: Dict = {
   },
   "methodLabels": {
     "countLabels": {
-      "landscape_values": "valores de heteroplasmia embrionaria",
+      "landscape_values": "registros de heteroplasmia embrionaria",
       "landscape_variants": "variantes del ADNmt en la distribución de heteroplasmia",
       "concordance_blastocysts": "blastocistos con mediciones en varias muestras",
       "concordance_records": "registros de muestras de blastocistos",
       "cleavage_embryos": "embriones en segmentación (dos blastómeros)",
       "offspring_records": "registros de embrión → descendencia",
       "offspring_children": "fetos y niños en todos los registros de embrión–descendencia (incluidos los excluidos)",
-      "offspring_children_exact_pair": "fetos y niños con pares de muestras de embrión y tejido en el conjunto representado",
+      "offspring_children_exact_pair": "Fetos y niños con comparaciones entre embrión y tejido",
       "publications": "publicaciones"
     },
     "thresholdRoles": {

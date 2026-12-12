@@ -42,7 +42,7 @@ export function DataTable<R>({ rows, columns, rowKey, selected, onSelect, csvNam
     <div>
       {csvName && csvRow && (
         <p style={{ margin: '0 0 8px' }}>
-          <button className="ghost" type="button" onClick={() => downloadCsv(csvName, lang === 'en' ? englishRows(sorted.map(csvRow)) : sorted.map(csvRow))}>
+          <button className="ghost" type="button" onClick={() => downloadCsv(csvName, lang !== 'ru' ? englishRows(sorted.map(csvRow)) : sorted.map(csvRow))}>
             {t('common.downloadVisibleCsv')}
           </button>{' '}
           <span className="muted small">n = {rows.length}</span>
@@ -79,10 +79,10 @@ export function DataTable<R>({ rows, columns, rowKey, selected, onSelect, csvNam
                 <tr
                   key={k}
                   className={selected === k ? 'sel' : undefined}
-                  onClick={() => onSelect?.(r)}
+                  onClick={(e) => { if (!(e.target as HTMLElement).closest('a,button')) onSelect?.(r) }}
                   tabIndex={onSelect ? 0 : undefined}
                   onKeyDown={(e) => {
-                    if (onSelect && (e.key === 'Enter' || e.key === ' ')) {
+                    if (e.target === e.currentTarget && onSelect && (e.key === 'Enter' || e.key === ' ')) {
                       e.preventDefault()
                       onSelect(r)
                     }

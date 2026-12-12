@@ -41,11 +41,14 @@ describe('bottleneck model (binomial sampling of N segregating units)', () => {
     expect(() => simulateOocytes(0.5, 0, 5, 1)).toThrow()
   })
 
-  it('stacks dots into bins without overlap', () => {
-    const d = stackDots([0, 0.01, 0.024, 0.5, 1], 0.025)
-    expect(d[0]).toEqual([0.0125, 0])
-    expect(d[1]).toEqual([0.0125, 1])
-    expect(d[2]).toEqual([0.0125, 2])
-    expect(d[4][0]).toBeCloseTo(0.9875)
+  it('stacks close dots without moving them to bin centres', () => {
+    const values = [0, 0.01, 0.024, 0.5, 1, 1]
+    const dots = stackDots(values, 0.025)
+    expect(dots.map(([x]) => x)).toEqual(values)
+    expect(dots.map(([, k]) => k)).toEqual([0, 1, 2, 0, 0, 1])
+    for (const endpoint of [0, 1]) {
+      const points = stackDots(Array(100).fill(endpoint), 0.025)
+      expect(points.at(-1)).toEqual([endpoint, 99])
+    }
   })
 })

@@ -1,3 +1,4 @@
+import { locatorText } from '../i18n/paired'
 import { publicationText } from '../i18n/arabic-text'
 import { ScientificText } from './ScientificText'
 import { arabicText } from '../i18n/arabic-text'
@@ -104,7 +105,12 @@ export function CorrectionList({ embryo }: { embryo: string }) {
           <li key={c.id}>
             {label('fraction', c.target.fraction, lang)}: {show(c.field, c.from)} ({t('verification.sourceValue')}, «{sourceText(c.target.sheet, lang)}», {lang === 'ar' ? 'الصف' : lang === 'zh-Hans' ? '行' : lang === 'ru' ? 'строка' : lang === 'es' ? 'fila' : 'row'} {c.target.row}) → <strong>{show(c.field, c.to)}</strong>
             <br />
-            <span className="muted">{c.source.document}; {c.source.locator}</span>
+            <span className="muted">
+              {lang === 'ru' ? <>{c.source.document} · {c.source.locator}</> :
+                <a href={doiUrl(pubById[c.source.publication].doi!)} target="_blank" rel="noreferrer">
+                  <bdi dir="ltr">ESM 2 · {locatorText('Table S2', lang)} · I{c.source.locator.match(/строка (\d+)/)?.[1]} · ESM 1 · {locatorText('Fig. S2', lang)}</bdi>
+                </a>}
+            </span>
           </li>
         ))}
       </ul>

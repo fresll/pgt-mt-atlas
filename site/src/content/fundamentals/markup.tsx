@@ -1,6 +1,6 @@
 import { ScientificText } from '../../components/ScientificText'
 import { Fragment, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { Lang } from '../../data/atlas'
 import { refById } from './references'
 import { sourceText } from '../../i18n/source-text-en'
@@ -43,7 +43,14 @@ export function chapterRefs(c: Chapter): string[] {
   return [...new Set(chapterStrings(c).flatMap(citeIds))]
 }
 
-export function Inline({ s, lang }: { s: string; lang: Lang }) {
+// Pure per-render numbering. Keep occurrences separate even when one paper is cited
+// several times in a paragraph. No module-level counters shared by SSG renders.
+export function Inline({ s, lang, occurrences, citeScope, bibliography }: {
+  s: string; lang: Lang; occurrences?: number[]; citeScope?: string; bibliography?: string
+}) {
+  const navigate = useNavigate()
+  const { search } = useLocation()
+  let pos = 0
   const parts = s.split(TOKEN)
   return (
     <>
@@ -54,12 +61,31 @@ export function Inline({ s, lang }: { s: string; lang: Lang }) {
           return (
             <span className="fd-cite" key={i}>
               (
-              {ids.map((id, k) => (
-                <Fragment key={id}>
-                  {k > 0 && '; '}
-                  <a href={`#ref-${id}`}>{sourceText(refById[id]?.cite ?? id, lang)}</a>
-                </Fragment>
-              ))}
+              {ids.map((id, k) => {
+                const index = pos++
+                const anchor = occurrences ? `cite-${id}-${occurrences[index]}` : citeScope ? `cite-${id}-${citeScope}-${index}` : undefined
+                const label = sourceText(refById[id]?.cite ?? id, lang)
+                return (
+                  <Fragment key={id}>
+                    {k > 0 && '; '}
+                    {bibliography ? (
+                      <Link id={anchor} to={`${bibliography}#ref-${id}`} onClick={event => {
+                        if (anchor && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                          window.history.replaceState(window.history.state, '', '#' + anchor)
+                        }
+                      }}>{label}</Link>
+                    ) : (
+                      <a id={anchor} href={`#ref-${id}`} onClick={event => {
+                        if (!anchor || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                        event.preventDefault()
+                        // Back must land on the specific citation, including its reading level.
+                        window.history.replaceState(window.history.state, '', '#' + anchor)
+                        navigate({ search, hash: '#ref-' + id })
+                      }}>{label}</a>
+                    )}
+                  </Fragment>
+                )
+              })}
               )
             </span>
           )
@@ -80,7 +106,15 @@ export function Inline({ s, lang }: { s: string; lang: Lang }) {
   )
 }
 
-export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Lang }): ReactNode {
+export function Blocks({ blocks, lang, preceding = [] }: { blocks: Block[]; lang: Lang; preceding?: Block[] }): ReactNode {
+  const counts = new Map<string, number>()
+  const next = (id: string) => {
+    const n = (counts.get(id) ?? 0) + 1
+    counts.set(id, n)
+    return n
+  }
+  preceding.flatMap(blockStrings).flatMap(citeIds).forEach(next)
+  const inline = (s: string) => <Inline s={s} lang={lang} occurrences={citeIds(s).map(next)} />
   return blocks.map((b, i) => {
     switch (b.t) {
       case 'h':
@@ -88,7 +122,7 @@ export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Lang }): React
       case 'p':
         return (
           <p key={i}>
-            <Inline s={b.x} lang={lang} />
+            {inline(b.x)}
           </p>
         )
       case 'ul':
@@ -96,7 +130,7 @@ export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Lang }): React
           <ul key={i} className="fd-list">
             {b.items.map((x, k) => (
               <li key={k}>
-                <Inline s={x} lang={lang} />
+                {inline(x)}
               </li>
             ))}
           </ul>
@@ -109,10 +143,10 @@ export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Lang }): React
                 <span className="fd-step-no" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
                 <div>
                   <strong>
-                    <Inline s={title} lang={lang} />
+                    {inline(title)}
                   </strong>
                   <p>
-                    <Inline s={text} lang={lang} />
+                    {inline(text)}
                   </p>
                 </div>
               </li>
@@ -125,10 +159,10 @@ export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Lang }): React
             {b.items.map(([term, def], k) => (
               <div key={k}>
                 <dt>
-                  <Inline s={term} lang={lang} />
+                  {inline(term)}
                 </dt>
                 <dd>
-                  <Inline s={def} lang={lang} />
+                  {inline(def)}
                 </dd>
               </div>
             ))}
@@ -137,7 +171,7 @@ export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Lang }): React
       case 'key':
         return (
           <p key={i} className="fd-key">
-            <Inline s={b.x} lang={lang} />
+            {inline(b.x)}
           </p>
         )
       case 'flow': {
@@ -173,7 +207,7 @@ export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Lang }): React
                 </thead>
                 <tbody>
                   {b.rows.map((r, k) => (
-                    <tr key={k}>{r.map((c, j) => <td key={j}><Inline s={c} lang={lang} /></td>)}</tr>
+                    <tr key={k}>{r.map((c, j) => <td key={j}>{inline(c)}</td>)}</tr>
                   ))}
                 </tbody>
               </table>
@@ -183,7 +217,7 @@ export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Lang }): React
       case 'caution':
         return (
           <p key={i} className="fd-caution">
-            <Inline s={b.x} lang={lang} />
+            {inline(b.x)}
           </p>
         )
     }

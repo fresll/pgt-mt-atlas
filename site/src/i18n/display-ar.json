@@ -1,4 +1,7 @@
 {
+  "Sample types and source locations were revised. Non-detections are distinguished from numerical results. Separate means for trophectoderm biopsies exclude cytoplasmic fragments.": "حُدّدت أنواع العيّنات ومواضع البيانات في المراجع الأصلية بدقّة أكبر. وفُصلت النتائج التي لم يُكشف فيها عن المتغيّر عن النتائج العددية. وحُسبت متوسّطات مستقلّة لخزعات الأديم الظاهر المغذي بعد استبعاد الشظايا السيتوبلازمية.",
+  "TE biopsies and cytoplasmic fragments": "خزعات الأديم الظاهر المغذي وشظايا السيتوبلازم",
+  "Mean across TE biopsies and cytoplasmic fragments": "متوسط القيم في خزعات الأديم الظاهر المغذي وشظايا السيتوبلازم",
   "initial frozen dataset (first Atlas release)": "مجموعة البيانات الأولى المثبتة (الإصدار الأول للأطلس)",
   "Tofilo et al. 2026: embryo 6 values (ICM, remaining TE) and the fraction category of embryos 3 and 4 follow the published ESM 2 (curation/corrections.yaml). The median range for pathogenic blastocysts was recalculated.": "Tofilo وآخرون 2026: تتبع قيم الجنين 6 (الكتلة الداخلية والأديم الظاهر المغذي المتبقي) وفئة عينات الجنينين 3 و4 المادة المنشورة ESM 2 (curation/corrections.yaml). أُعيد حساب وسيط المجال للكيسات ذات المتغيرات الممرضة.",
   "Stable record identifiers introduced (HL-, EC-, CL-); former row-based identifiers are kept as aliases.": "أُدخلت معرّفات سجلات ثابتة (HL-، EC-، CL-)؛ وحُفظت معرّفات الصفوف السابقة أسماءً بديلة.",
@@ -637,5 +640,9 @@
   "Xia et al., 2024": "Xia وآخرون، 2024",
   "Mihalas et al., 2024": "Mihalas وآخرون، 2024",
   "McFarland et al., 2025": "McFarland وآخرون، 2025",
-  "Steffann, 2025": "Steffann، 2025"
+  "Steffann, 2025": "Steffann، 2025",
+  "Embryo remaining after TE biopsy": "الجزء المتبقي من الجنين بعد خزعة الأديم الظاهر المغذي",
+  "Cells remaining after sampling (composition varies)": "الخلايا المتبقية بعد أخذ العينات (قد يختلف تركيبها)",
+  "ICM with adjacent TE cells (ICM+)": "كتلة الخلايا الداخلية مع خلايا مجاورة من الأديم الظاهر المغذي (ICM+)",
+  "Mean across five foetal tissues and two placental samples": "متوسط القيم في خمسة أنسجة جنينية وعيّنتين من المشيمة"
 }

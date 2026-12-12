@@ -1,6 +1,6 @@
 {
  "meta": {
-  "dataset_version": "2026-10-15",
+  "dataset_version": "2026-12-12",
   "source_file": "data/Сопроводительная информация.xlsx",
   "source_sha256": "6ef93fd0109935521f571040c5c9f282a1c055310aafa7e733ff6f26ed73ecea",
   "generator": "etl/atlas_etl/build.py",
@@ -42,6 +42,12 @@
     "kind": "identifiers",
     "ru": "Введены стабильные идентификаторы записей (HL-, EC-, CL-); прежние идентификаторы по строке xlsx сохранены как алиасы.",
     "en": "Stable record identifiers introduced (HL-, EC-, CL-); former row-based identifiers are kept as aliases."
+   },
+   {
+    "date": "2026-12-12",
+    "kind": "annotation",
+    "ru": "Уточнены типы проб и ссылки на первоисточники. Результаты «не выявлено» отделены от числовых значений. Для анализа биоптатов трофэктодермы рассчитаны отдельные средние без цитоплазматических фрагментов.",
+    "en": "Sample types and source locations were revised. Non-detections are distinguished from numerical results. Separate means for trophectoderm biopsies exclude cytoplasmic fragments."
    }
   ],
   "current_counts": {
@@ -80,6 +86,10 @@
    }
   },
   "sample_type": {
+   "te_with_cf": {
+    "ru": "Биоптаты ТЭ и цитоплазматические фрагменты",
+    "en": "TE biopsies and cytoplasmic fragments"
+   },
    "te_biopsy": {
     "ru": "Биоптат ТЭ",
     "en": "TE biopsy"
@@ -122,6 +132,18 @@
     "ru": "ВКМ",
     "en": "ICM"
    },
+   "residual_embryo": {
+    "ru": "Остаток эмбриона после биопсии ТЭ",
+    "en": "Embryo remaining after TE biopsy"
+   },
+   "residual_cells": {
+    "ru": "Остаток после отбора проб (состав различается)",
+    "en": "Cells remaining after sampling (composition varies)"
+   },
+   "icm_plus": {
+    "ru": "ВКМ с прилегающими клетками ТЭ (ICM+)",
+    "en": "ICM with adjacent TE cells (ICM+)"
+   },
    "remaining_te": {
     "ru": "Оставшаяся ТЭ",
     "en": "Remaining TE"
@@ -135,6 +157,10 @@
    "amniotic_fluid": {
     "ru": "Амниотическая жидкость",
     "en": "Amniotic fluid"
+   },
+   "fetal_placental_mean": {
+    "ru": "Среднее по пяти тканям плода и двум пробам плаценты",
+    "en": "Mean across five foetal tissues and two placental samples"
    },
    "fetal_tissue": {
     "ru": "Ткани плода",
@@ -186,6 +212,10 @@
    }
   },
   "derivation": {
+   "mean_te_with_cf": {
+    "ru": "Среднее по биоптатам ТЭ и цитоплазматическим фрагментам",
+    "en": "Mean across TE biopsies and cytoplasmic fragments"
+   },
    "as_reported_in_dataset": {
     "ru": "Способ получения не указан",
     "en": "Derivation not recorded"
@@ -1064,9 +1094,9 @@
    "lod": null,
    "stage": "blastocyst",
    "stage_raw": "blastocyst",
-   "sample": "te_biopsy",
+   "sample": "te_with_cf",
    "material_raw": "TE biopsy",
-   "derivation": "mean_of_biopsies",
+   "derivation": "mean_te_with_cf",
    "derivation_evidence": "«Таблица 1»!H11: «средние значения по 11 бластоцистам»",
    "note": null,
    "doi_in_sheet": "10.1016/j.mito.2014.08.005",
@@ -1075,7 +1105,19 @@
     "row": 5
    },
    "source_locator": "Table 1; embryo / sample: 1",
-   "legacy_id": "f3-005"
+   "legacy_id": "f3-005",
+   "te_values_pct": [
+    42.8,
+    42.4,
+    41.2,
+    41.3,
+    35.4,
+    38.2
+   ],
+   "cf_values_pct": [
+    40.7
+   ],
+   "te_only_pct": 40.21666666666667
   },
   {
    "carrier_id": null,
@@ -1089,9 +1131,9 @@
    "lod": null,
    "stage": "blastocyst",
    "stage_raw": "blastocyst",
-   "sample": "te_biopsy",
+   "sample": "te_with_cf",
    "material_raw": "TE biopsy",
-   "derivation": "mean_of_biopsies",
+   "derivation": "mean_te_with_cf",
    "derivation_evidence": "«Таблица 1»!H11: «средние значения по 11 бластоцистам»",
    "note": null,
    "doi_in_sheet": "10.1016/j.mito.2014.08.005",
@@ -1100,7 +1142,19 @@
     "row": 6
    },
    "source_locator": "Table 1; embryo / sample: 2",
-   "legacy_id": "f3-006"
+   "legacy_id": "f3-006",
+   "te_values_pct": [
+    36.5,
+    23.7,
+    27.7,
+    28.1,
+    23.2
+   ],
+   "cf_values_pct": [
+    31.6,
+    26.6
+   ],
+   "te_only_pct": 27.839999999999996
   },
   {
    "carrier_id": null,
@@ -1164,9 +1218,9 @@
    "lod": null,
    "stage": "blastocyst",
    "stage_raw": "blastocyst",
-   "sample": "te_biopsy",
+   "sample": "te_with_cf",
    "material_raw": "TE biopsy",
-   "derivation": "mean_of_biopsies",
+   "derivation": "mean_te_with_cf",
    "derivation_evidence": "«Таблица 1»!H11: «средние значения по 11 бластоцистам»",
    "note": null,
    "doi_in_sheet": "10.1016/j.mito.2014.08.005",
@@ -1175,7 +1229,16 @@
     "row": 9
    },
    "source_locator": "Table 1; embryo / sample: 5",
-   "legacy_id": "f3-009"
+   "legacy_id": "f3-009",
+   "te_values_pct": [
+    65.5,
+    60.7,
+    56.4
+   ],
+   "cf_values_pct": [
+    65.2
+   ],
+   "te_only_pct": 60.86666666666667
   },
   {
    "carrier_id": null,
@@ -1214,9 +1277,9 @@
    "lod": null,
    "stage": "blastocyst",
    "stage_raw": "blastocyst",
-   "sample": "te_biopsy",
+   "sample": "te_with_cf",
    "material_raw": "TE biopsy",
-   "derivation": "mean_of_biopsies",
+   "derivation": "mean_te_with_cf",
    "derivation_evidence": "«Таблица 1»!H11: «средние значения по 11 бластоцистам»",
    "note": null,
    "doi_in_sheet": "10.1016/j.mito.2014.08.005",
@@ -1225,7 +1288,19 @@
     "row": 11
    },
    "source_locator": "Table 1; embryo / sample: 7",
-   "legacy_id": "f3-011"
+   "legacy_id": "f3-011",
+   "te_values_pct": [
+    31.1,
+    29.4,
+    28.8,
+    21.8,
+    33.3,
+    25.8
+   ],
+   "cf_values_pct": [
+    24.3
+   ],
+   "te_only_pct": 28.366666666666664
   },
   {
    "carrier_id": null,
@@ -1239,9 +1314,9 @@
    "lod": null,
    "stage": "blastocyst",
    "stage_raw": "blastocyst",
-   "sample": "te_biopsy",
+   "sample": "te_with_cf",
    "material_raw": "TE biopsy",
-   "derivation": "mean_of_biopsies",
+   "derivation": "mean_te_with_cf",
    "derivation_evidence": "«Таблица 1»!H11: «средние значения по 11 бластоцистам»",
    "note": null,
    "doi_in_sheet": "10.1016/j.mito.2014.08.005",
@@ -1250,7 +1325,14 @@
     "row": 12
    },
    "source_locator": "Table 1; embryo / sample: 8",
-   "legacy_id": "f3-012"
+   "legacy_id": "f3-012",
+   "te_values_pct": [
+    8.8
+   ],
+   "cf_values_pct": [
+    7.9
+   ],
+   "te_only_pct": 8.8
   },
   {
    "carrier_id": null,
@@ -1289,9 +1371,9 @@
    "lod": null,
    "stage": "blastocyst",
    "stage_raw": "blastocyst",
-   "sample": "te_biopsy",
+   "sample": "te_with_cf",
    "material_raw": "TE biopsy",
-   "derivation": "mean_of_biopsies",
+   "derivation": "mean_te_with_cf",
    "derivation_evidence": "«Таблица 1»!H11: «средние значения по 11 бластоцистам»",
    "note": null,
    "doi_in_sheet": "10.1016/j.mito.2014.08.005",
@@ -1300,7 +1382,14 @@
     "row": 14
    },
    "source_locator": "Table 1; embryo / sample: 10",
-   "legacy_id": "f3-014"
+   "legacy_id": "f3-014",
+   "te_values_pct": [
+    7.8
+   ],
+   "cf_values_pct": [
+    14.8
+   ],
+   "te_only_pct": 7.8
   },
   {
    "carrier_id": null,
@@ -1636,8 +1725,10 @@
     "sheet": "Рисунок 3",
     "row": 23
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-023"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-023",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1675,8 +1766,10 @@
    "correction_ids": [
     "audit-HL-spath2021-002"
    ],
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; Spath 2021, Results of Clinical Application, p. 1526, Results of Clinical Application; Supplemental Table 3; Supplemental Table 3",
-   "legacy_id": "f3-024"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-024",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1714,8 +1807,10 @@
    "correction_ids": [
     "audit-HL-spath2021-003"
    ],
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; Spath 2021, Results of Clinical Application, p. 1526, Results of Clinical Application; Supplemental Table 3; Supplemental Table 3",
-   "legacy_id": "f3-025"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-025",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1753,8 +1848,10 @@
    "correction_ids": [
     "audit-HL-spath2021-004"
    ],
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; Spath 2021, Results of Clinical Application, p. 1526, Results of Clinical Application; Supplemental Table 3; Supplemental Table 3",
-   "legacy_id": "f3-026"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-026",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1792,8 +1889,10 @@
    "correction_ids": [
     "audit-HL-spath2021-005"
    ],
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; Spath 2021, Results of Clinical Application, p. 1526, Results of Clinical Application; Supplemental Table 3; Supplemental Table 3",
-   "legacy_id": "f3-027"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-027",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1817,8 +1916,10 @@
     "sheet": "Рисунок 3",
     "row": 28
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-028"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-028",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1856,8 +1957,10 @@
    "correction_ids": [
     "audit-HL-spath2021-007"
    ],
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; Spath 2021, Results of Clinical Application, p. 1526, Results of Clinical Application; Supplemental Table 3; Supplemental Table 3",
-   "legacy_id": "f3-029"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-029",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1881,8 +1984,10 @@
     "sheet": "Рисунок 3",
     "row": 30
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-030"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-030",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1906,8 +2011,10 @@
     "sheet": "Рисунок 3",
     "row": 31
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-031"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-031",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1931,8 +2038,10 @@
     "sheet": "Рисунок 3",
     "row": 32
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-032"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-032",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1956,8 +2065,10 @@
     "sheet": "Рисунок 3",
     "row": 33
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-033"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-033",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -1995,8 +2106,10 @@
    "correction_ids": [
     "audit-HL-spath2021-012"
    ],
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; Spath 2021, Results of Clinical Application, p. 1526, Results of Clinical Application; Supplemental Table 3; Supplemental Table 3",
-   "legacy_id": "f3-034"
+   "source_locator": "Supplemental Table 3, patient D",
+   "legacy_id": "f3-034",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -2034,8 +2147,10 @@
    "correction_ids": [
     "audit-HL-spath2021-013"
    ],
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; Spath 2021, Results of Clinical Application, p. 1526, Results of Clinical Application; Supplemental Table 3; Supplemental Table 3; embryo / sample: D9",
-   "legacy_id": "f3-035"
+   "source_locator": "Supplemental Table 3, patient D, sample 9",
+   "legacy_id": "f3-035",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -2084,8 +2199,10 @@
     "sheet": "Рисунок 3",
     "row": 37
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; embryo / sample: D19 (mean halves 4.6/6.8)",
-   "legacy_id": "f3-037"
+   "source_locator": "Supplemental Table 3, patient D, sample 19 (mean halves 4.6/6.8)",
+   "legacy_id": "f3-037",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -2173,8 +2290,10 @@
    "correction_ids": [
     "audit-HL-spath2021-015"
    ],
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; Spath 2021, Results of Clinical Application, p. 1526, Results of Clinical Application; Supplemental Table 3; Supplemental Table 3; embryo / sample: D3",
-   "legacy_id": "f3-040"
+   "source_locator": "Supplemental Table 3, patient D, sample 3",
+   "legacy_id": "f3-040",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -2576,8 +2695,10 @@
    "correction_ids": [
     "audit-HL-spath2021-016"
    ],
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; Spath 2021, Results of Clinical Application, p. 1526, Results of Clinical Application; Supplemental Table 3; Supplemental Table 3; embryo / sample: D1",
-   "legacy_id": "f3-056"
+   "source_locator": "Supplemental Table 3, patient D, sample 1",
+   "legacy_id": "f3-056",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -2626,8 +2747,10 @@
     "sheet": "Рисунок 3",
     "row": 58
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; embryo / sample: D2 (mean halves 37.0/35.6)",
-   "legacy_id": "f3-058"
+   "source_locator": "Supplemental Table 3, patient D, sample 2 (mean halves 37.0/35.6)",
+   "legacy_id": "f3-058",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -2676,8 +2799,10 @@
     "sheet": "Рисунок 3",
     "row": 60
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; embryo / sample: D8 (mean halves 37.1/36.9)",
-   "legacy_id": "f3-060"
+   "source_locator": "Supplemental Table 3, patient D, sample 8 (mean halves 37.1/36.9)",
+   "legacy_id": "f3-060",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -2701,8 +2826,10 @@
     "sheet": "Рисунок 3",
     "row": 61
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application; embryo / sample: D17 (mean halves 39.6/36.4)",
-   "legacy_id": "f3-061"
+   "source_locator": "Supplemental Table 3, patient D, sample 17 (mean halves 39.6/36.4)",
+   "legacy_id": "f3-061",
+   "participant_id": "spath2021-D",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -5286,8 +5413,10 @@
     "sheet": "Рисунок 3",
     "row": 149
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-149"
+   "source_locator": "Supplemental Table 3, patient C",
+   "legacy_id": "f3-149",
+   "participant_id": "spath2021-C",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5311,8 +5440,10 @@
     "sheet": "Рисунок 3",
     "row": 150
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-150"
+   "source_locator": "Supplemental Table 3, patient C",
+   "legacy_id": "f3-150",
+   "participant_id": "spath2021-C",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5336,8 +5467,10 @@
     "sheet": "Рисунок 3",
     "row": 151
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-151"
+   "source_locator": "Supplemental Table 3, patient C",
+   "legacy_id": "f3-151",
+   "participant_id": "spath2021-C",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5361,8 +5494,10 @@
     "sheet": "Рисунок 3",
     "row": 152
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-152"
+   "source_locator": "Supplemental Table 3, patient C",
+   "legacy_id": "f3-152",
+   "participant_id": "spath2021-C",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5386,8 +5521,10 @@
     "sheet": "Рисунок 3",
     "row": 153
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-153"
+   "source_locator": "Supplemental Table 3, patient C",
+   "legacy_id": "f3-153",
+   "participant_id": "spath2021-C",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5411,8 +5548,10 @@
     "sheet": "Рисунок 3",
     "row": 154
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-154"
+   "source_locator": "Supplemental Table 3, patient C",
+   "legacy_id": "f3-154",
+   "participant_id": "spath2021-C",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5436,8 +5575,10 @@
     "sheet": "Рисунок 3",
     "row": 155
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-155"
+   "source_locator": "Supplemental Table 3, patient C",
+   "legacy_id": "f3-155",
+   "participant_id": "spath2021-C",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5461,8 +5602,10 @@
     "sheet": "Рисунок 3",
     "row": 156
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-156"
+   "source_locator": "Supplemental Table 3, patient C",
+   "legacy_id": "f3-156",
+   "participant_id": "spath2021-C",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5564,8 +5707,9 @@
     "sheet": "Рисунок 3",
     "row": 159
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-159"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-159",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5589,8 +5733,9 @@
     "sheet": "Рисунок 3",
     "row": 160
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-160"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-160",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5614,8 +5759,9 @@
     "sheet": "Рисунок 3",
     "row": 161
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-161"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-161",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5639,8 +5785,9 @@
     "sheet": "Рисунок 3",
     "row": 162
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-162"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-162",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5664,8 +5811,10 @@
     "sheet": "Рисунок 3",
     "row": 163
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-163"
+   "source_locator": "Supplemental Table 3, patient B",
+   "legacy_id": "f3-163",
+   "participant_id": "spath2021-B",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5689,8 +5838,9 @@
     "sheet": "Рисунок 3",
     "row": 164
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-164"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-164",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5714,8 +5864,10 @@
     "sheet": "Рисунок 3",
     "row": 165
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-165"
+   "source_locator": "Supplemental Table 3, patient B",
+   "legacy_id": "f3-165",
+   "participant_id": "spath2021-B",
+   "maternal_status": "not_detected"
   },
   {
    "carrier_id": null,
@@ -5739,8 +5891,9 @@
     "sheet": "Рисунок 3",
     "row": 166
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-166"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-166",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5764,8 +5917,9 @@
     "sheet": "Рисунок 3",
     "row": 167
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-167"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-167",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5789,8 +5943,9 @@
     "sheet": "Рисунок 3",
     "row": 168
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-168"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-168",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5814,8 +5969,9 @@
     "sheet": "Рисунок 3",
     "row": 169
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-169"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-169",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5839,8 +5995,9 @@
     "sheet": "Рисунок 3",
     "row": 170
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-170"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-170",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5864,8 +6021,9 @@
     "sheet": "Рисунок 3",
     "row": 171
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-171"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-171",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5889,8 +6047,9 @@
     "sheet": "Рисунок 3",
     "row": 172
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-172"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-172",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5914,8 +6073,9 @@
     "sheet": "Рисунок 3",
     "row": 173
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-173"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-173",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5939,8 +6099,9 @@
     "sheet": "Рисунок 3",
     "row": 174
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-174"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-174",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5964,8 +6125,9 @@
     "sheet": "Рисунок 3",
     "row": 175
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-175"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-175",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -5989,8 +6151,9 @@
     "sheet": "Рисунок 3",
     "row": 176
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-176"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-176",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -6014,8 +6177,9 @@
     "sheet": "Рисунок 3",
     "row": 177
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-177"
+   "source_locator": "Supplemental Table 3, patients A/B (individual assignment unresolved)",
+   "legacy_id": "f3-177",
+   "maternal_status": "unresolved"
   },
   {
    "carrier_id": null,
@@ -6114,8 +6278,10 @@
     "sheet": "Рисунок 3",
     "row": 181
    },
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application",
-   "legacy_id": "f3-181"
+   "source_locator": "Supplemental Table 3, patient A, sample 3",
+   "legacy_id": "f3-181",
+   "participant_id": "spath2021-A",
+   "maternal_status": "detected"
   },
   {
    "carrier_id": null,
@@ -6601,14 +6767,15 @@
     "row": 4
    },
    "id": "EC-janssen2024-001",
-   "legacy_id": "f4-004"
+   "legacy_id": "f4-004",
+   "source_locator": "Supplementary Table 5, p. 10, Full, F20 E45"
   },
   {
    "embryo": "Janssen2024_F20_E45",
    "pub": "janssen2024",
    "variant": "m.3243A>G",
    "cls": "pathogenic",
-   "fraction": "remaining_te",
+   "fraction": "residual_embryo",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 49.5,
    "src": {
@@ -6616,7 +6783,10 @@
     "row": 5
    },
    "id": "EC-janssen2024-002",
-   "legacy_id": "f4-005"
+   "legacy_id": "f4-005",
+   "source_locator": "Supplementary Table 5, p. 10, Full, F20 E45",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Janssen2024_F20_E46",
@@ -6631,14 +6801,15 @@
     "row": 6
    },
    "id": "EC-janssen2024-003",
-   "legacy_id": "f4-006"
+   "legacy_id": "f4-006",
+   "source_locator": "Supplementary Table 5, p. 10, Full, F20 E46"
   },
   {
    "embryo": "Janssen2024_F20_E46",
    "pub": "janssen2024",
    "variant": "m.3243A>G",
    "cls": "pathogenic",
-   "fraction": "remaining_te",
+   "fraction": "residual_embryo",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 67.7,
    "src": {
@@ -6646,7 +6817,10 @@
     "row": 7
    },
    "id": "EC-janssen2024-004",
-   "legacy_id": "f4-007"
+   "legacy_id": "f4-007",
+   "source_locator": "Supplementary Table 5, p. 10, Full, F20 E46",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Janssen2024_F20_E47",
@@ -6661,14 +6835,15 @@
     "row": 8
    },
    "id": "EC-janssen2024-005",
-   "legacy_id": "f4-008"
+   "legacy_id": "f4-008",
+   "source_locator": "Supplementary Table 5, p. 10, Full, F20 E47"
   },
   {
    "embryo": "Janssen2024_F20_E47",
    "pub": "janssen2024",
    "variant": "m.3243A>G",
    "cls": "pathogenic",
-   "fraction": "remaining_te",
+   "fraction": "residual_embryo",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 76.3,
    "src": {
@@ -6676,7 +6851,10 @@
     "row": 9
    },
    "id": "EC-janssen2024-006",
-   "legacy_id": "f4-009"
+   "legacy_id": "f4-009",
+   "source_locator": "Supplementary Table 5, p. 10, Full, F20 E47",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Janssen2024_F20_E48",
@@ -6691,14 +6869,15 @@
     "row": 10
    },
    "id": "EC-janssen2024-007",
-   "legacy_id": "f4-010"
+   "legacy_id": "f4-010",
+   "source_locator": "Supplementary Table 5, p. 10, Full, F20 E48"
   },
   {
    "embryo": "Janssen2024_F20_E48",
    "pub": "janssen2024",
    "variant": "m.3243A>G",
    "cls": "pathogenic",
-   "fraction": "remaining_te",
+   "fraction": "residual_embryo",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 38.6,
    "src": {
@@ -6706,7 +6885,10 @@
     "row": 11
    },
    "id": "EC-janssen2024-008",
-   "legacy_id": "f4-011"
+   "legacy_id": "f4-011",
+   "source_locator": "Supplementary Table 5, p. 10, Full, F20 E48",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_113",
@@ -6720,25 +6902,27 @@
     "sheet": "Рисунок 4",
     "row": 12
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_113",
    "id": "EC-rubens2025-001",
-   "legacy_id": "f4-012"
+   "legacy_id": "f4-012",
+   "source_locator": "Supplementary Table S1, embryo 113, days 5–6"
   },
   {
    "embryo": "Rubens_113",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 84.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 13
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_113",
    "id": "EC-rubens2025-002",
-   "legacy_id": "f4-013"
+   "legacy_id": "f4-013",
+   "source_locator": "Supplementary Table S1, embryo 113, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_114",
@@ -6752,25 +6936,27 @@
     "sheet": "Рисунок 4",
     "row": 14
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_114",
    "id": "EC-rubens2025-003",
-   "legacy_id": "f4-014"
+   "legacy_id": "f4-014",
+   "source_locator": "Supplementary Table S1, embryo 114, days 5–6"
   },
   {
    "embryo": "Rubens_114",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 86.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 15
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_114",
    "id": "EC-rubens2025-004",
-   "legacy_id": "f4-015"
+   "legacy_id": "f4-015",
+   "source_locator": "Supplementary Table S1, embryo 114, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_115",
@@ -6784,25 +6970,27 @@
     "sheet": "Рисунок 4",
     "row": 16
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_115",
    "id": "EC-rubens2025-005",
-   "legacy_id": "f4-016"
+   "legacy_id": "f4-016",
+   "source_locator": "Supplementary Table S1, embryo 115, days 5–6"
   },
   {
    "embryo": "Rubens_115",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 96.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 17
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_115",
    "id": "EC-rubens2025-006",
-   "legacy_id": "f4-017"
+   "legacy_id": "f4-017",
+   "source_locator": "Supplementary Table S1, embryo 115, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_116",
@@ -6816,9 +7004,9 @@
     "sheet": "Рисунок 4",
     "row": 18
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_116",
    "id": "EC-rubens2025-007",
-   "legacy_id": "f4-018"
+   "legacy_id": "f4-018",
+   "source_locator": "Supplementary Table S1, embryo 116, days 5–6"
   },
   {
    "embryo": "Rubens_116",
@@ -6832,25 +7020,27 @@
     "sheet": "Рисунок 4",
     "row": 19
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_116",
    "id": "EC-rubens2025-008",
-   "legacy_id": "f4-019"
+   "legacy_id": "f4-019",
+   "source_locator": "Supplementary Table S1, embryo 116, days 5–6"
   },
   {
    "embryo": "Rubens_116",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 88.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 20
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_116",
    "id": "EC-rubens2025-009",
-   "legacy_id": "f4-020"
+   "legacy_id": "f4-020",
+   "source_locator": "Supplementary Table S1, embryo 116, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_117",
@@ -6864,9 +7054,9 @@
     "sheet": "Рисунок 4",
     "row": 21
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_117",
    "id": "EC-rubens2025-010",
-   "legacy_id": "f4-021"
+   "legacy_id": "f4-021",
+   "source_locator": "Supplementary Table S1, embryo 117, days 5–6"
   },
   {
    "embryo": "Rubens_117",
@@ -6880,25 +7070,27 @@
     "sheet": "Рисунок 4",
     "row": 22
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_117",
    "id": "EC-rubens2025-011",
-   "legacy_id": "f4-022"
+   "legacy_id": "f4-022",
+   "source_locator": "Supplementary Table S1, embryo 117, days 5–6"
   },
   {
    "embryo": "Rubens_117",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 56.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 23
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_117",
    "id": "EC-rubens2025-012",
-   "legacy_id": "f4-023"
+   "legacy_id": "f4-023",
+   "source_locator": "Supplementary Table S1, embryo 117, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_118",
@@ -6912,25 +7104,31 @@
     "sheet": "Рисунок 4",
     "row": 24
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_118",
    "id": "EC-rubens2025-013",
-   "legacy_id": "f4-024"
+   "legacy_id": "f4-024",
+   "source_locator": "Supplementary Table S1, embryo 118, days 5–6",
+   "replicates_pct": [
+    84,
+    82
+   ]
   },
   {
    "embryo": "Rubens_118",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 82.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 25
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_118",
    "id": "EC-rubens2025-014",
-   "legacy_id": "f4-025"
+   "legacy_id": "f4-025",
+   "source_locator": "Supplementary Table S1, embryo 118, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_120",
@@ -6944,9 +7142,9 @@
     "sheet": "Рисунок 4",
     "row": 26
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_120",
    "id": "EC-rubens2025-015",
-   "legacy_id": "f4-026"
+   "legacy_id": "f4-026",
+   "source_locator": "Supplementary Table S1, embryo 120, days 5–6"
   },
   {
    "embryo": "Rubens_120",
@@ -6960,25 +7158,27 @@
     "sheet": "Рисунок 4",
     "row": 27
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_120",
    "id": "EC-rubens2025-016",
-   "legacy_id": "f4-027"
+   "legacy_id": "f4-027",
+   "source_locator": "Supplementary Table S1, embryo 120, days 5–6"
   },
   {
    "embryo": "Rubens_120",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 93.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 28
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_120",
    "id": "EC-rubens2025-017",
-   "legacy_id": "f4-028"
+   "legacy_id": "f4-028",
+   "source_locator": "Supplementary Table S1, embryo 120, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_123",
@@ -6992,9 +7192,9 @@
     "sheet": "Рисунок 4",
     "row": 29
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_123",
    "id": "EC-rubens2025-018",
-   "legacy_id": "f4-029"
+   "legacy_id": "f4-029",
+   "source_locator": "Supplementary Table S1, embryo 123, days 5–6"
   },
   {
    "embryo": "Rubens_123",
@@ -7008,25 +7208,27 @@
     "sheet": "Рисунок 4",
     "row": 30
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_123",
    "id": "EC-rubens2025-019",
-   "legacy_id": "f4-030"
+   "legacy_id": "f4-030",
+   "source_locator": "Supplementary Table S1, embryo 123, days 5–6"
   },
   {
    "embryo": "Rubens_123",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 88.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 31
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_123",
    "id": "EC-rubens2025-020",
-   "legacy_id": "f4-031"
+   "legacy_id": "f4-031",
+   "source_locator": "Supplementary Table S1, embryo 123, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_125",
@@ -7040,25 +7242,31 @@
     "sheet": "Рисунок 4",
     "row": 32
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_125",
    "id": "EC-rubens2025-021",
-   "legacy_id": "f4-032"
+   "legacy_id": "f4-032",
+   "source_locator": "Supplementary Table S1, embryo 125, days 5–6",
+   "replicates_pct": [
+    94,
+    94
+   ]
   },
   {
    "embryo": "Rubens_125",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 93.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 33
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_125",
    "id": "EC-rubens2025-022",
-   "legacy_id": "f4-033"
+   "legacy_id": "f4-033",
+   "source_locator": "Supplementary Table S1, embryo 125, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_126",
@@ -7072,25 +7280,27 @@
     "sheet": "Рисунок 4",
     "row": 34
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_126",
    "id": "EC-rubens2025-023",
-   "legacy_id": "f4-034"
+   "legacy_id": "f4-034",
+   "source_locator": "Supplementary Table S1, embryo 126, days 5–6"
   },
   {
    "embryo": "Rubens_126",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 94.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 35
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_126",
    "id": "EC-rubens2025-024",
-   "legacy_id": "f4-035"
+   "legacy_id": "f4-035",
+   "source_locator": "Supplementary Table S1, embryo 126, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_127",
@@ -7104,25 +7314,27 @@
     "sheet": "Рисунок 4",
     "row": 36
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_127",
    "id": "EC-rubens2025-025",
-   "legacy_id": "f4-036"
+   "legacy_id": "f4-036",
+   "source_locator": "Supplementary Table S1, embryo 127, days 5–6"
   },
   {
    "embryo": "Rubens_127",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 100.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 37
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_127",
    "id": "EC-rubens2025-026",
-   "legacy_id": "f4-037"
+   "legacy_id": "f4-037",
+   "source_locator": "Supplementary Table S1, embryo 127, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_128",
@@ -7136,9 +7348,9 @@
     "sheet": "Рисунок 4",
     "row": 38
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_128",
    "id": "EC-rubens2025-027",
-   "legacy_id": "f4-038"
+   "legacy_id": "f4-038",
+   "source_locator": "Supplementary Table S1, embryo 128, days 5–6"
   },
   {
    "embryo": "Rubens_128",
@@ -7152,25 +7364,27 @@
     "sheet": "Рисунок 4",
     "row": 39
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_128",
    "id": "EC-rubens2025-028",
-   "legacy_id": "f4-039"
+   "legacy_id": "f4-039",
+   "source_locator": "Supplementary Table S1, embryo 128, days 5–6"
   },
   {
    "embryo": "Rubens_128",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 100.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 40
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_128",
    "id": "EC-rubens2025-029",
-   "legacy_id": "f4-040"
+   "legacy_id": "f4-040",
+   "source_locator": "Supplementary Table S1, embryo 128, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_129",
@@ -7184,25 +7398,27 @@
     "sheet": "Рисунок 4",
     "row": 41
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_129",
    "id": "EC-rubens2025-030",
-   "legacy_id": "f4-041"
+   "legacy_id": "f4-041",
+   "source_locator": "Supplementary Table S1, embryo 129, days 5–6"
   },
   {
    "embryo": "Rubens_129",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 100.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 42
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_129",
    "id": "EC-rubens2025-031",
-   "legacy_id": "f4-042"
+   "legacy_id": "f4-042",
+   "source_locator": "Supplementary Table S1, embryo 129, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_130",
@@ -7216,25 +7432,27 @@
     "sheet": "Рисунок 4",
     "row": 43
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_130",
    "id": "EC-rubens2025-032",
-   "legacy_id": "f4-043"
+   "legacy_id": "f4-043",
+   "source_locator": "Supplementary Table S1, embryo 130, days 5–6"
   },
   {
    "embryo": "Rubens_130",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 100.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 44
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_130",
    "id": "EC-rubens2025-033",
-   "legacy_id": "f4-044"
+   "legacy_id": "f4-044",
+   "source_locator": "Supplementary Table S1, embryo 130, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_131",
@@ -7248,9 +7466,13 @@
     "sheet": "Рисунок 4",
     "row": 45
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_131",
    "id": "EC-rubens2025-034",
-   "legacy_id": "f4-045"
+   "legacy_id": "f4-045",
+   "source_locator": "Supplementary Table S1, embryo 131, days 5–6",
+   "replicates_pct": [
+    100,
+    100
+   ]
   },
   {
    "embryo": "Rubens_131",
@@ -7264,25 +7486,27 @@
     "sheet": "Рисунок 4",
     "row": 46
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_131",
    "id": "EC-rubens2025-035",
-   "legacy_id": "f4-046"
+   "legacy_id": "f4-046",
+   "source_locator": "Supplementary Table S1, embryo 131, days 5–6"
   },
   {
    "embryo": "Rubens_131",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 100.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 47
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_131",
    "id": "EC-rubens2025-036",
-   "legacy_id": "f4-047"
+   "legacy_id": "f4-047",
+   "source_locator": "Supplementary Table S1, embryo 131, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_132",
@@ -7296,9 +7520,9 @@
     "sheet": "Рисунок 4",
     "row": 48
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_132",
    "id": "EC-rubens2025-037",
-   "legacy_id": "f4-048"
+   "legacy_id": "f4-048",
+   "source_locator": "Supplementary Table S1, embryo 132, days 5–6"
   },
   {
    "embryo": "Rubens_132",
@@ -7312,25 +7536,27 @@
     "sheet": "Рисунок 4",
     "row": 49
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_132",
    "id": "EC-rubens2025-038",
-   "legacy_id": "f4-049"
+   "legacy_id": "f4-049",
+   "source_locator": "Supplementary Table S1, embryo 132, days 5–6"
   },
   {
    "embryo": "Rubens_132",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 100.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 50
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_132",
    "id": "EC-rubens2025-039",
-   "legacy_id": "f4-050"
+   "legacy_id": "f4-050",
+   "source_locator": "Supplementary Table S1, embryo 132, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_134",
@@ -7344,25 +7570,27 @@
     "sheet": "Рисунок 4",
     "row": 51
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_134",
    "id": "EC-rubens2025-040",
-   "legacy_id": "f4-051"
+   "legacy_id": "f4-051",
+   "source_locator": "Supplementary Table S1, embryo 134, days 5–6"
   },
   {
    "embryo": "Rubens_134",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 100.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 52
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_134",
    "id": "EC-rubens2025-041",
-   "legacy_id": "f4-052"
+   "legacy_id": "f4-052",
+   "source_locator": "Supplementary Table S1, embryo 134, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_135",
@@ -7376,25 +7604,27 @@
     "sheet": "Рисунок 4",
     "row": 53
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_135",
    "id": "EC-rubens2025-042",
-   "legacy_id": "f4-053"
+   "legacy_id": "f4-053",
+   "source_locator": "Supplementary Table S1, embryo 135, days 5–6"
   },
   {
    "embryo": "Rubens_135",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 100.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 54
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_135",
    "id": "EC-rubens2025-043",
-   "legacy_id": "f4-054"
+   "legacy_id": "f4-054",
+   "source_locator": "Supplementary Table S1, embryo 135, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_136",
@@ -7408,25 +7638,27 @@
     "sheet": "Рисунок 4",
     "row": 55
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_136",
    "id": "EC-rubens2025-044",
-   "legacy_id": "f4-055"
+   "legacy_id": "f4-055",
+   "source_locator": "Supplementary Table S1, embryo 136, days 5–6"
   },
   {
    "embryo": "Rubens_136",
    "pub": "rubens2025",
    "variant": "HV2 polymorphism",
    "cls": "neutral_polymorphism",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 100.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 56
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_136",
    "id": "EC-rubens2025-045",
-   "legacy_id": "f4-056"
+   "legacy_id": "f4-056",
+   "source_locator": "Supplementary Table S1, embryo 136, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_55",
@@ -7440,9 +7672,9 @@
     "sheet": "Рисунок 4",
     "row": 57
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_55",
    "id": "EC-rubens2025-046",
-   "legacy_id": "f4-057"
+   "legacy_id": "f4-057",
+   "source_locator": "Supplementary Table S1, embryo 55, days 5–6"
   },
   {
    "embryo": "Rubens_55",
@@ -7456,9 +7688,9 @@
     "sheet": "Рисунок 4",
     "row": 58
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_55",
    "id": "EC-rubens2025-047",
-   "legacy_id": "f4-058"
+   "legacy_id": "f4-058",
+   "source_locator": "Supplementary Table S1, embryo 55, days 5–6"
   },
   {
    "embryo": "Rubens_56",
@@ -7472,25 +7704,27 @@
     "sheet": "Рисунок 4",
     "row": 59
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_56",
    "id": "EC-rubens2025-048",
-   "legacy_id": "f4-059"
+   "legacy_id": "f4-059",
+   "source_locator": "Supplementary Table S1, embryo 56, days 5–6"
   },
   {
    "embryo": "Rubens_56",
    "pub": "rubens2025",
    "variant": "m.8344A>G",
    "cls": "pathogenic",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 70.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 60
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_56",
    "id": "EC-rubens2025-049",
-   "legacy_id": "f4-060"
+   "legacy_id": "f4-060",
+   "source_locator": "Supplementary Table S1, embryo 56, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Rubens_57",
@@ -7504,9 +7738,9 @@
     "sheet": "Рисунок 4",
     "row": 61
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_57",
    "id": "EC-rubens2025-050",
-   "legacy_id": "f4-061"
+   "legacy_id": "f4-061",
+   "source_locator": "Supplementary Table S1, embryo 57, days 5–6"
   },
   {
    "embryo": "Rubens_57",
@@ -7520,9 +7754,9 @@
     "sheet": "Рисунок 4",
     "row": 62
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_57",
    "id": "EC-rubens2025-051",
-   "legacy_id": "f4-062"
+   "legacy_id": "f4-062",
+   "source_locator": "Supplementary Table S1, embryo 57, days 5–6"
   },
   {
    "embryo": "Rubens_61",
@@ -7536,9 +7770,9 @@
     "sheet": "Рисунок 4",
     "row": 63
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_61",
    "id": "EC-rubens2025-052",
-   "legacy_id": "f4-063"
+   "legacy_id": "f4-063",
+   "source_locator": "Supplementary Table S1, embryo 61, days 5–6"
   },
   {
    "embryo": "Rubens_61",
@@ -7552,9 +7786,9 @@
     "sheet": "Рисунок 4",
     "row": 64
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_61",
    "id": "EC-rubens2025-053",
-   "legacy_id": "f4-064"
+   "legacy_id": "f4-064",
+   "source_locator": "Supplementary Table S1, embryo 61, days 5–6"
   },
   {
    "embryo": "Rubens_105",
@@ -7568,25 +7802,27 @@
     "sheet": "Рисунок 4",
     "row": 65
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_105",
    "id": "EC-rubens2025-054",
-   "legacy_id": "f4-065"
+   "legacy_id": "f4-065",
+   "source_locator": "Supplementary Table S1, embryo 105, days 5–6"
   },
   {
    "embryo": "Rubens_105",
    "pub": "rubens2025",
    "variant": "m.8993T>C",
    "cls": "pathogenic",
-   "fraction": "remaining_te",
+   "fraction": "residual_cells",
    "fraction_raw": "Оставшаяся ТЭ",
    "value": 73.0,
    "src": {
     "sheet": "Рисунок 4",
     "row": 66
    },
-   "source_locator": "Supplementary Table S1; embryo Rubens_105",
    "id": "EC-rubens2025-055",
-   "legacy_id": "f4-066"
+   "legacy_id": "f4-066",
+   "source_locator": "Supplementary Table S1, embryo 105, days 5–6",
+   "fraction_source": "remaining_te",
+   "legacy_fraction": "remaining_te"
   },
   {
    "embryo": "Tofilo_1",
@@ -7600,25 +7836,27 @@
     "sheet": "Рисунок 4",
     "row": 67
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_1",
    "id": "EC-tofilo2026-001",
-   "legacy_id": "f4-067"
+   "legacy_id": "f4-067",
+   "source_locator": "ESM 2, Table S2, I, embryo 1. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_1",
    "pub": "tofilo2026",
    "variant": "m.14487T>C",
    "cls": "pathogenic",
-   "fraction": "icm",
+   "fraction": "icm_plus",
    "fraction_raw": "ВКМ",
    "value": 12.2,
    "src": {
     "sheet": "Рисунок 4",
     "row": 68
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_1",
    "id": "EC-tofilo2026-002",
-   "legacy_id": "f4-068"
+   "legacy_id": "f4-068",
+   "source_locator": "ESM 2, Table S2, I, embryo 1. ESM 1, Fig. S2",
+   "fraction_source": "icm",
+   "legacy_fraction": "icm"
   },
   {
    "embryo": "Tofilo_1",
@@ -7632,9 +7870,9 @@
     "sheet": "Рисунок 4",
     "row": 69
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_1",
    "id": "EC-tofilo2026-003",
-   "legacy_id": "f4-069"
+   "legacy_id": "f4-069",
+   "source_locator": "ESM 2, Table S2, I, embryo 1. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_2",
@@ -7648,25 +7886,27 @@
     "sheet": "Рисунок 4",
     "row": 70
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_2",
    "id": "EC-tofilo2026-004",
-   "legacy_id": "f4-070"
+   "legacy_id": "f4-070",
+   "source_locator": "ESM 2, Table S2, I, embryo 2. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_2",
    "pub": "tofilo2026",
    "variant": "m.14487T>C",
    "cls": "pathogenic",
-   "fraction": "icm",
+   "fraction": "icm_plus",
    "fraction_raw": "ВКМ",
    "value": 99.6,
    "src": {
     "sheet": "Рисунок 4",
     "row": 71
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_2",
    "id": "EC-tofilo2026-005",
-   "legacy_id": "f4-071"
+   "legacy_id": "f4-071",
+   "source_locator": "ESM 2, Table S2, I, embryo 2. ESM 1, Fig. S2",
+   "fraction_source": "icm",
+   "legacy_fraction": "icm"
   },
   {
    "embryo": "Tofilo_2",
@@ -7680,9 +7920,9 @@
     "sheet": "Рисунок 4",
     "row": 72
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_2",
    "id": "EC-tofilo2026-006",
-   "legacy_id": "f4-072"
+   "legacy_id": "f4-072",
+   "source_locator": "ESM 2, Table S2, I, embryo 2. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_3",
@@ -7696,9 +7936,9 @@
     "sheet": "Рисунок 4",
     "row": 73
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_3",
    "id": "EC-tofilo2026-007",
-   "legacy_id": "f4-073"
+   "legacy_id": "f4-073",
+   "source_locator": "ESM 2, Table S2, I, embryo 3. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_3",
@@ -7716,9 +7956,9 @@
    "corrections": [
     "corr-tofilo2026-e3-fraction"
    ],
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_3",
    "id": "EC-tofilo2026-008",
-   "legacy_id": "f4-074"
+   "legacy_id": "f4-074",
+   "source_locator": "ESM 2, Table S2, I, embryo 3. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_4",
@@ -7732,9 +7972,9 @@
     "sheet": "Рисунок 4",
     "row": 75
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_4",
    "id": "EC-tofilo2026-009",
-   "legacy_id": "f4-075"
+   "legacy_id": "f4-075",
+   "source_locator": "ESM 2, Table S2, I, embryo 4. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_4",
@@ -7752,9 +7992,9 @@
    "corrections": [
     "corr-tofilo2026-e4-fraction"
    ],
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_4",
    "id": "EC-tofilo2026-010",
-   "legacy_id": "f4-076"
+   "legacy_id": "f4-076",
+   "source_locator": "ESM 2, Table S2, I, embryo 4. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_5",
@@ -7768,25 +8008,27 @@
     "sheet": "Рисунок 4",
     "row": 77
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_5",
    "id": "EC-tofilo2026-011",
-   "legacy_id": "f4-077"
+   "legacy_id": "f4-077",
+   "source_locator": "ESM 2, Table S2, I, embryo 5. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_5",
    "pub": "tofilo2026",
    "variant": "m.14487T>C",
    "cls": "pathogenic",
-   "fraction": "icm",
+   "fraction": "icm_plus",
    "fraction_raw": "ВКМ",
    "value": 72.3,
    "src": {
     "sheet": "Рисунок 4",
     "row": 78
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_5",
    "id": "EC-tofilo2026-012",
-   "legacy_id": "f4-078"
+   "legacy_id": "f4-078",
+   "source_locator": "ESM 2, Table S2, I, embryo 5. ESM 1, Fig. S2",
+   "fraction_source": "icm",
+   "legacy_fraction": "icm"
   },
   {
    "embryo": "Tofilo_5",
@@ -7800,9 +8042,9 @@
     "sheet": "Рисунок 4",
     "row": 79
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_5",
    "id": "EC-tofilo2026-013",
-   "legacy_id": "f4-079"
+   "legacy_id": "f4-079",
+   "source_locator": "ESM 2, Table S2, I, embryo 5. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_6",
@@ -7816,16 +8058,16 @@
     "sheet": "Рисунок 4",
     "row": 80
    },
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_6",
    "id": "EC-tofilo2026-014",
-   "legacy_id": "f4-080"
+   "legacy_id": "f4-080",
+   "source_locator": "ESM 2, Table S2, I, embryo 6. ESM 1, Fig. S2"
   },
   {
    "embryo": "Tofilo_6",
    "pub": "tofilo2026",
    "variant": "m.14487T>C",
    "cls": "pathogenic",
-   "fraction": "icm",
+   "fraction": "icm_plus",
    "fraction_raw": "ВКМ",
    "value": 11.3,
    "src": {
@@ -7836,9 +8078,11 @@
    "corrections": [
     "corr-tofilo2026-e6-icm"
    ],
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_6",
    "id": "EC-tofilo2026-015",
-   "legacy_id": "f4-081"
+   "legacy_id": "f4-081",
+   "source_locator": "ESM 2, Table S2, I, embryo 6. ESM 1, Fig. S2",
+   "fraction_source": "icm",
+   "legacy_fraction": "icm"
   },
   {
    "embryo": "Tofilo_6",
@@ -7856,9 +8100,9 @@
    "corrections": [
     "corr-tofilo2026-e6-remaining-te"
    ],
-   "source_locator": "ESM 2, Supplementary Table S2; embryo Tofilo_6",
    "id": "EC-tofilo2026-016",
-   "legacy_id": "f4-082"
+   "legacy_id": "f4-082",
+   "source_locator": "ESM 2, Table S2, I, embryo 6. ESM 1, Fig. S2"
   },
   {
    "embryo": "Treff_blastocyst_1",
@@ -7872,9 +8116,14 @@
     "sheet": "Рисунок 4",
     "row": 83
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_1",
    "id": "EC-treff2012-001",
-   "legacy_id": "f4-083"
+   "legacy_id": "f4-083",
+   "source_locator": "Table 2, p. 1239, blastocyst 1",
+   "replicates_pct": [
+    19,
+    27,
+    25
+   ]
   },
   {
    "embryo": "Treff_blastocyst_1",
@@ -7888,9 +8137,9 @@
     "sheet": "Рисунок 4",
     "row": 84
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_1",
    "id": "EC-treff2012-002",
-   "legacy_id": "f4-084"
+   "legacy_id": "f4-084",
+   "source_locator": "Table 2, p. 1239, blastocyst 1"
   },
   {
    "embryo": "Treff_blastocyst_2",
@@ -7904,9 +8153,14 @@
     "sheet": "Рисунок 4",
     "row": 85
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_2",
    "id": "EC-treff2012-003",
-   "legacy_id": "f4-085"
+   "legacy_id": "f4-085",
+   "source_locator": "Table 2, p. 1239, blastocyst 2",
+   "replicates_pct": [
+    75,
+    86,
+    84
+   ]
   },
   {
    "embryo": "Treff_blastocyst_2",
@@ -7920,9 +8174,9 @@
     "sheet": "Рисунок 4",
     "row": 86
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_2",
    "id": "EC-treff2012-004",
-   "legacy_id": "f4-086"
+   "legacy_id": "f4-086",
+   "source_locator": "Table 2, p. 1239, blastocyst 2"
   },
   {
    "embryo": "Treff_blastocyst_3",
@@ -7936,9 +8190,15 @@
     "sheet": "Рисунок 4",
     "row": 87
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_3",
    "id": "EC-treff2012-005",
-   "legacy_id": "f4-087"
+   "legacy_id": "f4-087",
+   "source_locator": "Table 2, p. 1239, blastocyst 3",
+   "replicates_pct": [
+    87,
+    90,
+    94,
+    94
+   ]
   },
   {
    "embryo": "Treff_blastocyst_3",
@@ -7952,9 +8212,9 @@
     "sheet": "Рисунок 4",
     "row": 88
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_3",
    "id": "EC-treff2012-006",
-   "legacy_id": "f4-088"
+   "legacy_id": "f4-088",
+   "source_locator": "Table 2, p. 1239, blastocyst 3"
   },
   {
    "embryo": "Treff_blastocyst_4",
@@ -7968,9 +8228,14 @@
     "sheet": "Рисунок 4",
     "row": 89
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_4",
    "id": "EC-treff2012-007",
-   "legacy_id": "f4-089"
+   "legacy_id": "f4-089",
+   "source_locator": "Table 2, p. 1239, blastocyst 4",
+   "replicates_pct": [
+    88,
+    91,
+    86
+   ]
   },
   {
    "embryo": "Treff_blastocyst_4",
@@ -7984,9 +8249,9 @@
     "sheet": "Рисунок 4",
     "row": 90
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_4",
    "id": "EC-treff2012-008",
-   "legacy_id": "f4-090"
+   "legacy_id": "f4-090",
+   "source_locator": "Table 2, p. 1239, blastocyst 4"
   },
   {
    "embryo": "Treff_blastocyst_5",
@@ -8000,9 +8265,15 @@
     "sheet": "Рисунок 4",
     "row": 91
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_5",
    "id": "EC-treff2012-009",
-   "legacy_id": "f4-091"
+   "legacy_id": "f4-091",
+   "source_locator": "Table 2, p. 1239, blastocyst 5",
+   "replicates_pct": [
+    79,
+    85,
+    83,
+    80
+   ]
   },
   {
    "embryo": "Treff_blastocyst_5",
@@ -8016,9 +8287,14 @@
     "sheet": "Рисунок 4",
     "row": 92
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_5",
    "id": "EC-treff2012-010",
-   "legacy_id": "f4-092"
+   "legacy_id": "f4-092",
+   "source_locator": "Table 2, p. 1239, blastocyst 5",
+   "replicates_pct": [
+    81,
+    84,
+    85
+   ]
   },
   {
    "embryo": "Treff_blastocyst_6",
@@ -8032,9 +8308,14 @@
     "sheet": "Рисунок 4",
     "row": 93
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_6",
    "id": "EC-treff2012-011",
-   "legacy_id": "f4-093"
+   "legacy_id": "f4-093",
+   "source_locator": "Table 2, p. 1239, blastocyst 6",
+   "replicates_pct": [
+    36,
+    35,
+    38
+   ]
   },
   {
    "embryo": "Treff_blastocyst_6",
@@ -8048,9 +8329,14 @@
     "sheet": "Рисунок 4",
     "row": 94
    },
-   "source_locator": "Table 1; embryo Treff_blastocyst_6",
    "id": "EC-treff2012-012",
-   "legacy_id": "f4-094"
+   "legacy_id": "f4-094",
+   "source_locator": "Table 2, p. 1239, blastocyst 6",
+   "replicates_pct": [
+    39,
+    41,
+    38
+   ]
   }
  ],
  "cleavage": [
@@ -8067,7 +8353,9 @@
     "row": 4
    },
    "id": "CL-monnot2011-001",
-   "legacy_id": "cl-004"
+   "legacy_id": "cl-004",
+   "source_locator": "Table 3, patient 2, embryo 1, blastomeres 1–2",
+   "range_qualifier": "both_not_detected"
   },
   {
    "embryo": "Monnot2011_P2_emb2",
@@ -8082,7 +8370,9 @@
     "row": 5
    },
    "id": "CL-monnot2011-002",
-   "legacy_id": "cl-005"
+   "legacy_id": "cl-005",
+   "source_locator": "Table 3, patient 2, embryo 2, blastomeres 1–2",
+   "range_qualifier": "both_not_detected"
   },
   {
    "embryo": "Monnot2011_P2_emb3",
@@ -8097,7 +8387,9 @@
     "row": 6
    },
    "id": "CL-monnot2011-003",
-   "legacy_id": "cl-006"
+   "legacy_id": "cl-006",
+   "source_locator": "Table 3, patient 2, embryo 3, blastomeres 1–2",
+   "range_qualifier": "both_not_detected"
   },
   {
    "embryo": "Monnot2011_P2_emb7",
@@ -8112,7 +8404,9 @@
     "row": 7
    },
    "id": "CL-monnot2011-004",
-   "legacy_id": "cl-007"
+   "legacy_id": "cl-007",
+   "source_locator": "Table 3, patient 2, embryo 7, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb8",
@@ -8127,7 +8421,9 @@
     "row": 8
    },
    "id": "CL-monnot2011-005",
-   "legacy_id": "cl-008"
+   "legacy_id": "cl-008",
+   "source_locator": "Table 3, patient 2, embryo 8, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb9",
@@ -8142,7 +8438,9 @@
     "row": 9
    },
    "id": "CL-monnot2011-006",
-   "legacy_id": "cl-009"
+   "legacy_id": "cl-009",
+   "source_locator": "Table 3, patient 2, embryo 9, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb10",
@@ -8157,7 +8455,9 @@
     "row": 10
    },
    "id": "CL-monnot2011-007",
-   "legacy_id": "cl-010"
+   "legacy_id": "cl-010",
+   "source_locator": "Table 3, patient 2, embryo 10, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb11",
@@ -8172,7 +8472,9 @@
     "row": 11
    },
    "id": "CL-monnot2011-008",
-   "legacy_id": "cl-011"
+   "legacy_id": "cl-011",
+   "source_locator": "Table 3, patient 2, embryo 11, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb12",
@@ -8187,7 +8489,9 @@
     "row": 12
    },
    "id": "CL-monnot2011-009",
-   "legacy_id": "cl-012"
+   "legacy_id": "cl-012",
+   "source_locator": "Table 3, patient 2, embryo 12, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb13",
@@ -8202,7 +8506,9 @@
     "row": 13
    },
    "id": "CL-monnot2011-010",
-   "legacy_id": "cl-013"
+   "legacy_id": "cl-013",
+   "source_locator": "Table 3, patient 2, embryo 13, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb15",
@@ -8217,7 +8523,9 @@
     "row": 14
    },
    "id": "CL-monnot2011-011",
-   "legacy_id": "cl-014"
+   "legacy_id": "cl-014",
+   "source_locator": "Table 3, patient 2, embryo 15, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb17",
@@ -8232,7 +8540,9 @@
     "row": 15
    },
    "id": "CL-monnot2011-012",
-   "legacy_id": "cl-015"
+   "legacy_id": "cl-015",
+   "source_locator": "Table 3, patient 2, embryo 17, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb18",
@@ -8247,7 +8557,9 @@
     "row": 16
    },
    "id": "CL-monnot2011-013",
-   "legacy_id": "cl-016"
+   "legacy_id": "cl-016",
+   "source_locator": "Table 3, patient 2, embryo 18, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb23",
@@ -8262,7 +8574,9 @@
     "row": 17
    },
    "id": "CL-monnot2011-014",
-   "legacy_id": "cl-017"
+   "legacy_id": "cl-017",
+   "source_locator": "Table 3, patient 2, embryo 23, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb26",
@@ -8277,7 +8591,9 @@
     "row": 18
    },
    "id": "CL-monnot2011-015",
-   "legacy_id": "cl-018"
+   "legacy_id": "cl-018",
+   "source_locator": "Table 3, patient 2, embryo 26, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb27",
@@ -8292,7 +8608,9 @@
     "row": 19
    },
    "id": "CL-monnot2011-016",
-   "legacy_id": "cl-019"
+   "legacy_id": "cl-019",
+   "source_locator": "Table 3, patient 2, embryo 27, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb30",
@@ -8307,7 +8625,9 @@
     "row": 20
    },
    "id": "CL-monnot2011-017",
-   "legacy_id": "cl-020"
+   "legacy_id": "cl-020",
+   "source_locator": "Table 3, patient 2, embryo 30, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb31",
@@ -8322,7 +8642,9 @@
     "row": 21
    },
    "id": "CL-monnot2011-018",
-   "legacy_id": "cl-021"
+   "legacy_id": "cl-021",
+   "source_locator": "Table 3, patient 2, embryo 31, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb32",
@@ -8337,7 +8659,9 @@
     "row": 22
    },
    "id": "CL-monnot2011-019",
-   "legacy_id": "cl-022"
+   "legacy_id": "cl-022",
+   "source_locator": "Table 3, patient 2, embryo 32, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb33",
@@ -8352,7 +8676,9 @@
     "row": 23
    },
    "id": "CL-monnot2011-020",
-   "legacy_id": "cl-023"
+   "legacy_id": "cl-023",
+   "source_locator": "Table 3, patient 2, embryo 33, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb34",
@@ -8367,7 +8693,9 @@
     "row": 24
    },
    "id": "CL-monnot2011-021",
-   "legacy_id": "cl-024"
+   "legacy_id": "cl-024",
+   "source_locator": "Table 3, patient 2, embryo 34, blastomeres 1–2",
+   "range_qualifier": "exact"
   },
   {
    "embryo": "Monnot2011_P2_emb35",
@@ -8382,7 +8710,9 @@
     "row": 25
    },
    "id": "CL-monnot2011-022",
-   "legacy_id": "cl-025"
+   "legacy_id": "cl-025",
+   "source_locator": "Table 3, patient 2, embryo 35, blastomeres 1–2",
+   "range_qualifier": "exact"
   }
  ],
  "fig5": [
@@ -8408,7 +8738,12 @@
    "value": 49.7,
    "q": "exact",
    "value_raw": null,
-   "source_locator": "Table 3"
+   "embryo_publication": "ji2021",
+   "embryo_locator": "Table 3, embryo 2.1",
+   "outcome_locator": "Results, p. 3257",
+   "source_locator": "ji2021: Table 3, embryo 2.1. ji2021: Results, p. 3257",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C12b",
@@ -8416,7 +8751,7 @@
    "pub": "ji2021",
    "variant": "m.3697G>A",
    "phase": "prenatal",
-   "tissue": "fetal_tissue",
+   "tissue": "fetal_placental_mean",
    "tissue_raw": "ткани плода (среднее)",
    "age": null,
    "method": null,
@@ -8432,7 +8767,22 @@
    "value": 47.7,
    "q": "exact",
    "value_raw": null,
-   "source_locator": "Table 3"
+   "embryo_publication": "ji2021",
+   "embryo_locator": "Table 3, embryo 2.1",
+   "outcome_locator": "Table 4, p. 3258",
+   "source_locator": "ji2021: Table 3, embryo 2.1. ji2021: Table 4, p. 3258",
+   "source_type": "primary",
+   "reviews": [],
+   "tissue_source": "fetal_tissue",
+   "components_pct": [
+    46.1,
+    46.3,
+    45.4,
+    48.4,
+    48.2,
+    49.0,
+    50.4
+   ]
   },
   {
    "id": "C1a",
@@ -8456,7 +8806,13 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Table 1 / Fig. 1"
+   "embryo_publication": "steffann2006",
+   "embryo_locator": "Results",
+   "outcome_locator": "Fig. 1, lane 7, Results",
+   "source_locator": "steffann2006: Results. steffann2006: Fig. 1, lane 7, Results",
+   "source_type": "primary",
+   "reviews": [],
+   "linkage": "double_transfer_concordant_category"
   },
   {
    "id": "C1b",
@@ -8480,7 +8836,13 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Table 1 / Fig. 1"
+   "embryo_publication": "steffann2006",
+   "embryo_locator": "Results",
+   "outcome_locator": "Fig. 1, lane 8, Results",
+   "source_locator": "steffann2006: Results. steffann2006: Fig. 1, lane 8, Results",
+   "source_type": "primary",
+   "reviews": [],
+   "linkage": "double_transfer_concordant_category"
   },
   {
    "id": "C2",
@@ -8504,7 +8866,25 @@
    "value": 4.0,
    "q": "exact",
    "value_raw": null,
-   "source_locator": "Conference abstract; values via Castelluccio 2025 / Smeets 2023 (primary full text unavailable)"
+   "embryo_publication": "thorburn2009",
+   "embryo_locator": "Castelluccio 2025, Table 1. Smeets 2023, Table 14.1",
+   "outcome_locator": "Castelluccio 2025, Table 1. Smeets 2023, text (4%), Table 14.1 (3–5%)",
+   "source_locator": "thorburn2009: Castelluccio 2025, Table 1. Smeets 2023, Table 14.1. thorburn2009: Castelluccio 2025, Table 1. Smeets 2023, text (4%), Table 14.1 (3–5%)",
+   "source_type": "secondary",
+   "reviews": [
+    {
+     "author": "Castelluccio",
+     "year": 2025,
+     "doi": "10.1093/humupd/dmaf004",
+     "locator": "Table 1"
+    },
+    {
+     "author": "Smeets",
+     "year": 2023,
+     "doi": "10.1016/B978-0-12-821751-1.00004-X",
+     "locator": "Table 14.1, text"
+    }
+   ]
   },
   {
    "id": "C3",
@@ -8528,7 +8908,20 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Tables 1–2"
+   "embryo_publication": "sallevelt2013",
+   "embryo_locator": "Castelluccio 2025, Table 1",
+   "outcome_locator": "Castelluccio 2025, Table 1",
+   "source_locator": "Castelluccio 2025, Table 1",
+   "source_type": "secondary",
+   "reviews": [
+    {
+     "author": "Castelluccio",
+     "year": 2025,
+     "doi": "10.1093/humupd/dmaf004",
+     "locator": "Table 1"
+    }
+   ],
+   "linkage": "double_transfer_concordant_category"
   },
   {
    "id": "C5a",
@@ -8552,8 +8945,13 @@
    "value": 15.0,
    "q": "exact",
    "value_raw": null,
-   "source_locator": "Table 1; Treff 2012, Methods; Atlas worksheet «Рисунок 5», row 10",
-   "correction_id": "method-C5a"
+   "source_locator": "treff2012: Table 1, blastocyst 8, p. 1238. treff2012: Results, Analysis of Oocytes, Embryos, and Newborn DNA, p. 1238",
+   "correction_id": "method-C5a",
+   "embryo_publication": "treff2012",
+   "embryo_locator": "Table 1, blastocyst 8, p. 1238",
+   "outcome_locator": "Results, Analysis of Oocytes, Embryos, and Newborn DNA, p. 1238",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C6a",
@@ -8577,7 +8975,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Table 1"
+   "embryo_publication": "heindryckx2014",
+   "embryo_locator": "Table 1, blastocyst 11",
+   "outcome_locator": "Results §3.3, Methods §2.3–2.4",
+   "source_locator": "heindryckx2014: Table 1, blastocyst 11. heindryckx2014: Results §3.3, Methods §2.3–2.4",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C6b",
@@ -8601,7 +9004,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Table 1"
+   "embryo_publication": "heindryckx2014",
+   "embryo_locator": "Table 1, blastocyst 11",
+   "outcome_locator": "Results §3.3, Methods §2.3–2.4",
+   "source_locator": "heindryckx2014: Table 1, blastocyst 11. heindryckx2014: Results §3.3, Methods §2.3–2.4",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C6c",
@@ -8625,7 +9033,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Table 1"
+   "embryo_publication": "heindryckx2014",
+   "embryo_locator": "Table 1, blastocyst 11",
+   "outcome_locator": "Results §3.3, Methods §2.3–2.4",
+   "source_locator": "heindryckx2014: Table 1, blastocyst 11. heindryckx2014: Results §3.3, Methods §2.3–2.4",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C9a",
@@ -8649,7 +9062,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application"
+   "embryo_publication": "spath2021",
+   "embryo_locator": "Supplemental Table 3, patient B",
+   "outcome_locator": "Supplemental Table 4, Results, p. 1527",
+   "source_locator": "spath2021: Supplemental Table 3, patient B. spath2021: Supplemental Table 4, Results, p. 1527",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C9b",
@@ -8673,7 +9091,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Supplemental Table 3; p. 1526, Results of Clinical Application"
+   "embryo_publication": "spath2021",
+   "embryo_locator": "Supplemental Table 3, patient B",
+   "outcome_locator": "Supplemental Table 4, Results, p. 1527, weeks 2 and 3",
+   "source_locator": "spath2021: Supplemental Table 3, patient B. spath2021: Supplemental Table 4, Results, p. 1527, weeks 2 and 3",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C5b",
@@ -8697,7 +9120,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Table 1"
+   "embryo_publication": "treff2012",
+   "embryo_locator": "Table 1, blastocyst 8, p. 1238",
+   "outcome_locator": "Results, Analysis of Oocytes, Embryos, and Newborn DNA, p. 1238",
+   "source_locator": "treff2012: Table 1, blastocyst 8, p. 1238. treff2012: Results, Analysis of Oocytes, Embryos, and Newborn DNA, p. 1238",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C5c",
@@ -8721,7 +9149,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Table 1"
+   "embryo_publication": "treff2012",
+   "embryo_locator": "Table 1, blastocyst 8, p. 1238",
+   "outcome_locator": "Results, Analysis of Oocytes, Embryos, and Newborn DNA, p. 1238",
+   "source_locator": "treff2012: Table 1, blastocyst 8, p. 1238. treff2012: Results, Analysis of Oocytes, Embryos, and Newborn DNA, p. 1238",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C5d",
@@ -8745,7 +9178,12 @@
    "value": 10.0,
    "q": "less_than",
    "value_raw": "кровь (менее 10%; цензурированное значение)",
-   "source_locator": "Table 1"
+   "embryo_publication": "treff2012",
+   "embryo_locator": "Table 1, blastocyst 8, p. 1238",
+   "outcome_locator": "Results, Analysis of Oocytes, Embryos, and Newborn DNA, p. 1238",
+   "source_locator": "treff2012: Table 1, blastocyst 8, p. 1238. treff2012: Results, Analysis of Oocytes, Embryos, and Newborn DNA, p. 1238",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C5e",
@@ -8768,7 +9206,13 @@
    "emb_raw": null,
    "value": 47.0,
    "q": "exact",
-   "value_raw": null
+   "value_raw": null,
+   "embryo_publication": "treff2012",
+   "embryo_locator": "Table 1, blastocyst 8, p. 1238",
+   "outcome_locator": "Clinical follow-up, Table S1",
+   "source_locator": "treff2012: Table 1, blastocyst 8, p. 1238. mitalipov2014: Clinical follow-up, Table S1",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C5f",
@@ -8791,7 +9235,13 @@
    "emb_raw": null,
    "value": 46.0,
    "q": "exact",
-   "value_raw": null
+   "value_raw": null,
+   "embryo_publication": "treff2012",
+   "embryo_locator": "Table 1, blastocyst 8, p. 1238",
+   "outcome_locator": "Clinical follow-up, Table S1",
+   "source_locator": "treff2012: Table 1, blastocyst 8, p. 1238. mitalipov2014: Clinical follow-up, Table S1",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C5g",
@@ -8814,7 +9264,13 @@
    "emb_raw": null,
    "value": 52.0,
    "q": "exact",
-   "value_raw": null
+   "value_raw": null,
+   "embryo_publication": "treff2012",
+   "embryo_locator": "Table 1, blastocyst 8, p. 1238",
+   "outcome_locator": "Clinical follow-up, Table S1",
+   "source_locator": "treff2012: Table 1, blastocyst 8, p. 1238. mitalipov2014: Clinical follow-up, Table S1",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C5h",
@@ -8837,7 +9293,13 @@
    "emb_raw": null,
    "value": 42.0,
    "q": "exact",
-   "value_raw": null
+   "value_raw": null,
+   "embryo_publication": "treff2012",
+   "embryo_locator": "Table 1, blastocyst 8, p. 1238",
+   "outcome_locator": "Clinical follow-up, Table S1",
+   "source_locator": "treff2012: Table 1, blastocyst 8, p. 1238. mitalipov2014: Clinical follow-up, Table S1",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C14a",
@@ -8861,7 +9323,12 @@
    "value": 1.5,
    "q": "exact",
    "value_raw": null,
-   "source_locator": "Supplementary Table S1"
+   "embryo_publication": "hu2026",
+   "embryo_locator": "Fig. 2, E6",
+   "outcome_locator": "Prenatal genetic diagnosis and postnatal follow-up, Supplementary Table 1",
+   "source_locator": "hu2026: Fig. 2, E6. hu2026: Prenatal genetic diagnosis and postnatal follow-up, Supplementary Table 1",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C14b",
@@ -8885,7 +9352,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Supplementary Table S1"
+   "embryo_publication": "hu2026",
+   "embryo_locator": "Fig. 2, E6",
+   "outcome_locator": "Prenatal genetic diagnosis and postnatal follow-up, Supplementary Table 1",
+   "source_locator": "hu2026: Fig. 2, E6. hu2026: Prenatal genetic diagnosis and postnatal follow-up, Supplementary Table 1",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C14c",
@@ -8909,7 +9381,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Supplementary Table S1"
+   "embryo_publication": "hu2026",
+   "embryo_locator": "Fig. 2, E6",
+   "outcome_locator": "Prenatal genetic diagnosis and postnatal follow-up, Supplementary Table 1",
+   "source_locator": "hu2026: Fig. 2, E6. hu2026: Prenatal genetic diagnosis and postnatal follow-up, Supplementary Table 1",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C14d",
@@ -8933,7 +9410,12 @@
    "value": 0.0,
    "q": "not_detected",
    "value_raw": null,
-   "source_locator": "Supplementary Table S1"
+   "embryo_publication": "hu2026",
+   "embryo_locator": "Fig. 2, E6",
+   "outcome_locator": "Prenatal genetic diagnosis and postnatal follow-up, Supplementary Table 1",
+   "source_locator": "hu2026: Fig. 2, E6. hu2026: Prenatal genetic diagnosis and postnatal follow-up, Supplementary Table 1",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C13",
@@ -8957,7 +9439,13 @@
    "value": null,
    "q": "qualitative",
    "value_raw": "вариант не выявлен; сигнал 0,17% ниже контрольного образца 0,28%",
-   "source_locator": "Fig. 2A"
+   "embryo_publication": "mizuguchi2025",
+   "embryo_locator": "Fig. 2A",
+   "outcome_locator": "Fig. 2B, caption",
+   "source_locator": "mizuguchi2025: Fig. 2A. mizuguchi2025: Fig. 2B, caption",
+   "source_type": "primary",
+   "reviews": [],
+   "linkage": "double_transfer_upper_bound"
   },
   {
    "id": "C15",
@@ -8984,14 +9472,19 @@
    "lod": 3,
    "emb_lod": 3,
    "carrier_id": "hyslop2025-10158",
-   "source_locator": "Table 1, PGT; Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 1; <3% in day-3 test blastomere and newborn blood spot",
+   "source_locator": "Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 1; <3% in day-3 test blastomere and newborn blood spot",
    "source": {
     "publication": "hyslop2025",
     "locator": "Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 1; <3% in day-3 test blastomere and newborn blood spot"
    },
    "emb_stage": "cleavage",
    "emb_sample": "single_blastomere",
-   "emb_day": 3
+   "emb_day": 3,
+   "embryo_publication": "hyslop2025",
+   "embryo_locator": "Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 1; <3% in day-3 test blastomere and newborn blood spot",
+   "outcome_locator": "Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 1; <3% in day-3 test blastomere and newborn blood spot",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C16",
@@ -9018,14 +9511,19 @@
    "lod": 3,
    "emb_lod": 3,
    "carrier_id": "hyslop2025-10158",
-   "source_locator": "Table 1, PGT; Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 2; <3% in day-3 test blastomere and newborn blood spot",
+   "source_locator": "Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 2; <3% in day-3 test blastomere and newborn blood spot",
    "source": {
     "publication": "hyslop2025",
     "locator": "Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 2; <3% in day-3 test blastomere and newborn blood spot"
    },
    "emb_stage": "cleavage",
    "emb_sample": "single_blastomere",
-   "emb_day": 3
+   "emb_day": 3,
+   "embryo_publication": "hyslop2025",
+   "embryo_locator": "Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 2; <3% in day-3 test blastomere and newborn blood spot",
+   "outcome_locator": "Hyslop et al., 2025, Table 1, PGT, m.10158T>C / Child 2; <3% in day-3 test blastomere and newborn blood spot",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C17",
@@ -9052,14 +9550,19 @@
    "lod": 3,
    "emb_lod": 3,
    "carrier_id": "hyslop2025-13094",
-   "source_locator": "Table 1, PGT; Hyslop et al., 2025, Table 1, PGT, m.13094T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot",
+   "source_locator": "Hyslop et al., 2025, Table 1, PGT, m.13094T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot",
    "source": {
     "publication": "hyslop2025",
     "locator": "Hyslop et al., 2025, Table 1, PGT, m.13094T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot"
    },
    "emb_stage": "cleavage",
    "emb_sample": "single_blastomere",
-   "emb_day": 3
+   "emb_day": 3,
+   "embryo_publication": "hyslop2025",
+   "embryo_locator": "Hyslop et al., 2025, Table 1, PGT, m.13094T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot",
+   "outcome_locator": "Hyslop et al., 2025, Table 1, PGT, m.13094T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C18",
@@ -9086,14 +9589,19 @@
    "lod": 3,
    "emb_lod": 3,
    "carrier_id": "hyslop2025-3243-23-a",
-   "source_locator": "Table 1, PGT; Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 1; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot",
+   "source_locator": "Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 1; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot",
    "source": {
     "publication": "hyslop2025",
     "locator": "Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 1; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot"
    },
    "emb_stage": "cleavage",
    "emb_sample": "single_blastomere",
-   "emb_day": 3
+   "emb_day": 3,
+   "embryo_publication": "hyslop2025",
+   "embryo_locator": "Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 1; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot",
+   "outcome_locator": "Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 1; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C19",
@@ -9120,14 +9628,19 @@
    "lod": 3,
    "emb_lod": 3,
    "carrier_id": "hyslop2025-3243-23-b",
-   "source_locator": "Table 1, PGT; Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 2; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot",
+   "source_locator": "Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 2; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot",
    "source": {
     "publication": "hyslop2025",
     "locator": "Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 2; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot"
    },
    "emb_stage": "cleavage",
    "emb_sample": "single_blastomere",
-   "emb_day": 3
+   "emb_day": 3,
+   "embryo_publication": "hyslop2025",
+   "embryo_locator": "Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 2; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot",
+   "outcome_locator": "Hyslop et al., 2025, Table 1, PGT, m.3243A>G / single-transfer row 2; maternal urine 23%; separate carrier; <3% in day-3 test blastomere and newborn blood spot",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C20",
@@ -9154,14 +9667,19 @@
    "lod": 3,
    "emb_lod": 3,
    "carrier_id": "hyslop2025-8993TG",
-   "source_locator": "Table 1, PGT; Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 1; <3% in day-3 test blastomere and newborn blood spot",
+   "source_locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 1; <3% in day-3 test blastomere and newborn blood spot",
    "source": {
     "publication": "hyslop2025",
     "locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 1; <3% in day-3 test blastomere and newborn blood spot"
    },
    "emb_stage": "cleavage",
    "emb_sample": "single_blastomere",
-   "emb_day": 3
+   "emb_day": 3,
+   "embryo_publication": "hyslop2025",
+   "embryo_locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 1; <3% in day-3 test blastomere and newborn blood spot",
+   "outcome_locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 1; <3% in day-3 test blastomere and newborn blood spot",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C21",
@@ -9188,14 +9706,19 @@
    "lod": 3,
    "emb_lod": 3,
    "carrier_id": "hyslop2025-8993TG",
-   "source_locator": "Table 1, PGT; Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 2; <3% in day-3 test blastomere and newborn blood spot",
+   "source_locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 2; <3% in day-3 test blastomere and newborn blood spot",
    "source": {
     "publication": "hyslop2025",
     "locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 2; <3% in day-3 test blastomere and newborn blood spot"
    },
    "emb_stage": "cleavage",
    "emb_sample": "single_blastomere",
-   "emb_day": 3
+   "emb_day": 3,
+   "embryo_publication": "hyslop2025",
+   "embryo_locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 2; <3% in day-3 test blastomere and newborn blood spot",
+   "outcome_locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>G / Child 2; <3% in day-3 test blastomere and newborn blood spot",
+   "source_type": "primary",
+   "reviews": []
   },
   {
    "id": "C22",
@@ -9222,14 +9745,19 @@
    "lod": 3,
    "emb_lod": 3,
    "carrier_id": "hyslop2025-8993TC",
-   "source_locator": "Table 1, PGT; Hyslop et al., 2025, Table 1, PGT, m.8993T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot",
+   "source_locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot",
    "source": {
     "publication": "hyslop2025",
     "locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot"
    },
    "emb_stage": "cleavage",
    "emb_sample": "single_blastomere",
-   "emb_day": 3
+   "emb_day": 3,
+   "embryo_publication": "hyslop2025",
+   "embryo_locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot",
+   "outcome_locator": "Hyslop et al., 2025, Table 1, PGT, m.8993T>C / single-transfer row; <3% in day-3 test blastomere and newborn blood spot",
+   "source_type": "primary",
+   "reviews": []
   }
  ],
  "fig5_notes": [
@@ -10181,15 +10709,15 @@
  "model": {
   "p_eupl": [
    {
-    "age": 30,
+    "id": "E70",
     "value": 0.7
    },
    {
-    "age": 35,
+    "id": "E50",
     "value": 0.5
    },
    {
-    "age": 40,
+    "id": "E30",
     "value": 0.3
    }
   ],
@@ -10539,7 +11067,7 @@
     "corr-tofilo2026-e6-icm"
    ],
    "atlas_value": 11.3,
-   "atlas_fraction": "icm"
+   "atlas_fraction": "icm_plus"
   },
   {
    "publication": "tofilo2026",
@@ -10784,12 +11312,16 @@
    "share_le5_pathogenic": 0.7619047619047619,
    "share_le5_all": 0.85,
    "n_cleavage": 22,
+   "n_cleavage_quantitative": 19,
+   "median_range_quantitative": 1.0,
    "median_range_cleavage": 1.0,
    "max_range_cleavage": 6.0
   },
   "fig5": {
    "n_records": 32,
    "n_low_children": 15,
+   "n_quantitative": 9,
+   "n_single_nd": 5,
    "n_concordant_children": 14,
    "n_both_nd_pairs": 16,
    "n_both_nd_children": 12,
@@ -10837,6 +11369,8 @@
    "share_le5_pathogenic": 0.7619047619047619,
    "share_le5_all": 0.85,
    "n_cleavage": 22,
+   "n_cleavage_quantitative": 19,
+   "median_range_quantitative": 1.0,
    "median_range_cleavage": 1.0,
    "max_range_cleavage": 6.0
   }

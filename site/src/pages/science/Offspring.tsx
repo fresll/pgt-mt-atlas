@@ -1,3 +1,7 @@
+import { pairedCopy } from '../../i18n/paired'
+import { EvidenceLink, PairSources, ReviewLinks } from '../../components/EvidenceLink'
+import { differenceText, pairCsv, pairDifference, pairPositions } from '../../lib/pairs'
+import { ScientificText } from '../../components/ScientificText'
 import { publicationText } from '../../i18n/arabic-text'
 import { scientificText } from '../../i18n/scientificText'
 import { sourceText } from '../../i18n/source-text-en'
@@ -33,15 +37,6 @@ function variantColor(v: string, th: ChartTheme) {
   return ({ 'm.8993T>G': th.s1, 'm.3243A>G': th.s2, 'm.3250T>C': th.s3 } as Record<string, string>)[v] ?? th.ink2
 }
 
-// Раскладка точек у нуля и перекрывающихся точек C5 — как в Рисунок_5.py
-const C5_POS: Record<string, [number, number]> = { C5b: [11, 0], C5c: [13, 0], C5e: [11, 47], C5f: [13, 46], C5d: [12, 10] }
-
-function position(p: OffspringPair): [number, number] {
-  const k = atlas.offspring.filter(p => p.in_figure && p.emb_q === 'not_detected').findIndex(q => q.id === p.id)
-  if (p.emb_q === 'not_detected') return [0.04 + Math.max(0, k) * 0.04, p.value as number]
-  return C5_POS[p.id] ?? [p.emb as number, p.value as number]
-}
-
 /** Ребёнок с наибольшим числом сопоставлений на графике (сопоставления одного ребёнка не независимы). */
 function largestChildGroup(): { top: string; k: number } {
   const n = new Map<string, number>()
@@ -56,6 +51,9 @@ export default function Offspring() {
   const word = useCountWord()
   const lang = useLang()
   const th = useChartTheme()
+  const copy = pairedCopy(lang)
+  const exclusion = (p: OffspringPair) => p.id === 'C13' ? copy.c13Reason : p.id === 'C5d' ? copy.c5dReason : sourceText(p.on_plot_raw, lang)
+  const [group, setGroup] = useState<string[]>([])
   const [showExcluded, setShowExcluded] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
   const plotted = atlas.offspring.filter((p) => p.in_figure)
@@ -63,27 +61,35 @@ export default function Offspring() {
   const catName = [t('offspring.prenatal'), t('offspring.blood'), t('offspring.otherPost')]
   const hover = (p: OffspringPair) =>
     `<b>${p.id}</b> · ${t('common.child')} ${p.child}<br>${p.variant} · ${publicationText(pubById[p.pub].short, lang)}<br>` +
-    `${t('common.embryo')}: ${pairValueText(p.emb, p.emb_q, p.emb_raw, lang, t)}<br>` +
-    `${label('tissue', p.tissue, lang)}: ${pairValueText(p.value, p.q, p.value_raw, lang, t)}` +
+    `${t('common.embryo')}: ${pairValueText(p.emb, p.emb_q, p.emb_raw, lang, t, p.emb_lod)}<br>` +
+    `${label('tissue', p.tissue, lang)}: ${pairValueText(p.value, p.q, p.value_raw, lang, t, p.lod)}` +
     (p.age ? `<br>${t('common.age')}: ${sourceText(p.age, lang)}` : '')
   const pick = (e: { points?: { customdata?: unknown }[] }) => {
     const id = e.points?.[0]?.customdata
-    if (typeof id === 'string') setSelected(id)
+    if (typeof id !== 'string') return
+    const ids = id.split(' ')
+    setGroup(ids.length > 1 ? ids : [])
+    setSelected(ids[0])
   }
 
   const panelA = useMemo(() => {
     const pts = [...plotted, ...(showExcluded ? excluded.filter((p) => p.id === 'C5d') : [])]
-    const data = pts.map((p) => {
-      const [x, y] = position(p)
+    const data = pairPositions(pts).map(({ x, y, xaxis, yaxis, pairs }) => {
+      const p = pairs[0]
+      const ids = pairs.map(r => r.id)
+      const active = selected !== null && ids.includes(selected)
+      const shared = pairs.length > 1
       const censored = p.q === 'less_than'
+      const text = shared ? `<b>×${pairs.length}</b> · ${copy.group}<br>${ids.map((id, i) => (i === 0 ? '' : i % 4 === 0 ? '<br>' : ', ') + id).join('')}` : hover(p) + (censored ? `<br><i>${t('badge.outsideArticle')}</i>` : '')
       return {
-        type: 'scatter', mode: 'markers', x: [x], xaxis: p.emb_q === 'not_detected' ? 'x2' : 'x', y: [y], customdata: [p.id], text: [hover(p) + (censored ? `<br><i>${t('badge.outsideArticle')}</i>` : '')],
-        hovertemplate: '%{text}<extra></extra>',
+        type: 'scatter', mode: shared ? 'markers+text' : 'markers', x: [x], xaxis, y: [y], yaxis,
+        customdata: [ids.join(' ')], text: [shared ? `×${pairs.length}` : ''], textposition: 'middle right',
+        hovertemplate: text + '<extra></extra>',
         marker: {
-          symbol: censored ? 'triangle-down-open' : p.q === 'not_detected' ? `${SYMBOL[materialCat(p)]}-open` : SYMBOL[materialCat(p)],
-          size: p.id === selected ? 14 : 10,
-          color: variantColor(p.variant, th),
-          line: { width: p.id === selected ? 2.5 : 1, color: p.id === selected ? th.accent : th.surface },
+          symbol: shared ? 'diamond-open' : censored ? 'triangle-down-open' : p.q === 'not_detected' ? `${SYMBOL[materialCat(p)]}-open` : SYMBOL[materialCat(p)],
+          size: active ? 13 : shared ? 11 : 8,
+          color: shared ? th.ink : variantColor(p.variant, th),
+          line: { width: active ? 2.5 : 1, color: active ? th.accent : th.surface },
         },
       }
     })
@@ -93,19 +99,21 @@ export default function Offspring() {
       layout: {
         ...baseLayout(th),
         shapes: [
-          { type: 'rect', x0: 0, x1: 66, y0: -3, y1: 5, fillcolor: th.grid, opacity: 0.45, line: { width: 0 }, layer: 'below' },
+          { type: 'rect', xref: 'paper', yref: 'paper', x0: 0, x1: 1, y0: 0, y1: 0.1, fillcolor: th.grid, opacity: 0.45, line: { width: 0 }, layer: 'below' },
           { type: 'line', x0: 0, y0: 0, x1: 66, y1: 66, line: { color: th.muted, dash: 'dash', width: 1 }, layer: 'below' },
           { type: 'line', x0: 12, x1: 12, y0: 0, y1: 52, line: { color: variantColor('m.3243A>G', th), width: 1.4 }, opacity: 0.7, layer: 'below' },
         ],
         annotations: [
           lab(13.6, 52, 'C5g'), lab(9.4, 47, 'C5e', 'right'), lab(14.4, 45.2, 'C5f'), lab(13.6, 42, 'C5h'),
-          lab(10.3, 15, 'C5a', 'right'), lab(2.5, 7.4, 'C2', 'center'), lab(14.2, -1.6, 'C5b, C5c'),
-          lab(55.5, 50.3, 'C12a'), lab(55.5, 46.6, 'C12b'), { x: 0.08, xref: 'paper', y: -0.10, yref: 'paper', text: t('offspring.ndBand'), showarrow: false, font: { size: 13 } },
+          lab(10.3, 15, 'C5a', 'right'), lab(2.5, 7.4, 'C2', 'center'), lab(4, 1.5, 'C14a'),
+          lab(55.5, 50.3, 'C12a'), lab(55.5, 46.6, 'C12b'), { x: 0.055, xref: 'paper', y: 0.14, yref: 'paper', text: 'ND', showarrow: false },
+          { x: 0.95, xref: 'paper', y: 0.05, yref: 'paper', yanchor: 'middle', text: t('offspring.ndBand'), showarrow: false },
           ...(showExcluded ? [lab(13.6, 10, 'C5d (<10%)')] : []),
         ],
         xaxis: axis(th, { domain: [0.22, 1], range: [0, 66], tickvals: [0, 10, 20, 30, 40, 50, 60], title: { text: t('offspring.xA') }, zeroline: false }),
-        xaxis2: { domain: [0, 0.17], range: [0, 1], showticklabels: false, showgrid: false, zeroline: false, fixedrange: true },
-        yaxis: axis(th, { range: [-9, 66], title: { text: t('offspring.yA') }, zeroline: false }),
+        xaxis2: { domain: [0, 0.15], anchor: 'y2', range: [0, 1], showticklabels: false, showgrid: false, zeroline: false, fixedrange: true },
+        yaxis2: { domain: [0, 0.1], anchor: 'x2', range: [0, 1], showticklabels: false, showgrid: false, zeroline: false, fixedrange: true },
+        yaxis: axis(th, { domain: [0.18, 1], range: [-1, 66], title: { text: t('offspring.yA') }, zeroline: false }),
       },
     }
   }, [plotted, excluded, showExcluded, selected, th, lang])
@@ -120,7 +128,8 @@ export default function Offspring() {
       const bothND = rows.filter(p => p.q === 'not_detected' && p.emb_q === 'not_detected').length
       for (const p of rows) {
         if (p.q === 'not_detected' && p.emb_q === 'not_detected') continue
-        const d = (p.value as number) - (p.emb as number)
+        const d = pairDifference(p).value
+        if (d === null) continue
         let x = g
         for (let j = 0; j < 30; j++) {
           x = g + (j === 0 ? 0 : (j % 2 ? 1 : -1) * Math.ceil(j / 2) * 0.1)
@@ -132,7 +141,7 @@ export default function Offspring() {
           ann.push({ x, y: d + (lower ? 3 : -3), ax: x, ay: d, xref: 'x', yref: 'y', axref: 'x', ayref: 'y', showarrow: true, arrowhead: 2, arrowcolor: variantColor(p.variant, th), text: '' })
         }
         data.push({
-          type: 'scatter', mode: 'markers', x: [x], y: [d], customdata: [p.id], text: [`${hover(p)}<br>Δ = ${fmt(d, lang, 2)} ${t('common.pp')}`],
+          type: 'scatter', mode: 'markers', x: [x], y: [d], customdata: [p.id], text: [`${hover(p)}<br>${differenceText(p, lang, '', true)} ${t('common.pp')}`],
           hovertemplate: '%{text}<extra></extra>',
           marker: { symbol: p.q === 'not_detected' || p.emb_q === 'not_detected' ? `${SYMBOL[g]}-open` : SYMBOL[g], size: p.id === selected ? 14 : 10, color: variantColor(p.variant, th), line: { width: p.id === selected ? 2.5 : 1, color: p.id === selected ? th.accent : th.surface } },
         })
@@ -168,17 +177,17 @@ export default function Offspring() {
       <p className="subtitle">{t('offspring.subtitle')}</p>
       <p className="lead">{t('offspring.lead')}</p>
       <p className="key-finding" data-testid="key-finding">
-        <strong>{t('common.main')}.</strong>{' '}
+        <strong>{t('common.main')}{lang === 'zh-Hans' ? '。' : '.'}</strong>{' '}
         {t('offspring.main', {
-          pairs: `${s.n_pairs} ${plural(s.n_pairs, lang, t('offspring.pairForms', { returnObjects: true }) as unknown as [string, string, string])}`,
+          pairs: `${s.n_pairs}${lang === 'zh-Hans' ? '' : ' '}${plural(s.n_pairs, lang, t('offspring.pairForms', { returnObjects: true }) as unknown as [string, string, string])}`,
           children: s.n_children,
           disc: t(new Set(s.discordant_ids.map((id) => id.replace(/[a-z]+$/, ''))).size === 1 ? 'offspring.discOne' : 'offspring.discMany', { ids: s.discordant_ids.join(', ') }),
         })}
       </p>
-      <p className="small">{t('offspring.bothNDChildren', { children: atlas.stats.fig5.n_both_nd_children, pairs: atlas.stats.fig5.n_both_nd_pairs })}</p>
+      <p className="small">{copy.quantitative} · {s.n_quantitative}/{s.n_pairs}. {copy.singleND} · {s.n_single_nd}/{s.n_pairs}. {t('offspring.bothNDChildren', { children: atlas.stats.fig5.n_both_nd_children, pairs: atlas.stats.fig5.n_both_nd_pairs })}</p>
       <div className="controls">
         <label>
-          <input type="checkbox" checked={showExcluded} onChange={(e) => setShowExcluded(e.target.checked)} /> {t('offspring.showExcluded')}
+          <input type="checkbox" checked={showExcluded} onChange={(e) => { setShowExcluded(e.target.checked); if (selected === 'C5d') setSelected(null) }} /> {copy.showC5d} <bdi dir="ltr">&lt;10%</bdi>
         </label>
         {showExcluded && <span className="badge warn">{t('badge.outsideArticle')}</span>}
       </div>
@@ -187,45 +196,56 @@ export default function Offspring() {
         {variants.map((v) => (
           <span key={v}><span className="sw" style={{ background: swatch[v] ?? 'var(--ink-2)' }} />{v}</span>
         ))}
+        <span>◇ ×n · {copy.group}</span>
         <span>● {t('offspring.prenatal')}</span>
         <span>■ {t('offspring.blood')}</span>
         <span>▲ {t('offspring.otherPost')}</span>
         <span>- - {t('offspring.identity')}</span>
       </div>
       <div className="grid-2">
-        <div><h3>{t('interfaceCopy.Offspring.panelA')}</h3><PlotlyChart arMinWidth={700} ariaLabel={t('offspring.subtitle')} height={460} data={panelA.data as never} layout={panelA.layout as never} onClick={pick} /></div>
+        <div><h3>{t('interfaceCopy.Offspring.panelA')}</h3><PlotlyChart arMinWidth={930} minWidth={720} ariaLabel={t('offspring.subtitle')} height={460} data={panelA.data as never} layout={panelA.layout as never} onClick={pick} /></div>
         <div><h3>{t('interfaceCopy.Offspring.panelB')}</h3><PlotlyChart arMinWidth={1050} minWidth={520} ariaLabel={t('offspring.yB')} height={460} data={panelB.data as never} layout={panelB.layout as never} onClick={pick} /></div>
       </div>
       <p className="small muted">{t('common.clickHint')} {t('offspring.lowSpread')} {t('offspring.deltaBound')}</p>
       <p className="small"><strong>{t('offspring.dependency', { pairs: s.n_pairs, children: s.n_children, ...topChild })}</strong>{' '}
         {t('interfaceCopy.Offspring.comparisonSummary', { v0: s.n_low_embryo, v1: s.n_concordant_low, v2: s.discordant_ids.join(', '), comparisons: word(s.n_low_embryo, 'comparison') })}{' '}{t('offspring.childSummary', { low: s.n_low_children, all: s.n_children, concordant: s.n_concordant_children })}
       </p>
+      <p className="small"><ScientificText text={copy.low} /></p>
+      {group.length > 1 && <div className="controls" data-testid="shared-pairs">
+        <span>{copy.group}</span>
+        {group.map(id => <button key={id} type="button" className="ghost" aria-pressed={id === selected} onClick={() => setSelected(id)}>{id}</button>)}
+      </div>}
       {sel && (
         <Detail
           title={`${sel.id} · ${t('common.child')} ${sel.child}`}
-          onClose={() => setSelected(null)}
+          onClose={() => { setSelected(null); setGroup([]) }}
           rows={[
             [t('common.variant'), sel.variant],
             [t('common.source'), <PubRef id={sel.pub} showStatus />],
-            [t('common.embryo'), pairValueText(sel.emb, sel.emb_q, sel.emb_raw, lang, t)],
+            [t('common.embryo'), pairValueText(sel.emb, sel.emb_q, sel.emb_raw, lang, t, sel.emb_lod)],
+            [t('data.locator'), sel.reviews.length ? <ReviewLinks reviews={sel.reviews} /> : <EvidenceLink pub={sel.embryo_publication} locator={sel.embryo_locator} />],
             [t('common.phase'), label('phase', sel.phase, lang)],
-            [t('common.tissue'), `${label('tissue', sel.tissue, lang)} — «${sourceText(sel.tissue_raw, lang)}»`],
-            [t('common.value'), pairValueText(sel.value, sel.q, sel.value_raw, lang, t)],
+            [t('common.tissue'), sel.components_pct ? label('tissue', sel.tissue, lang) : sourceText(sel.tissue_raw, lang)],
+            [t('common.value'), pairValueText(sel.value, sel.q, sel.value_raw, lang, t, sel.lod)],
+            [t('data.locator'), sel.reviews.length ? <ReviewLinks reviews={sel.reviews} /> : <EvidenceLink pub={sel.pub} locator={sel.outcome_locator} />],
+            [copy.mean, sel.components_pct?.map(v => fmt(v, lang)).join(' · ')],
+            [t('common.delta'), sel.in_figure ? <bdi dir="ltr">{differenceText(sel, lang, t('offspring.bothNDPair'))}</bdi> : null],
             [t('common.age'), sourceText(sel.age ?? '', lang)],
             [t('common.method'), sourceText(sel.method ?? '', lang)],
-            [t('data.locator'), sourceText(sel.source_locator ?? '', lang)],
+            [t('common.note'), copy.notes[sel.id] ?? copy.notes[sel.child]],
+            [t('common.provenance'), sel.linkage === 'double_transfer_concordant_category' ? copy.noIdentity : null],
             [t('data.embryoSample'), sel.emb_sample === 'single_blastomere' ? t('data.day3Blastomere') : '—'],
-            [t('interfaceCopy.Offspring.referenceView'), sel.in_figure ? (t('interfaceCopy.Offspring.yes')) : `${t('interfaceCopy.Offspring.no')} — «${sourceText(sel.on_plot_raw, lang)}»`],
+            [t('interfaceCopy.Offspring.referenceView'), sel.in_figure ? (t('interfaceCopy.Offspring.yes')) : `${t('interfaceCopy.Offspring.no')} · ${exclusion(sel)}`],
             [t('common.provenance'), t('common.sheetRow', { sheet: sourceText(sel.src.sheet, lang), row: sel.src.row })],
           ]}
         />
       )}
 
-      <h2>{t('offspring.excludedTitle')}</h2>
+      <h2>{copy.excluded}</h2>
       <ul className="small prose">
         {excluded.map((p) => (
           <li key={p.id}>
-            <button className="ghost" type="button" onClick={() => setSelected(p.id)}>{p.id}</button> {p.variant}, {publicationText(pubById[p.pub].short, lang)}: {sourceText(p.on_plot_raw, lang)}
+            <button className="ghost" type="button" onClick={() => { setGroup([]); setSelected(p.id) }}>{p.id}</button> {p.variant}, {publicationText(pubById[p.pub].short, lang)}: {exclusion(p)}
           </li>
         ))}
         {NOT_INCLUDED.map((c) => (
@@ -241,19 +261,19 @@ export default function Offspring() {
           rows={atlas.offspring}
           rowKey={(p) => p.id}
           selected={selected}
-          onSelect={(p) => setSelected(p.id)}
+          onSelect={(p) => { setGroup([]); setSelected(p.id) }}
           csvName="pgt-mt-atlas_embryo-to-offspring.csv"
-          csvRow={(p) => ({ id: p.id, child: p.child, variant: p.variant, publication: p.pub, pmid: pubById[p.pub]?.pmid, source_locator: p.source_locator, carrier_id: p.carrier_id, doi: pubById[p.pub]?.doi, embryo_pct: p.emb, embryo_raw: p.emb_raw, phase: p.phase, tissue: p.tissue, tissue_raw: p.tissue_raw, value_pct: p.value, qualifier: p.q, age: p.age, method: p.method, in_figure: p.in_figure })}
+          csvRow={pairCsv}
           columns={[
             { key: 'id', header: lang === 'ar' ? 'المعرّف' : 'ID', render: (p) => p.id, sort: (p) => p.id },
             { key: 'v', header: t('common.variant'), render: (p) => p.variant, sort: (p) => p.variant },
-            { key: 'e', header: t('common.embryo'), render: (p) => pairValueText(p.emb, p.emb_q, p.emb_raw, lang, t), sort: (p) => p.emb, num: true },
+            { key: 'e', header: t('common.embryo'), render: (p) => pairValueText(p.emb, p.emb_q, p.emb_raw, lang, t, p.emb_lod), sort: (p) => p.emb_q === 'exact' ? p.emb : null, num: true },
             { key: 'ti', header: t('common.tissue'), render: (p) => label('tissue', p.tissue, lang), sort: (p) => p.tissue },
-            { key: 'val', header: t('common.value'), render: (p) => pairValueText(p.value, p.q, p.value_raw, lang, t), sort: (p) => p.value, num: true },
-            { key: 'd', header: t('common.delta'), render: (p) => (p.in_figure ? (p.q === 'not_detected' && p.emb_q === 'not_detected' ? t('offspring.bothNDPair') : `${p.q === 'not_detected' ? '≥ ' : p.emb_q === 'not_detected' ? '≤ ' : ''}${fmt((p.value as number) - (p.emb as number), lang, 2)}`) : '—'), sort: (p) => (p.in_figure ? (p.value as number) - (p.emb as number) : null), num: true },
+            { key: 'val', header: t('common.value'), render: (p) => pairValueText(p.value, p.q, p.value_raw, lang, t, p.lod), sort: (p) => p.q === 'exact' ? p.value : null, num: true },
+            { key: 'd', header: t('common.delta'), render: (p) => <bdi dir="ltr">{differenceText(p, lang, t('offspring.bothNDPair'))}</bdi>, sort: (p) => pairDifference(p).value, num: true },
             { key: 'cluster', header: t('data.maternalCluster'), render: (p) => p.carrier_id ?? '—' },
-            { key: 'locator', header: t('data.locator'), render: (p) => sourceText(p.source_locator ?? '—', lang) },
-            { key: 'p', header: t('common.source'), render: (p) => publicationText(pubById[p.pub].short, lang), sort: (p) => p.pub },
+            { key: 'locator', header: t('data.locator'), render: (p) => <PairSources pair={p} /> },
+            { key: 'p', header: t('common.source'), render: (p) => <EvidenceLink pub={p.pub} />, sort: (p) => p.pub },
           ]}
         />
       </details>

@@ -45,13 +45,14 @@ export function summarize(values: number[]) {
   return { min: s[0], q1: quantile(s, 0.25), median: quantile(s, 0.5), q3: quantile(s, 0.75), max: s[s.length - 1] }
 }
 
-/** Укладка точек в столбики по ширине бина (в долях 0–1): [x центра бина, номер в столбике]. */
-export function stackDots(values: number[], bin: number): [number, number][] {
-  const counts = new Map<number, number>()
-  return values.map((v) => {
-    const b = Math.min(Math.floor(v / bin + 1e-9), Math.round(1 / bin) - 1)
-    const k = counts.get(b) ?? 0
-    counts.set(b, k + 1)
-    return [(b + 0.5) * bin, k]
+/** Stack vertically while keeping the exact simulated x value, including 0 and 1. */
+export function stackDots(values: number[], minDistance: number): [number, number][] {
+  const levels: number[][] = []
+  return values.map(x => {
+    let k = 0
+    while (levels[k]?.some(y => Math.abs(x - y) < minDistance)) k++
+    if (!levels[k]) levels[k] = []
+    levels[k].push(x)
+    return [x, k]
   })
 }

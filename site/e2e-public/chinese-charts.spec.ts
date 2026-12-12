@@ -160,18 +160,22 @@ for (const [slug, count] of PLOTS) {
 
 test('Chinese expanded views preserve translated labels with filters and model parameters', async ({ page }) => {
   await page.goto('zh-Hans/science/heteroplasmy-landscape/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.getByRole('button', { name: '探索', exact: true }).click()
   const threshold = page.getByLabel('自定义筛选界值，%')
   await threshold.fill('25')
   await expect(page.locator('.badge.warn').first()).toBeVisible()
   expect(JSON.stringify(await surface(page.locator('.js-plotly-plot')))).not.toMatch(FOREIGN)
   await page.goto('zh-Hans/science/embryo-concordance/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.getByLabel('显示HV2', { exact: true }).uncheck()
   for (const chart of await page.locator('.js-plotly-plot').all()) expect(JSON.stringify(await surface(chart))).not.toMatch(FOREIGN)
   await page.goto('zh-Hans/science/embryo-to-offspring/')
-  await page.getByLabel('显示排除及删失记录').check()
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
+  await page.getByLabel('显示C5d的上限').check()
   for (const chart of await page.locator('.js-plotly-plot').all()) expect(JSON.stringify(await surface(chart))).not.toMatch(FOREIGN)
   await page.goto('zh-Hans/science/pgt-mt-pgt-a-model/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   for (const cutoff of ['≤30%', '≤18%', '18% + 30%']) {
     await page.getByRole('button', { name: cutoff, exact: true }).click()
     for (const chart of await page.locator('.js-plotly-plot').all()) expect(JSON.stringify(await surface(chart))).not.toMatch(FOREIGN)

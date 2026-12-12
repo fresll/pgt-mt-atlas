@@ -1,5 +1,5 @@
 /** Counts stated by the original publications; not inferred links or a pooled denominator. */
-export const publicationCarriers = [
+export const publicationParticipants = [
  { publication: 'ji2021', n: 1, locator: 'Clinical case, pp. 3252–3253; Table 3' },
  { publication: 'tofilo2026', n: 1, locator: 'Clinical case; Table 1; Results' },
  { publication: 'hu2026', n: 1, locator: 'Case presentation; Fig. 2; Supplementary Table S1' },

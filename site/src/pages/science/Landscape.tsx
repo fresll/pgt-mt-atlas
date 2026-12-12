@@ -4,12 +4,15 @@ import { useEffect, useMemo, useState } from 'react'
 import { DataTable } from '../../components/DataTable'
 import { PlotlyChart } from '../../components/PlotlyChart'
 import { Detail, ObservedBadge, PubRef, Seg } from '../../components/ui'
-import { atlas, fractionAtOrBelow, label, pubById, type EmbryoObservation } from '../../data/atlas'
-import { isDerived, layoutBlocks, placeColumn } from '../../figures/fig3Layout'
+import { atlas, label, obsByVariant, pubById, type EmbryoObservation } from '../../data/atlas'
+import { isDerived, layoutBlocks, placeColumn, ND_LANE } from '../../figures/fig3Layout'
 import { useLang, useT } from '../../i18n'
 import { frac, pct } from '../../lib/format'
 import { obsValueText } from '../../lib/obs'
 import { axis, baseLayout, useChartTheme } from '../../lib/theme'
+import { summarizeInput } from '../../model/observations'
+import { modelCopy } from '../../model/copy'
+import { MixedSample, MixedSampleDetails, SpathContext, ThresholdReferences } from './ModelContext'
 import { PageTitle } from '../../components/Layout'
 
 const STAGES = ['cleavage', 'morula', 'blastocyst', 'arrested', 'unspecified']
@@ -17,6 +20,7 @@ const STAGES = ['cleavage', 'morula', 'blastocyst', 'arrested', 'unspecified']
 export function ObservationDetail({ o, onClose }: { o: EmbryoObservation; onClose?: () => void }) {
   const t = useT()
   const lang = useLang()
+  const c = modelCopy(lang)
   const p = pubById[o.pub]
   return (
     <Detail
@@ -25,17 +29,22 @@ export function ObservationDetail({ o, onClose }: { o: EmbryoObservation; onClos
       rows={[
         [t('common.value'), obsValueText(o, lang, t)],
         [t('common.variant'), o.variant],
-        [t('common.source'), <PubRef id={o.pub} showStatus />],
+        [c.derived, o.te_only_pct !== undefined ? <MixedSample o={o} /> : null],
+        [c.maternal, o.maternal_status ? <>{o.participant_id && <bdi dir="ltr">{o.participant_id} · </bdi>}{o.maternal_status === 'detected' ? c.detected : o.maternal_status === 'not_detected' ? t('common.notDetected') : c.unknown}</> : null],
+        [t('common.source'), <><PubRef id={o.pub} showStatus />{o.source_locator && <div className="small">{sourceText(o.source_locator, lang)}</div>}</>],
         [t('common.pmid'), p?.pmid ? <a href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`} target="_blank" rel="noreferrer">{p.pmid}</a> : null],
         [t('common.stage'), `${label('stage', o.stage, lang)} — «${sourceText(o.stage_raw, lang)}»`],
-        [t('common.sample'), `${label('sample_type', o.sample, lang)} — «${sourceText(o.material_raw, lang)}»`],
+        [t('common.sample'), o.te_only_pct !== undefined ? label('sample_type', o.sample, lang) : `${label('sample_type', o.sample, lang)} — «${sourceText(o.material_raw, lang)}»`],
         [t('common.derivation'), <>{label('derivation', o.derivation, lang)}{o.derivation_evidence && <span className="muted"> · {sourceText(o.derivation_evidence, lang)}</span>}</>],
         [t('common.note'), sourceText(o.note ?? '', lang)],
         [t('common.variantClass'), <VariantClassText variant={o.variant} />],
         [t('common.provenance'), t('common.sheetRow', { sheet: sourceText(o.src.sheet, lang), row: o.src.row })],
         [t('common.legacyId'), o.legacy_id],
       ]}
-    />
+    >
+      {o.te_only_pct !== undefined && <p className="small">{c.mixed}</p>}
+      {o.pub === 'spath2021' && <p className="small"><SpathContext /></p>}
+    </Detail>
   )
 }
 
@@ -59,6 +68,7 @@ export default function Landscape() {
   const t = useT()
   const lang = useLang()
   const th = useChartTheme()
+  const copy = modelCopy(lang)
   const [mode, setMode] = useState<'article' | 'explore'>('article')
   const [threshold, setThreshold] = useState(18)
   const [aggregate, setAggregate] = useState(true)
@@ -72,6 +82,8 @@ export default function Landscape() {
   const obs = useMemo(() => (explore ? atlas.landscape.filter((o) => stages.includes(o.stage)) : atlas.landscape), [explore, stages])
   const { blocks, xmax } = useMemo(() => layoutBlocks(atlas.landscape_blocks, obs), [obs])
   const thresholds = explore ? [threshold] : [18, 30]
+  const current = summarizeInput(obs, explore ? threshold : 18)
+  const groups = obsByVariant(obs)
   // выбор согласован с фильтрами: скрытое фильтром наблюдение не показывается, группа пересобирается при смене фильтра
   const sel = selected ? obs.find((o) => o.id === selected) ?? null : null
   useEffect(() => setGroup(null), [explore, stages, aggregate])
@@ -114,10 +126,14 @@ export default function Landscape() {
           hoverIv.text.push(`<b>${obsValueText(o, lang, t)}</b><br>${o.variant} · ${publicationText(p.short, lang)}<br>${o.id}`)
         }
       }
-      shapes.push({ type: 'line', x0: b.x1, x1: b.x1, y0: -4, y1: 140, yref: 'y', line: { color: th.grid, width: 1 } })
+      shapes.push({ type: 'line', x0: b.x1, x1: b.x1, y0: -12, y1: 140, yref: 'y', line: { color: th.grid, width: 1 } })
       const all = b.columns.flatMap((c) => c.obs)
-      const lines = thresholds.map((th0) => `≤${pct(th0, lang)}: ${frac(fractionAtOrBelow(all, th0).k, all.length, lang).replace(' (', '<br>(')}`)
-      if (!explore && fractionAtOrBelow(all, 18).k === fractionAtOrBelow(all, 30).k) lines.pop()
+      const lines = thresholds.map(limit => {
+        const f = summarizeInput(all, limit)
+        if (!f.n) return '—'
+        const share = f.fraction === null ? `[${f.confirmed}–${f.possible}]/${f.n}` : frac(f.k, f.n, lang).replace(' (', '<br>(')
+        return `≤${pct(limit, lang)}: ${share}`
+      })
       annotations.push({ x: (b.x0 + b.x1) / 2, y: 136, text: `<b>${b.variant}</b>`, showarrow: false, font: { size: 13, color: th.ink } })
       annotations.push({ x: (b.x0 + b.x1) / 2, y: 131, yanchor: 'top', text: lines.join('<br>'), showarrow: false, font: { size: 12, color: th.ink2 } })
     }
@@ -127,7 +143,7 @@ export default function Landscape() {
       ? [hline(threshold, th.accent, 'solid', 1.6)]
       : [band(0, 18, th.bandGreen), band(18, 30, th.bandBlue), band(30, 100, th.bandRed), hline(18, th.muted, 'dash'), hline(30, th.muted, 'dash')]
     const marker = { size: 8, line: { width: 1, color: th.surface } }
-    const special = obs.filter(o => o.non_candidate && o.value !== null)
+    const special = obs.filter(o => o.non_candidate && o.q === 'exact' && o.value !== null)
     const data = [
       ...special.map(o => ({ type: 'scatter', mode: 'markers', x: [blocks.flatMap(b => b.columns).find(c => c.obs.includes(o))?.x], y: [o.value], customdata: [o.id], text: [`${o.id}: ${o.non_candidate} — ${sourceText(o.note ?? '', lang)}`], hovertemplate: '%{text}<extra></extra>', marker: { symbol: 'diamond-open', size: 14, color: th.ink, line: { width: 2 } } })),
       { type: 'scatter', mode: 'markers', x: filled.x, y: filled.y, customdata: filled.ids, text: filled.text, hovertemplate: '%{text}<extra></extra>', marker: { ...marker, color: th.ink } },
@@ -140,8 +156,8 @@ export default function Landscape() {
         ...baseLayout(th),
         margin: { l: 64, r: 12, t: 12, b: 84 },
         xaxis: axis(th, { range: [0, xmax], tickvals: ticks.map((x) => x.v), ticktext: ticks.map((x) => x.t), tickangle: 0, showgrid: false, zeroline: false, tickfont: { size: 12, color: th.ink2 }, fixedrange: true }),
-        yaxis: axis(th, { range: [-4, 140], tickvals: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], title: { text: t('landscape.yAxis'), font: { color: th.ink2 } }, showgrid: false, zeroline: false }),
-        shapes: [...bg, ...shapes],
+        yaxis: axis(th, { range: [-12, 140], tickvals: [ND_LANE, 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], ticktext: [copy.nd, '0', '10', '20', '30', '40', '50', '60', '70', '80', '90', '100'], title: { text: t('landscape.yAxis'), font: { color: th.ink2 } }, showgrid: false, zeroline: false }),
+        shapes: [...bg, hline(-4, th.muted, 'dot'), ...shapes],
         annotations: [...annotations, ...(!explore ? [{ x: 0.02, xref: 'paper', y: 18, text: t('landscape.guide18'), showarrow: false, yanchor: 'bottom', xanchor: 'left', font: { size: 12 } }, { x: 0.02, xref: 'paper', y: 30, text: t('landscape.guide30'), showarrow: false, yanchor: 'bottom', xanchor: 'left', font: { size: 12 } }] : [])],
         hovermode: 'closest',
       },
@@ -159,14 +175,16 @@ export default function Landscape() {
       <p className="subtitle">{t('landscape.subtitle')}</p>
       <p className="lead">{t('landscape.lead')}</p>
       <p className="key-finding" data-testid="key-finding">
-        <strong>{t('common.main')}.</strong>{' '}
+        {explore ? <><strong>{copy.current}</strong> · <bdi dir="ltr">h ≤{pct(threshold, lang)} · n = {current.n}</bdi>{' '}
+          {current.n === 0 ? copy.none : <>{copy.nd} {current.nd} · {t('model.ndCount', { n: current.ndWithoutLod })} · {copy.pass} {current.confirmed} · {copy.fail} {current.failed} · {copy.unknown} {current.unknown}</>}</> : <>
+        <strong>{t('common.main')} · {copy.whole}.</strong>{' '}
         {t('landscape.main', {
           list: Object.entries(atlas.stats.fig3.by_variant)
             .filter(([, v]) => v.n >= 20)
             .sort((a, b) => b[1].le18.k / b[1].le18.n - a[1].le18.k / a[1].le18.n)
             .map(([variant, v]) => `${variant} — ${v.le18.k} ${lang === 'ar' ? 'من' : lang === 'zh-Hans' ? '/' : lang === 'ru' ? 'из' : lang === 'es' ? 'de' : 'of'} ${v.le18.n}`)
             .join('; '),
-        })}
+        })}</>}
       </p>
 
       <div className="controls">
@@ -201,7 +219,8 @@ export default function Landscape() {
         </label>
       </div>
 
-      <PlotlyChart
+      <p className="small">{copy.ndRule}</p>
+      {obs.length > 0 && <PlotlyChart
         minWidth={Math.ceil(100 * xmax + 100)} arMinWidth={Math.ceil(110 * xmax + 180)}
         ariaLabel={t('landscape.title')}
         height={600}
@@ -219,8 +238,8 @@ export default function Landscape() {
             setSelected(ids[0])
           }
         }}
-      />
-      <p className="small muted">{t('common.clickHint')} {highlightDerived && t('landscape.derivedLegend')}.</p>
+      />}
+      {obs.length > 0 && <p className="small muted">{t('common.clickHint')} {highlightDerived && t('landscape.derivedLegend')}.</p>}
       {groupObs && groupObs.length > 1 && (
         <div className="detail obs-group" role="region" aria-label={t('landscape.groupTitle', { n: groupObs.length })} data-group-size={groupObs.length}>
           <h3>{t('landscape.groupTitle', { n: groupObs.length })}</h3>
@@ -249,7 +268,26 @@ export default function Landscape() {
         </div>
       )}
       {sel && <ObservationDetail o={sel} onClose={() => setSelected(null)} />}
-      <p className="small">{t('landscape.bands')}</p>
+      {!groupObs && obs.length > 0 && <details open={explore ? true : undefined}>
+        <summary>{copy.sensitivity} · {copy.current} (n = {obs.length})</summary>
+        <p className="small">{copy.counts}</p>
+        <div className="table-wrap">
+          <table className="data" data-testid="landscape-classification">
+            <thead><tr><th>{t('common.variant')}</th><th>{t('common.threshold')}</th><th>n</th><th>{copy.pass}</th><th>{copy.fail}</th><th>{copy.unknown}</th><th>{copy.nd}</th><th>{copy.sensitivity}</th></tr></thead>
+            <tbody>{[...groups].flatMap(([variant, items]) => thresholds.map(limit => {
+              const f = summarizeInput(items, limit)
+              return <tr key={variant + limit} data-variant={variant} data-threshold={limit}>
+                <td dir="ltr">{variant}</td><td dir="ltr">≤{pct(limit, lang)}</td>
+                <td>{f.n}</td><td>{f.confirmed}</td><td>{f.failed}</td><td>{f.unknown}</td><td>{f.nd}</td>
+                <td dir="ltr">{f.confirmed}/{f.n}{f.unknown > 0 && <>–{f.possible}/{f.n}</>}</td>
+              </tr>
+            }))}</tbody>
+          </table>
+        </div>
+      </details>}
+      {!explore && <p className="small">{t('landscape.bands')}</p>}
+      <ThresholdReferences />
+      <MixedSampleDetails />
       <p className="small">{t('landscape.intervalNote')}</p>
 
       <details className="table-details" open={groupObs ? true : undefined}>
@@ -262,14 +300,16 @@ export default function Landscape() {
           selected={selected}
           onSelect={(o) => setSelected(o.id)}
           csvName="pgt-mt-atlas_heteroplasmy-landscape.csv"
-          csvRow={(o) => ({ id: o.id, variant: o.variant, value_pct: o.value, qualifier: o.q, low: o.low, high: o.high, publication: o.pub, doi: pubById[o.pub]?.doi, pmid: pubById[o.pub]?.pmid, source_locator: o.source_locator, stage: o.stage, stage_raw: o.stage_raw, sample_type: o.sample, material_raw: o.material_raw, derivation: o.derivation, sheet: sourceText(o.src.sheet, lang), row: o.src.row })}
+          csvRow={(o) => ({ id: o.id, variant: o.variant, value_pct: o.q === 'not_detected' ? null : o.value, qualifier: o.q,
+            lod_pct: o.lod, te_only_pct: o.te_only_pct, te_values_pct: o.te_values_pct?.join('; '), cf_values_pct: o.cf_values_pct?.join('; '),
+            participant_id: o.participant_id, maternal_status: o.maternal_status, low: o.low, high: o.high, publication: o.pub, doi: pubById[o.pub]?.doi, pmid: pubById[o.pub]?.pmid, source_locator: o.source_locator, stage: o.stage, stage_raw: o.stage_raw, sample_type: o.sample, material_raw: o.material_raw, derivation: o.derivation, sheet: sourceText(o.src.sheet, lang), row: o.src.row })}
           columns={[
             { key: 'id', header: lang === 'ar' ? 'المعرّف' : 'ID', render: (o) => o.id, sort: (o) => o.id },
             { key: 'variant', header: t('common.variant'), render: (o) => o.variant, sort: (o) => o.variant },
             { key: 'value', header: t('common.value'), render: (o) => obsValueText(o, lang, t), sort: (o) => (o.q === 'interval' ? o.high : o.value), num: true },
             { key: 'pub', header: t('common.source'), render: (o) => publicationText(pubById[o.pub].short, lang), sort: (o) => pubById[o.pub].short },
             { key: 'stage', header: t('common.stage'), render: (o) => label('stage', o.stage, lang), sort: (o) => o.stage },
-            { key: 'mat', header: t('common.material'), render: (o) => sourceText(o.material_raw, lang), sort: (o) => o.material_raw },
+            { key: 'mat', header: t('common.material'), render: (o) => label('sample_type', o.sample, lang), sort: (o) => o.sample },
             { key: 'der', header: t('common.derivation'), render: (o) => label('derivation', o.derivation, lang), sort: (o) => o.derivation },
           ]}
         />

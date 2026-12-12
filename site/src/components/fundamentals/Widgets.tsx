@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Inline } from '../../content/fundamentals/markup'
 import type { WidgetId } from '../../content/fundamentals/types'
-import { fmtFixed } from '../../lib/format'
+import { fmt, fmtFixed, pct } from '../../lib/format'
 import { useLang, useT } from '../../i18n'
 import geometry from '../../illustrations/fundamentals.json'
 import labels from '../../illustrations/labels.json'
@@ -121,7 +121,8 @@ function ThresholdSchematic() {
   }
   const tx = (h: number) => x0 + (x1 - x0) * h
   return (
-    <Frame id="threshold" kind={t('fundamentals.thr.kind')} title={t('fundamentals.thr.title')} caption={<Inline s={t('fundamentals.thr.caption')} lang={lang} />}>
+    <Frame id="threshold" kind={t('fundamentals.thr.kind')} title={t('fundamentals.thr.title')} caption={<Inline s={t('fundamentals.thr.caption')} lang={lang} citeScope="thr-caption" />}>
+      <p className="fd-small">{{ ru: 'Условные кривые без подбора по экспериментальным данным.', en: 'Schematic curves, not fitted to experimental data.', es: 'Curvas esquemáticas sin ajuste a datos experimentales.', 'zh-Hans': '曲线仅为示意，未根据实验数据拟合。', ar: 'منحنيات توضيحية لم تُستمدّ من ملاءمة بيانات تجريبية.' }[lang]}</p>
       <svg className="fd-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('fundamentals.thr.title')}>
         <path className="fd-ax" d={`M${x0} ${y1 - 8}L${x0} ${y0}L${x1 + 6} ${y0}`} />
         <path className="fd-ax thin" d={`M${x0 - 5} ${y1 - 2}L${x0} ${y1 - 10}L${x0 + 5} ${y1 - 2}M${x1 - 2} ${y0 - 5}L${x1 + 7} ${y0}L${x1 - 2} ${y0 + 5}`} />
@@ -158,14 +159,16 @@ function BottleneckSimulator() {
   const N = N_OPTIONS[nIdx]
   const values = useMemo(() => simulateOocytes(h0 / 100, N, count, 7919 * draw), [h0, N, count, draw])
   const s = summarize(values)
-  const pc = (v: number) => String(Math.round(v * 100))
+  const pc = (v: number) => fmt(v * 100, lang, 2)
   const sd = fmtFixed(theoreticalSd(h0 / 100, N) * 100, lang, 1)
-  // точечный график: столбики по 2.5%
+  // Exact horizontal coordinates. Vertically separate neighbouring points.
   const W = 640, x0 = 28, x1 = 616, base = 214, top = 18
-  const dots = stackDots(values, 0.025)
+  const dots = stackDots(values, 13 / (x1 - x0))
+  const frequencies = new Map<number, number>()
+  for (const v of values) frequencies.set(v, (frequencies.get(v) ?? 0) + 1)
   const maxStack = Math.max(1, ...dots.map(([, k]) => k + 1))
   const step = Math.min(13, (base - top) / maxStack)
-  const r = Math.max(2.2, Math.min(5.6, step * 0.44))
+  const r = Math.min(5.6, step * 0.4)
   const X = (v: number) => x0 + (x1 - x0) * v
   const limits = t('fundamentals.bn.limits', { returnObjects: true }) as unknown as string[]
   return (
@@ -210,26 +213,30 @@ function BottleneckSimulator() {
         <path className="fd-start" d={`M${X(h0 / 100)} ${top - 6}L${X(h0 / 100)} ${base + 6}`} />
         <text x={X(h0 / 100) + (h0 > 80 ? -6 : 6)} y={top + 4} textAnchor={h0 > 80 ? 'end' : 'start'} className="fd-hand">{t('fundamentals.bn.start')}</text>
         {dots.map(([x, k], i) => (
-          <circle key={i} className="fd-dot" cx={X(x)} cy={base - r - k * step} r={r} style={{ '--h': values[i] } as CSSProperties} />
+          <circle key={i} className="fd-dot" cx={X(x)} cy={base - r - k * step} r={r} style={{ '--h': x, strokeWidth: Math.min(1.1, step * 0.12) } as CSSProperties}><title>{pct(x * 100, lang, 2)}</title></circle>
         ))}
       </svg>
       <p className="fd-summary" aria-live="polite">
         {t('fundamentals.bn.summary', { med: pc(s.median), q1: pc(s.q1), q3: pc(s.q3), min: pc(s.min), max: pc(s.max), sd })} <span className="muted">({t('fundamentals.bn.seed', { n: draw })})</span>
       </p>
+      <details className="fd-small" open={frequencies.size === 1 ? true : undefined}>
+        <summary>{t('fundamentals.bn.axis')} · {t('fundamentals.bn.count')} (n = {count})</summary>
+        <p dir="ltr" data-testid="oocyte-frequencies">{[...frequencies].sort(([a], [b]) => a - b).map(([v, n]) => `${pct(v * 100, lang, 2)} × ${n}`).join(' · ')}</p>
+      </details>
       <div className="fd-model-notes">
         <div>
           <h4>{t('fundamentals.bn.modelTitle')}</h4>
           <p>
-            <Inline s={t('fundamentals.bn.model')} lang={lang} />
+            <Inline s={t('fundamentals.bn.model')} lang={lang} citeScope="bn-model" />
           </p>
           <p className="fd-formula">K ~ Bin(N, h₀) · h = K / N · E[h] = h₀ · SD(h) = √(h₀(1 − h₀) / N)</p>
         </div>
         <div>
           <h4>{t('fundamentals.bn.limitsTitle')}</h4>
           <ul className="fd-list compact">
-            {limits.map((x) => (
+            {limits.map((x, i) => (
               <li key={x}>
-                <Inline s={x} lang={lang} />
+                <Inline s={x} lang={lang} citeScope={`bn-limit-${i}`} />
               </li>
             ))}
           </ul>
@@ -297,7 +304,7 @@ function BlastocystExplorer({ showReferences }: { showReferences: boolean }) {
               <div key={label}>
                 <dt>{t(`fundamentals.bx.${label}`)}</dt>
                 <dd>
-                  <Inline s={showReferences ? t(key) : t(key).replace(/\s*\[@[^\]]+\]/g, '')} lang={lang} />
+                  <Inline s={showReferences ? t(key) : t(key).replace(/\s*\[@[^\]]+\]/g, '')} lang={lang} citeScope={key} />
                 </dd>
               </div>
             ))}

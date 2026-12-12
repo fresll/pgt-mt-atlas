@@ -1,0 +1,83 @@
+# Record-level provenance, 2026-12-12. Preserve workbook values and labels.
+blastocysts:
+  janssen2024:
+    locator: "Supplementary Table 5, p. 10, Full, F20 E{n}"
+    materials: {remaining_te: residual_embryo}
+  rubens2025:
+    locator: "Supplementary Table S1, embryo {n}, days 5–6"
+    materials: {remaining_te: residual_cells}
+    repeats:
+      118: {te_biopsy: [84, 82]}
+      125: {te_biopsy: [94, 94]}
+      131: {te_biopsy: [100, 100]}
+  tofilo2026:
+    locator: "ESM 2, Table S2, I, embryo {n}. ESM 1, Fig. S2"
+    materials: {icm: icm_plus}
+  treff2012:
+    locator: "Table 2, p. 1239, blastocyst {n}"
+    repeats:
+      1: {te_biopsy: [19, 27, 25]}
+      2: {te_biopsy: [75, 86, 84]}
+      3: {te_biopsy: [87, 90, 94, 94]}
+      4: {te_biopsy: [88, 91, 86]}
+      5: {te_biopsy: [79, 85, 83, 80], icm: [81, 84, 85]}
+      6: {te_biopsy: [36, 35, 38], icm: [39, 41, 38]}
+cleavage:
+  monnot2011: "Table 3, patient 2, embryo {n}, blastomeres 1–2"
+
+# Distinguish the paper reporting the case and the source of the values.
+reviews:
+  castelluccio2025: {author: Castelluccio, year: 2025, doi: 10.1093/humupd/dmaf004, locator: "Table 1"}
+  smeets2023: {author: Smeets, year: 2023, doi: 10.1016/B978-0-12-821751-1.00004-X, locator: "Table 14.1, text"}
+cases:
+  - ids: [C1a, C1b]
+    publication: steffann2006
+    embryo: "Results"
+    outcomes: ["Fig. 1, lane 7, Results", "Fig. 1, lane 8, Results"]
+    linkage: double_transfer_concordant_category
+  - ids: [C2]
+    publication: thorburn2009
+    reviews: [castelluccio2025, smeets2023]
+    embryo: "Castelluccio 2025, Table 1. Smeets 2023, Table 14.1"
+    outcome: "Castelluccio 2025, Table 1. Smeets 2023, text (4%), Table 14.1 (3–5%)"
+  - ids: [C3]
+    publication: sallevelt2013
+    reviews: [castelluccio2025]
+    embryo: "Castelluccio 2025, Table 1"
+    outcome: "Castelluccio 2025, Table 1"
+    linkage: double_transfer_concordant_category
+  - ids: [C5a, C5b, C5c, C5d]
+    publication: treff2012
+    embryo: &treff "Table 1, blastocyst 8, p. 1238"
+    outcome: "Results, Analysis of Oocytes, Embryos, and Newborn DNA, p. 1238"
+  - ids: [C5e, C5f, C5g, C5h]
+    publication: mitalipov2014
+    embryo_publication: treff2012
+    embryo: *treff
+    outcome: "Clinical follow-up, Table S1"
+  - ids: [C6a, C6b, C6c]
+    publication: heindryckx2014
+    embryo: "Table 1, blastocyst 11"
+    outcome: "Results §3.3, Methods §2.3–2.4"
+  - ids: [C9a, C9b]
+    publication: spath2021
+    embryo: "Supplemental Table 3, patient B"
+    outcomes: ["Supplemental Table 4, Results, p. 1527", "Supplemental Table 4, Results, p. 1527, weeks 2 and 3"]
+  - ids: [C12a, C12b]
+    publication: ji2021
+    embryo: "Table 3, embryo 2.1"
+    outcomes: ["Results, p. 3257", "Table 4, p. 3258"]
+    means:
+      C12b: {tissue: fetal_placental_mean, expected: fetal_tissue, values: [46.1, 46.3, 45.4, 48.4, 48.2, 49.0, 50.4]}
+  - ids: [C13]
+    publication: mizuguchi2025
+    embryo: "Fig. 2A"
+    outcome: "Fig. 2B, caption"
+    linkage: double_transfer_upper_bound
+  - ids: [C14a, C14b, C14c, C14d]
+    publication: hu2026
+    embryo: "Fig. 2, E6"
+    outcome: "Prenatal genetic diagnosis and postnatal follow-up, Supplementary Table 1"
+  - ids: [C15, C16, C17, C18, C19, C20, C21, C22]
+    publication: hyslop2025
+    from_addition: true

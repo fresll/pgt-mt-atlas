@@ -1,15 +1,15 @@
 sample_id,embryo_id,sample_type,material_raw
 emb-HL-heindryckx2014-001-s1,emb-HL-heindryckx2014-001,te_biopsy,TE biopsy
-emb-HL-heindryckx2014-002-s1,emb-HL-heindryckx2014-002,te_biopsy,TE biopsy
-emb-HL-heindryckx2014-003-s1,emb-HL-heindryckx2014-003,te_biopsy,TE biopsy
+emb-HL-heindryckx2014-002-s1,emb-HL-heindryckx2014-002,te_with_cf,TE biopsy
+emb-HL-heindryckx2014-003-s1,emb-HL-heindryckx2014-003,te_with_cf,TE biopsy
 emb-HL-heindryckx2014-004-s1,emb-HL-heindryckx2014-004,te_biopsy,TE biopsy
 emb-HL-heindryckx2014-005-s1,emb-HL-heindryckx2014-005,te_biopsy,TE biopsy
-emb-HL-heindryckx2014-006-s1,emb-HL-heindryckx2014-006,te_biopsy,TE biopsy
+emb-HL-heindryckx2014-006-s1,emb-HL-heindryckx2014-006,te_with_cf,TE biopsy
 emb-HL-heindryckx2014-007-s1,emb-HL-heindryckx2014-007,te_biopsy,TE biopsy
-emb-HL-heindryckx2014-008-s1,emb-HL-heindryckx2014-008,te_biopsy,TE biopsy
-emb-HL-heindryckx2014-009-s1,emb-HL-heindryckx2014-009,te_biopsy,TE biopsy
+emb-HL-heindryckx2014-008-s1,emb-HL-heindryckx2014-008,te_with_cf,TE biopsy
+emb-HL-heindryckx2014-009-s1,emb-HL-heindryckx2014-009,te_with_cf,TE biopsy
 emb-HL-heindryckx2014-010-s1,emb-HL-heindryckx2014-010,te_biopsy,TE biopsy
-emb-HL-heindryckx2014-011-s1,emb-HL-heindryckx2014-011,te_biopsy,TE biopsy
+emb-HL-heindryckx2014-011-s1,emb-HL-heindryckx2014-011,te_with_cf,TE biopsy
 emb-HL-hyslop2025-001-s1,emb-HL-hyslop2025-001,blastomeres_unspecified,test blastomere(s)
 emb-HL-hyslop2025-002-s1,emb-HL-hyslop2025-002,blastomeres_unspecified,test blastomere(s)
 emb-HL-monnot2011-001-s1,emb-HL-monnot2011-001,mixed_unspecified,blastomeres and/or whole embryo fractions
@@ -187,83 +187,83 @@ emb-HL-hu2026-008-s1,emb-HL-hu2026-008,te_biopsy,TE biopsy (3–5 cells)
 emb-HL-hyslop2025-006-s1,emb-HL-hyslop2025-006,blastomeres_unspecified,test blastomere(s)
 emb-HL-hyslop2025-007-s1,emb-HL-hyslop2025-007,blastomeres_unspecified,test blastomere(s)
 emb-Janssen2024_F20_E45-te_biopsy,emb-Janssen2024_F20_E45,te_biopsy,Биоптат ТЭ
-emb-Janssen2024_F20_E45-remaining_te,emb-Janssen2024_F20_E45,remaining_te,Оставшаяся ТЭ
+emb-Janssen2024_F20_E45-remaining_te,emb-Janssen2024_F20_E45,residual_embryo,Оставшаяся ТЭ
 emb-Janssen2024_F20_E46-te_biopsy,emb-Janssen2024_F20_E46,te_biopsy,Биоптат ТЭ
-emb-Janssen2024_F20_E46-remaining_te,emb-Janssen2024_F20_E46,remaining_te,Оставшаяся ТЭ
+emb-Janssen2024_F20_E46-remaining_te,emb-Janssen2024_F20_E46,residual_embryo,Оставшаяся ТЭ
 emb-Janssen2024_F20_E47-te_biopsy,emb-Janssen2024_F20_E47,te_biopsy,Биоптат ТЭ
-emb-Janssen2024_F20_E47-remaining_te,emb-Janssen2024_F20_E47,remaining_te,Оставшаяся ТЭ
+emb-Janssen2024_F20_E47-remaining_te,emb-Janssen2024_F20_E47,residual_embryo,Оставшаяся ТЭ
 emb-Janssen2024_F20_E48-te_biopsy,emb-Janssen2024_F20_E48,te_biopsy,Биоптат ТЭ
-emb-Janssen2024_F20_E48-remaining_te,emb-Janssen2024_F20_E48,remaining_te,Оставшаяся ТЭ
+emb-Janssen2024_F20_E48-remaining_te,emb-Janssen2024_F20_E48,residual_embryo,Оставшаяся ТЭ
 emb-Rubens_113-te_biopsy,emb-Rubens_113,te_biopsy,Биоптат ТЭ
-emb-Rubens_113-remaining_te,emb-Rubens_113,remaining_te,Оставшаяся ТЭ
+emb-Rubens_113-remaining_te,emb-Rubens_113,residual_cells,Оставшаяся ТЭ
 emb-Rubens_114-te_biopsy,emb-Rubens_114,te_biopsy,Биоптат ТЭ
-emb-Rubens_114-remaining_te,emb-Rubens_114,remaining_te,Оставшаяся ТЭ
+emb-Rubens_114-remaining_te,emb-Rubens_114,residual_cells,Оставшаяся ТЭ
 emb-Rubens_115-te_biopsy,emb-Rubens_115,te_biopsy,Биоптат ТЭ
-emb-Rubens_115-remaining_te,emb-Rubens_115,remaining_te,Оставшаяся ТЭ
+emb-Rubens_115-remaining_te,emb-Rubens_115,residual_cells,Оставшаяся ТЭ
 emb-Rubens_116-te_biopsy,emb-Rubens_116,te_biopsy,Биоптат ТЭ
 emb-Rubens_116-icm,emb-Rubens_116,icm,ВКМ
-emb-Rubens_116-remaining_te,emb-Rubens_116,remaining_te,Оставшаяся ТЭ
+emb-Rubens_116-remaining_te,emb-Rubens_116,residual_cells,Оставшаяся ТЭ
 emb-Rubens_117-te_biopsy,emb-Rubens_117,te_biopsy,Биоптат ТЭ
 emb-Rubens_117-icm,emb-Rubens_117,icm,ВКМ
-emb-Rubens_117-remaining_te,emb-Rubens_117,remaining_te,Оставшаяся ТЭ
+emb-Rubens_117-remaining_te,emb-Rubens_117,residual_cells,Оставшаяся ТЭ
 emb-Rubens_118-te_biopsy,emb-Rubens_118,te_biopsy,Биоптат ТЭ
-emb-Rubens_118-remaining_te,emb-Rubens_118,remaining_te,Оставшаяся ТЭ
+emb-Rubens_118-remaining_te,emb-Rubens_118,residual_cells,Оставшаяся ТЭ
 emb-Rubens_120-te_biopsy,emb-Rubens_120,te_biopsy,Биоптат ТЭ
 emb-Rubens_120-icm,emb-Rubens_120,icm,ВКМ
-emb-Rubens_120-remaining_te,emb-Rubens_120,remaining_te,Оставшаяся ТЭ
+emb-Rubens_120-remaining_te,emb-Rubens_120,residual_cells,Оставшаяся ТЭ
 emb-Rubens_123-te_biopsy,emb-Rubens_123,te_biopsy,Биоптат ТЭ
 emb-Rubens_123-icm,emb-Rubens_123,icm,ВКМ
-emb-Rubens_123-remaining_te,emb-Rubens_123,remaining_te,Оставшаяся ТЭ
+emb-Rubens_123-remaining_te,emb-Rubens_123,residual_cells,Оставшаяся ТЭ
 emb-Rubens_125-te_biopsy,emb-Rubens_125,te_biopsy,Биоптат ТЭ
-emb-Rubens_125-remaining_te,emb-Rubens_125,remaining_te,Оставшаяся ТЭ
+emb-Rubens_125-remaining_te,emb-Rubens_125,residual_cells,Оставшаяся ТЭ
 emb-Rubens_126-te_biopsy,emb-Rubens_126,te_biopsy,Биоптат ТЭ
-emb-Rubens_126-remaining_te,emb-Rubens_126,remaining_te,Оставшаяся ТЭ
+emb-Rubens_126-remaining_te,emb-Rubens_126,residual_cells,Оставшаяся ТЭ
 emb-Rubens_127-te_biopsy,emb-Rubens_127,te_biopsy,Биоптат ТЭ
-emb-Rubens_127-remaining_te,emb-Rubens_127,remaining_te,Оставшаяся ТЭ
+emb-Rubens_127-remaining_te,emb-Rubens_127,residual_cells,Оставшаяся ТЭ
 emb-Rubens_128-te_biopsy,emb-Rubens_128,te_biopsy,Биоптат ТЭ
 emb-Rubens_128-icm,emb-Rubens_128,icm,ВКМ
-emb-Rubens_128-remaining_te,emb-Rubens_128,remaining_te,Оставшаяся ТЭ
+emb-Rubens_128-remaining_te,emb-Rubens_128,residual_cells,Оставшаяся ТЭ
 emb-Rubens_129-te_biopsy,emb-Rubens_129,te_biopsy,Биоптат ТЭ
-emb-Rubens_129-remaining_te,emb-Rubens_129,remaining_te,Оставшаяся ТЭ
+emb-Rubens_129-remaining_te,emb-Rubens_129,residual_cells,Оставшаяся ТЭ
 emb-Rubens_130-te_biopsy,emb-Rubens_130,te_biopsy,Биоптат ТЭ
-emb-Rubens_130-remaining_te,emb-Rubens_130,remaining_te,Оставшаяся ТЭ
+emb-Rubens_130-remaining_te,emb-Rubens_130,residual_cells,Оставшаяся ТЭ
 emb-Rubens_131-te_biopsy,emb-Rubens_131,te_biopsy,Биоптат ТЭ
 emb-Rubens_131-icm,emb-Rubens_131,icm,ВКМ
-emb-Rubens_131-remaining_te,emb-Rubens_131,remaining_te,Оставшаяся ТЭ
+emb-Rubens_131-remaining_te,emb-Rubens_131,residual_cells,Оставшаяся ТЭ
 emb-Rubens_132-te_biopsy,emb-Rubens_132,te_biopsy,Биоптат ТЭ
 emb-Rubens_132-icm,emb-Rubens_132,icm,ВКМ
-emb-Rubens_132-remaining_te,emb-Rubens_132,remaining_te,Оставшаяся ТЭ
+emb-Rubens_132-remaining_te,emb-Rubens_132,residual_cells,Оставшаяся ТЭ
 emb-Rubens_134-te_biopsy,emb-Rubens_134,te_biopsy,Биоптат ТЭ
-emb-Rubens_134-remaining_te,emb-Rubens_134,remaining_te,Оставшаяся ТЭ
+emb-Rubens_134-remaining_te,emb-Rubens_134,residual_cells,Оставшаяся ТЭ
 emb-Rubens_135-te_biopsy,emb-Rubens_135,te_biopsy,Биоптат ТЭ
-emb-Rubens_135-remaining_te,emb-Rubens_135,remaining_te,Оставшаяся ТЭ
+emb-Rubens_135-remaining_te,emb-Rubens_135,residual_cells,Оставшаяся ТЭ
 emb-Rubens_136-te_biopsy,emb-Rubens_136,te_biopsy,Биоптат ТЭ
-emb-Rubens_136-remaining_te,emb-Rubens_136,remaining_te,Оставшаяся ТЭ
+emb-Rubens_136-remaining_te,emb-Rubens_136,residual_cells,Оставшаяся ТЭ
 emb-Rubens_55-te_biopsy,emb-Rubens_55,te_biopsy,Биоптат ТЭ
 emb-Rubens_55-icm,emb-Rubens_55,icm,ВКМ
 emb-Rubens_56-te_biopsy,emb-Rubens_56,te_biopsy,Биоптат ТЭ
-emb-Rubens_56-remaining_te,emb-Rubens_56,remaining_te,Оставшаяся ТЭ
+emb-Rubens_56-remaining_te,emb-Rubens_56,residual_cells,Оставшаяся ТЭ
 emb-Rubens_57-te_biopsy,emb-Rubens_57,te_biopsy,Биоптат ТЭ
 emb-Rubens_57-icm,emb-Rubens_57,icm,ВКМ
 emb-Rubens_61-te_biopsy,emb-Rubens_61,te_biopsy,Биоптат ТЭ
 emb-Rubens_61-icm,emb-Rubens_61,icm,ВКМ
 emb-Rubens_105-te_biopsy,emb-Rubens_105,te_biopsy,Биоптат ТЭ
-emb-Rubens_105-remaining_te,emb-Rubens_105,remaining_te,Оставшаяся ТЭ
+emb-Rubens_105-remaining_te,emb-Rubens_105,residual_cells,Оставшаяся ТЭ
 emb-Tofilo_1-te_biopsy,emb-Tofilo_1,te_biopsy,Биоптат ТЭ
-emb-Tofilo_1-icm,emb-Tofilo_1,icm,ВКМ
+emb-Tofilo_1-icm,emb-Tofilo_1,icm_plus,ВКМ
 emb-Tofilo_1-remaining_te,emb-Tofilo_1,remaining_te,Оставшаяся ТЭ
 emb-Tofilo_2-te_biopsy,emb-Tofilo_2,te_biopsy,Биоптат ТЭ
-emb-Tofilo_2-icm,emb-Tofilo_2,icm,ВКМ
+emb-Tofilo_2-icm,emb-Tofilo_2,icm_plus,ВКМ
 emb-Tofilo_2-remaining_te,emb-Tofilo_2,remaining_te,Оставшаяся ТЭ
 emb-Tofilo_3-te_biopsy,emb-Tofilo_3,te_biopsy,Биоптат ТЭ
 emb-Tofilo_3-combined_te_icm,emb-Tofilo_3,combined_te_icm,Оставшаяся ТЭ
 emb-Tofilo_4-te_biopsy,emb-Tofilo_4,te_biopsy,Биоптат ТЭ
 emb-Tofilo_4-combined_te_icm,emb-Tofilo_4,combined_te_icm,Оставшаяся ТЭ
 emb-Tofilo_5-te_biopsy,emb-Tofilo_5,te_biopsy,Биоптат ТЭ
-emb-Tofilo_5-icm,emb-Tofilo_5,icm,ВКМ
+emb-Tofilo_5-icm,emb-Tofilo_5,icm_plus,ВКМ
 emb-Tofilo_5-remaining_te,emb-Tofilo_5,remaining_te,Оставшаяся ТЭ
 emb-Tofilo_6-te_biopsy,emb-Tofilo_6,te_biopsy,Биоптат ТЭ
-emb-Tofilo_6-icm,emb-Tofilo_6,icm,ВКМ
+emb-Tofilo_6-icm,emb-Tofilo_6,icm_plus,ВКМ
 emb-Tofilo_6-remaining_te,emb-Tofilo_6,remaining_te,Оставшаяся ТЭ
 emb-Treff_blastocyst_1-te_biopsy,emb-Treff_blastocyst_1,te_biopsy,Биоптат ТЭ
 emb-Treff_blastocyst_1-icm,emb-Treff_blastocyst_1,icm,ВКМ

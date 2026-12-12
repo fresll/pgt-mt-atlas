@@ -10,6 +10,17 @@ describe('scenario model (Figure 6)', () => {
     expect(got).toEqual([23, 55, 80])
   })
 
+  it('reproduces the current full dataset example, across all correlations', () => {
+    const expected = [0.796330, 0.751986, 0.711221, 0.638037, 0.514550]
+    for (const [i, rho] of [0, 0.05, 0.1, 0.2, 0.4].entries()) {
+      expect(scenarioProbability(41 / 88, 0.5, 6, rho)).toBeCloseTo(expected[i], 6)
+    }
+    const w = wilson95(41, 88)!
+    expect(w.low).toBeCloseTo(0.365305, 6)
+    expect(w.high).toBeCloseTo(0.569365, 6)
+    expect(jointBounds(41 / 88, 0.5)).toEqual({ low: 0, high: 41 / 88 })
+  })
+
   it('uses observed fractions that match the ETL statistics', () => {
     for (const [v, obs] of obsByVariant()) {
       expect(fractionAtOrBelow(obs, 18)).toEqual(atlas.stats.fig3.by_variant[v].le18)
@@ -32,7 +43,7 @@ describe('scenario model (Figure 6)', () => {
     expect(fractionAtOrBelow(m10197, 50)).toEqual({ k: 6, n: 9 }) // 26–45 % ≤ 50, 84–88 % нет
   })
 
-  it('reproduces independently verified beta-binomial sensitivity at the same mean', () => {
+  it('preserves the historical 41/87 beta-binomial reference from the manuscript', () => {
     const mu = 41 / 87 * 0.5
     // Independently reproduced Python results.csv from the mathematical review.
     const expected = [0.8005590399313863, 0.7564316734541708, 0.715787131483766, 0.642662393081316, 0.5189203542242852]
@@ -74,7 +85,7 @@ describe('scenario model (Figure 6)', () => {
     }
   })
 
-  it('separates Frechet bounds from conditional iid Wilson uncertainty', () => {
+  it('separates Frechet bounds from conditional iid Wilson uncertainty in the historical 41/87 example', () => {
     expect(jointBounds(41 / 87, 0.5)).toEqual({ low: 0, high: 41 / 87 })
     expect(jointBounds(0.9, 0.7)).toEqual({ low: 0.6000000000000001, high: 0.7 })
     const w = wilson95(41, 87)!

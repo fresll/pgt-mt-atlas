@@ -1,29 +1,33 @@
 import { expect, test } from './fixtures'
 
-// Версия модели (2026-10-12) проверяется по model-version.json в current-release.spec.ts:
-// строка data-testid="model-version" на странице содержит только номер версии.
+// Model formulas and the source dataset have independently versioned releases.
 test('scenarios preserve the baseline and expose dependence, strict thresholds and zero yield', async ({ page }) => {
   await page.goto('ru/science/pgt-mt-pgt-a-model/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   const row = page.getByTestId('model-table').locator('[data-variant="m.3243A>G"]')
+  await expect(page.getByTestId('model-te-only')).toBeChecked()
+  await expect(row).toContainText('15/20')
+  await expect(row).toContainText('18/20')
+  await page.getByTestId('model-te-only').uncheck()
   await expect(row).toContainText('41/88')
   await expect(row).toContainText('53/88')
   await page.getByTestId('model-n').fill('6')
   const probability = row.locator('td').nth(5).locator('[data-cut="18"] [data-probability]')
-  await expect(probability).toHaveText('0,80')
+  await expect(probability).toHaveText('0,796')
   await page.getByTestId('model-rho').selectOption('0.1')
-  await expect(probability).toHaveText('0,71')
+  await expect(probability).toHaveText('0,711')
   await expect(page.getByTestId('rho-note')).toContainText('не измеренная корреляция')
   await page.getByRole('group', { name: 'Правило границы', exact: true }).getByRole('button', { name: '<', exact: true }).click()
   await expect(row.locator('td').nth(2)).toContainText('52/88')
   await page.getByTestId('model-n').fill('0')
   const probabilities = await page.getByTestId('model-table').locator('[data-probability]').allTextContents()
   expect(probabilities.length).toBeGreaterThan(0)
-  expect(probabilities.every((value) => value === '0,00')).toBe(true)
+  expect(probabilities.every((value) => value === '0,000')).toBe(true)
 })
 
-// Английская версия закрыта (64f6686): проверяется русская страница; en-адрес перенаправляется на неё.
 test('the model page identifies conditional uncertainty and primary-series evidence', async ({ page }) => {
   await page.goto('ru/science/pgt-mt-pgt-a-model/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await expect(page.getByTestId('model-input-summary')).toContainText('187')
   await expect(page.getByTestId('model-without-3pn')).toContainText('5/25')
   await expect(page.getByTestId('model-input-summary')).toContainText('43')
@@ -36,4 +40,32 @@ test('the model page identifies conditional uncertainty and primary-series evide
   await expect(page.getByTestId('joint-evidence')).toContainText('Hu')
   await expect(page.getByTestId('interval-note')).toContainText('Уилсона')
   await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(3, { timeout: 20_000 })
+})
+
+test('landscape separates unknown ND from zero and clears an empty sample', async ({ page }) => {
+  await page.goto('ru/science/heteroplasmy-landscape/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
+  await page.getByRole('button', { name: 'Исследовать' }).click()
+  await page.locator('input[type=number]').fill('0')
+  await expect(page.getByTestId('key-finding')).toContainText('Не установлено 58')
+  const nd = page.getByTestId('landscape-classification').locator('[data-variant="m.10191T>C"]')
+  await expect(nd.locator('td')).toHaveText(['m.10191T>C', '≤0%', '8', '0', '0', '8', '8', '0/8–8/8'])
+  for (const stage of await page.locator('fieldset input').all()) await stage.uncheck()
+  await expect(page.getByTestId('key-finding')).toContainText('По выбранным условиям нет данных.')
+  await expect(page.getByTestId('key-finding')).not.toContainText('41')
+})
+
+test('bottleneck draws all counts at exact endpoints without overlap', async ({ page }) => {
+  await page.goto('ru/fundamentals/mitochondrial-genetic-bottleneck/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
+  const widget = page.locator('#model-bottleneck')
+  await widget.getByRole('button', { name: '100', exact: true }).click()
+  for (const [percent, x] of [[0, 28], [100, 616]]) {
+    await widget.locator('input[type=range]').first().fill(String(percent))
+    await expect(widget.getByTestId('oocyte-frequencies')).toHaveText(`${percent}% × 100`)
+    const dots = await widget.locator('.fd-dot').evaluateAll(nodes => nodes.map(n => ['cx', 'cy', 'r'].map(key => Number(n.getAttribute(key)))))
+    expect(dots.length).toBe(100)
+    expect(dots.every(d => d[0] === x)).toBe(true)
+    expect(dots[0][1] - dots[1][1]).toBeGreaterThan(2 * dots[0][2])
+  }
 })

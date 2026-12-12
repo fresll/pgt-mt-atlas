@@ -153,18 +153,22 @@ for (const [slug, count] of PLOTS) {
 
 test('Spanish expanded views preserve translated labels with filters and model parameters', async ({ page }) => {
   await page.goto('es/science/heteroplasmy-landscape/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.getByRole('button', { name: 'Explorar', exact: true }).click()
   const threshold = page.getByLabel('Valor de corte personalizado, %')
   await threshold.fill('25')
   await expect(page.locator('.badge.warn').first()).toBeVisible()
   expect(JSON.stringify(await surface(page.locator('.js-plotly-plot')))).not.toMatch(FOREIGN)
   await page.goto('es/science/embryo-concordance/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.getByLabel('Mostrar HV2', { exact: true }).uncheck()
   for (const chart of await page.locator('.js-plotly-plot').all()) expect(JSON.stringify(await surface(chart))).not.toMatch(FOREIGN)
   await page.goto('es/science/embryo-to-offspring/')
-  await page.getByLabel('Mostrar registros excluidos y censurados').check()
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
+  await page.getByLabel('Mostrar el límite superior de C5d').check()
   for (const chart of await page.locator('.js-plotly-plot').all()) expect(JSON.stringify(await surface(chart))).not.toMatch(FOREIGN)
   await page.goto('es/science/pgt-mt-pgt-a-model/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   for (const cutoff of ['≤30%', '≤18%', '18% + 30%']) {
     await page.getByRole('button', { name: cutoff, exact: true }).click()
     for (const chart of await page.locator('.js-plotly-plot').all()) expect(JSON.stringify(await surface(chart))).not.toMatch(FOREIGN)

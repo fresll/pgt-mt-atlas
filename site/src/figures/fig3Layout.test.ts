@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { atlas } from '../data/atlas'
-import { layoutBlocks, placeColumn } from './fig3Layout'
+import { layoutBlocks, placeColumn, ND_LANE } from './fig3Layout'
 
 describe('Figure 3 layout', () => {
   const { blocks, xmax } = layoutBlocks(atlas.landscape_blocks, atlas.landscape)
@@ -20,9 +20,10 @@ describe('Figure 3 layout', () => {
         expect(flat).toHaveLength(n)
       }
   })
-  it('places Spath m.8993T>G zeros as one ×n point', () => {
+  it('places Spath m.8993T>G ND on its own lane, distinct from zero', () => {
     const col = blocks.find((b) => b.variant === 'm.8993T>G')!.columns.find((c) => c.pub === 'spath2021')!
-    const zero = placeColumn(col, { aggregate: true }).find((p) => p.y === 0)!
-    expect(zero.count).toBe(19)
+    const points = placeColumn(col, { aggregate: true })
+    expect(points.find(p => p.y === ND_LANE)?.count).toBe(19)
+    expect(points.some(p => p.y === 0)).toBe(false)
   })
 })

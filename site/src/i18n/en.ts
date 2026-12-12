@@ -35,7 +35,7 @@ const en: Dict = {
   },
   "site": {
     "title": "PGT-mt Atlas",
-    "tagline": "An open database of published embryo heteroplasmy values from preimplantation genetic testing for mitochondrial DNA variants (PGT-mt). Each value is linked to its source.",
+    "tagline": "An open database of heteroplasmy levels reported in studies of preimplantation genetic testing for mitochondrial DNA variants (PGT-mt). Each result links to its source.",
     "curated": "Created and curated by Ilya Mazunin",
     "preview": "Preview. The site is not yet published; the data and text await review by the curator.",
     "skip": "Skip to content"
@@ -180,7 +180,7 @@ const en: Dict = {
   "home": {
     "lead": "The Atlas presents published heteroplasmy levels and explains how to interpret these values.",
     "k1": "embryo heteroplasmy values",
-    "k2": "{{word}} in which a biopsy sample was compared with other parts of the same embryo (including the inner cell mass in {{icm}})",
+    "k2": "{{word}} with measurements from the biopsy and other parts of the embryo. The inner cell mass was sampled in {{icm}}, including {{icmPlus}} with adjacent TE cells",
     "k3": "{{word}} between embryo and tissue samples from {{children}} foetuses and children; the variant was not detected in either sample for {{ndChildren}} foetuses and children",
     "sciTitle": "For specialists",
     "sciText": "Interactive charts, a source-linked data table, and an explanation of the methods and limitations.",
@@ -216,8 +216,8 @@ const en: Dict = {
     "dataLink": "Full dataset",
     "sourcesLink": "Sources",
     "methodsLink": "Methods and limitations",
-    "dataTitle": "Published values only",
-    "dataText": "Every value in the Atlas is linked to its primary source. These sources also underpin the mathematical model.",
+    "dataTitle": "Where the data come from",
+    "dataText": "Each record identifies its source and how the value was obtained. We label averages, values digitised from figures and values taken from reviews.",
     "mitoCaption": "A mitochondrion with cristae and circular mtDNA molecules.",
     "curatorBio": "Doctor of Biological Sciences, geneticist",
     "biography": "Scientific biography"
@@ -251,7 +251,7 @@ const en: Dict = {
     "lead": "Panels A and B show the same blastocysts (n = {{n}}). Panel C also includes {{c}} cleavage-stage embryos from one woman carrying m.3243A>G (Monnot et al., 2011; two blastomeres per embryo).",
     "main": "Heteroplasmy levels are usually similar between samples from the same blastocyst. The median within-embryo range is {{all}} percentage points, or {{pat}} percentage points for pathogenic variants (maximum {{max}} percentage points). In {{share}}% of blastocysts with pathogenic variants, the range is 5 percentage points or less.",
     "a": "A. Samples from the same embryo",
-    "b": "B. Difference: analysed sample − clinical biopsy sample",
+    "b": "B. Heteroplasmy in the sampled part minus that in the TE biopsy, in percentage points. Multiple samples of the same part are averaged.",
     "c": "C. Within-embryo range",
     "yA": "Heteroplasmy level, %",
     "yB": "Δ heteroplasmy, pp",
@@ -259,7 +259,7 @@ const en: Dict = {
     "pathogenic": "pathogenic variants",
     "hv2": "HV2 — control embryos",
     "showHv2": "Show HV2",
-    "band5": "grey band — ±5 percentage points; an illustrative guide without a published source",
+    "band5": "The ±5 percentage point band is a visual guide",
     "median": "median",
     "cleavage": "Cleavage stage, 2 blastomeres",
     "blastPat": "Blastocyst, pathogenic variant",
@@ -276,15 +276,15 @@ const en: Dict = {
     "bothNDPair": "ND → ND",
     "bothNDChildren": "In {{pairs}} paired comparisons from {{children}} foetuses and children, the variant was not detected (ND) in either sample. These results are not exact measurements of zero.",
     "bothND": "ND → ND: {{n}} pairs",
-    "recordSummary": "{{records}} records, including {{pairs}} matched embryo–tissue pairs from {{children}} foetuses and children",
+    "recordSummary": "Of {{records}} records, the chart includes {{pairs}} comparisons for {{children}} foetuses and children",
     "childSummary": "The embryo heteroplasmy level was low for {{low}} of {{all}} foetuses and children. In {{concordant}} of these, every tissue result was low or not detected. Results from different laboratories disagree for one child (C5).",
     "deltaBound": "Δ is expressed in percentage points. When only the tissue result is ND, Δ has a lower bound, shown by an open marker and an upward arrow. When only the embryo result is ND, Δ has an upper bound. ND → ND pairs are counted below the group and are not plotted at Δ = 0.",
     "ndBand": "ND (no numeric axis)",
     "title": "Embryo, foetus and child",
     "subtitle": "Heteroplasmy in embryo biopsies and prenatal or postnatal samples",
-    "lead": "Comparisons between the transferred embryo and foetal or child tissue. The observations are not independent: several measurements may come from different tissues or time points in the same child. Levels in different tissues cannot be compared directly. For example, m.3243A>G heteroplasmy is usually higher in urine than in blood (chapter 2, “Heteroplasmy and threshold effects”).",
+    "lead": "We compare heteroplasmy levels in embryo biopsy samples with those in samples collected during pregnancy or after birth. The observations are not independent: several measurements may come from different tissues or time points in the same child. Levels in different tissues cannot be compared directly. For example, m.3243A>G heteroplasmy is usually higher in urine than in blood (chapter 2, “Heteroplasmy and threshold effects”).",
     "main": "{{pairs}} from {{children}} foetuses and children. {{disc}}",
-    "discOne": "All comparisons classified here as discordant ({{ids}}) concern one child whose postnatal samples were analysed using a different method. Here, discordant means an embryo result at or below 18% paired with a tissue result above 18%; this is a descriptive grouping, not a clinical threshold.",
+    "discOne": "In comparisons {{ids}}, embryo levels were at most 18% and tissue levels were above 18%. All were from one child. Methods differed. This grouping cannot estimate clinical risk.",
     "discMany": "Embryo–tissue discrepancies: {{ids}}.",
     "pairForms": [
       "comparison",
@@ -314,11 +314,11 @@ const en: Dict = {
     "xAxis": "Number of blastocysts, N",
     "panelTabs": "Scenario proportion of euploid blastocysts",
     "panel": "Scenario E = {{p}}",
-    "pHet": "H is the proportion of published heteroplasmy values at or below the selected threshold. It describes the included series, not an individual patient.",
-    "pEupl": "E is the assumed proportion of euploid blastocysts in the scenario",
+    "pHet": "h is the heteroplasmy level in a single sample. H is the proportion of included records for this variant that meet the selected criterion.",
+    "pEupl": "E is the assumed proportion of euploid PGT-A results.",
     "pEuplSource": "Reference",
     "meaningTitle": "What the result means",
-    "meaning": "P(≥1) is the model probability that at least one of N blastocysts meets both model criteria: euploid by PGT-A and with heteroplasmy at or below the chosen threshold. It is not the probability of pregnancy, of a live birth or of a healthy child, and not a prediction for an individual patient.",
+    "meaning": "P(≥1) is the modelled probability that at least one of N blastocysts meets both laboratory criteria. It is not the probability of pregnancy, live birth or the birth of a healthy child, or an individual prognosis.",
     "improvement": "Estimating family and variant effects requires complete, linked cycle data from several independent families. The scenario proportions of euploid blastocysts are not calibrated to age.",
     "formula": "Formulae",
     "assumptions": "Model assumptions (unproven)",
@@ -326,7 +326,7 @@ const en: Dict = {
     "a2": "at ρ = 0, blastocysts are independent trials with the same probability; N is a given number of blastocysts, not an oocyte count or mean cycle yield;",
     "a3": "at ρ > 0, embryos share a random probability of meeting both criteria. The selected ρ is a scenario parameter; it has not been estimated from Atlas data;",
     "a4": "H describes pooled published records from different developmental stages and analytical methods; E is an assumed proportion of euploid blastocysts.",
-    "a5": "The model treats ploidy as two categories. Mosaic blastocysts fall within the non-euploid category. In a single-centre cohort, approximately 12–20% of blastocysts were mosaic, depending on the indication for PGT (Liu et al., 2026).",
+    "a5": "Only PGT-A results classified as euploid by the laboratory count towards the numerator of E. Results suggesting mosaicism do not meet this criterion. In a single-centre study, about 12–20% of results were classified as mosaic, depending on the indication for PGT",
     "tableTitle": "P(≥1) for all variants in the dataset",
     "smallN": "small n — the estimated proportion is unstable",
     "dashed": "thin, long-dashed lines — 30% cut-off, where it differs from 18%; the main line patterns distinguish variants",
@@ -336,7 +336,7 @@ const en: Dict = {
     "independent": "upper bound: independent embryos",
     "rhoNote": "ρ describes dependence in the binary outcome of meeting both criteria. It is a specified beta-binomial correlation, not an observed correlation between heteroplasmy percentages. The same scenario value is used for every variant.",
     "showRange": "Show sensitivity to a conditional interval for H",
-    "intervalNote": "The bands transform a conditional 95% Wilson interval for H while holding E and ρ fixed. The binomial interval assumes independent observations and does not account for family clustering, publication bias or measurement error. At ρ > 0, the band still shows sensitivity to the input; it is not an estimated interval for dependent embryos or clinical success.",
+    "intervalNote": "To obtain the shaded bands, we apply the model to the lower and upper limits of the 95% Wilson confidence interval for H, keeping E and ρ fixed. The binomial interval assumes independent observations and does not account for family clustering, publication bias or measurement error. At ρ > 0, the band still shows sensitivity to the input; it is not an estimated interval for dependent embryos or clinical success.",
     "iid95": "95% Wilson CI (ignoring clustering)",
     "inputSummary": "The input comprises {{n}} records from {{sources}} publications: {{blastocysts}} are explicitly identified as blastocysts, and the developmental stage is unspecified for {{unspecified}}. For {{nd}} results reported as not detected, no limit of detection is available. These are heterogeneous published observations, not complete, independent treatment cycles.",
     "inputIntervalNote": "H = k/n is calculated from the included records for each variant. The full dataset includes cleavage-stage embryos, 3PN embryos and values reported only for transferred embryos (Hyslop 2025, Thorburn 2009). Selection for low heteroplasmy biases H upwards. The filter retains only explicitly identified blastocyst TE biopsy samples. Intervals are represented by their upper bounds; results reported as not detected are assumed to fall below the threshold. Wilson intervals ignore clustering.",
@@ -353,7 +353,7 @@ const en: Dict = {
     "boundsNote": "The marginal proportions H and E determine only bounds on the joint probability q for one embryo. The table shows these bounds, not confidence intervals. They are conditional on the input proportions and do not describe dependence between embryos.",
     "evidenceTitle": "Joint results from primary studies",
     "evidenceNote": "The endpoint is fixed here: H≤18% and strict euploidy. Each denominator comprises blastocysts assessed by TE biopsy in one published series. These small series describe specific women carrying mtDNA variants; their proportions do not calibrate the scenario curves for other families.",
-    "confirmedEuploid": "Confirmed euploid",
+    "confirmedEuploid": "Euploid PGT-A result",
     "jointPass": "Passed both criteria",
     "evidence": {
       "tofilo": "One woman carrying the variant; one of six biopsy samples meets both criteria.",
@@ -362,11 +362,11 @@ const en: Dict = {
       "spathB": "Patient B. The variant was not detected in any biopsy sample; the LoD was not reported. The proportions assume that ND results fall below 18%. With no variation in H status, independence of the two criteria cannot be assessed.",
       "spathD": "Patient D. Proportions involving ND results assume a limit of detection below 18%. The joint proportion, 3/9, differs from the product of the marginal proportions, 8/27. This small series cannot establish an association."
     },
-    "salleveltNote": "Sallevelt 2017: 3/22 numerical records below 18% include a low value in a 3PN embryo. Confirmed diagnostic yield for 2PN is 2/23. Four analyses are inconclusive due to a positive blank control; accepting the other 19 classifications bounds the below-18% fraction at 2/23–6/23. These are incomplete-data bounds, not a confidence interval.",
+    "salleveltNote": "Sallevelt 2017: 3/22 numerical records below 18% include a low value in a 3PN embryo. Of the 23 embryos derived from two-pronuclear (2PN) zygotes, two were confirmed to have a heteroplasmy level below 18%. Four analyses are inconclusive due to a positive blank control; accepting the other 19 classifications bounds the below-18% fraction at 2/23–6/23. These are incomplete-data bounds, not a confidence interval.",
     "publicationCarriers": "Carriers reported per publication (do not sum)",
     "correlationExample": "Teaching example using current data: H = {{h}}, E = {{e}}, N = 6 gives {{p0}} at ρ = 0 and {{p2}} at ρ = 0.2. This is a scenario calculation, not an individual prediction.",
-    "scenarioNote": "The scenario values for E are not assigned to specific ages. For comparison, 52.3% of blastocysts were euploid in the PGT-M group of a single-centre cohort. The mean age of women in this group was 31.3 years (Liu et al., 2026).",
-    "symbols": "H — proportion at or below the selected threshold; E — assumed proportion of euploid blastocysts; ◆ model calculation.",
+    "scenarioNote": "The values of E are not age-specific. For comparison, in a single-centre PGT-M group, 280 of 535 blastocysts with informative results (52.3%) were classified as euploid. The mean age of women in this group was 31.3 years",
+    "symbols": "h is the sample heteroplasmy level. H is the proportion of records meeting the criterion for h. E is the assumed proportion of euploid PGT-A results. ◆ marks a model calculation.",
     "teOnly": "Blastocyst TE biopsies only",
     "carrierCaveat": "With 1–2 women carrying a variant, the proportion describes those women, not the variant as a whole. Records are linked across publications only when the available information supports the match. Counts are reported separately for each publication; the same woman may appear in several papers, so the counts must not be summed.",
     "unknown": "not established",
@@ -377,7 +377,7 @@ const en: Dict = {
     "embryoSample": "Embryo sample",
     "day3Blastomere": "One day-3 blastomere",
     "atlasRow": "Atlas source worksheet, row {{row}}",
-    "countSummary": "{{records}} records, including {{pairs}} matched embryo–tissue pairs from {{children}} foetuses and children. {{pubs}} publications, of which {{embryoPubs}} report embryo values.",
+    "countSummary": "Section 03 contains {{records}} records. The chart includes {{pairs}} comparisons for {{children}} foetuses and children. Of the {{pubs}} publications in the Atlas, {{embryoPubs}} provide data for section 01.",
     "locator": "Source location",
     "title": "Table of values",
     "lead": "All observations, with the provenance of every value. CSV downloads use English labels and notes; identifiers and numerical data are unchanged.",
@@ -386,7 +386,7 @@ const en: Dict = {
     "filterVariant": "Variant",
     "filterSource": "Source",
     "search": "Search (ID, former ID, variant, source)",
-    "release": "Current dataset version: {{n}} embryo heteroplasmy values. Initial frozen version {{base}}: {{nBase}} values. Changes since the initial version: {{changes}} (see Methods).",
+    "release": "The dataset contains {{n}} embryo heteroplasmy records. The first release ({{base}}) contained {{nBase}} records. {{changes}}",
     "csvTitle": "Database tables (CSV)",
     "version": "Dataset version {{v}}; source file {{file}} (SHA-256 {{sha}}…)"
   },
@@ -403,10 +403,10 @@ const en: Dict = {
   "sources": {
     "verificationSummary": "DOIs checked against PubMed on 11 October 2026; PMIDs are shown in the table. Exceptions identify publications without a PubMed record.",
     "title": "Sources",
-    "lead": "Publications supporting the dataset values, chart reference lines and model parameters. Each entry identifies the primary study, its authors and DOI.",
+    "lead": "Publications used for observations, reference values and model parameters. Authors, DOIs and verification details are shown where available.",
     "rolesTitle": "Use in the Atlas",
     "filter": "Show",
-    "filterData": "with values in the dataset",
+    "filterData": "with data in at least one of sections 01–03",
     "filterOther": "reference points, model, cases",
     "colPublication": "Publication",
     "colType": "Type",
@@ -735,7 +735,7 @@ const en: Dict = {
       "legendWt": "wild-type mtDNA",
       "legendMut": "mtDNA with a pathogenic variant",
       "caption": "A cell with a nucleus and five mitochondria; rings are mtDNA molecules.",
-      "note": "This diagram illustrates heteroplasmy; it does not model disease development. A real cell contains hundreds or thousands of mtDNA copies; 100 are shown here. A measurement from a sample averages across many cells, which may have different heteroplasmy levels. Functional consequences depend on the variant and tissue (Chapter 2)."
+      "note": "The illustration shows 100 mtDNA copies. The heteroplasmy level is the proportion of all mtDNA copies tested in the sample that carry the variant. In a multicellular sample, cells with more copies contribute more. The illustration cannot predict disease. Interpretation depends on the variant and tissue (Chapter 2)."
     },
     "thr": {
       "title": "The threshold effect",
@@ -756,7 +756,7 @@ const en: Dict = {
       "redraw": "New random draw",
       "axis": "Heteroplasmy in a simulated oocyte, %",
       "start": "starting level",
-      "summary": "Median {{med}}%; half of the values lie between {{q1}}% and {{q3}}%; range {{min}}–{{max}}%. Theoretical standard deviation: {{sd}} pp.",
+      "summary": "Median {{med}}%. Quartiles Q1–Q3: {{q1}}–{{q3}}%. Range {{min}}–{{max}}%. Theoretical standard deviation: {{sd}} pp.",
       "banner": "A simplified stochastic model showing how the effective pool size affects variation in heteroplasmy among oocytes. It does not predict the distribution among an individual patient’s embryos.",
       "modelTitle": "Mathematical model",
       "model": "Each virtual oocyte receives N segregating units drawn at random and independently from a pool in which the proportion of mutant mtDNA is h₀. The number of mutant units K follows a binomial distribution, K ~ Bin(N, h₀); the oocyte’s heteroplasmy is h = K / N. The mean of h is h₀ and its variance is h₀(1 − h₀) / N. This is a single Wright–Fisher sampling step; the Kimura distribution used to describe segregation in carriers generalises it to repeated drift [@otten2018].",
@@ -817,7 +817,7 @@ const en: Dict = {
           "name": "Trophectoderm biopsy",
           "origin": "Several TE cells removed with a biopsy pipette through an opening in the zona pellucida, without touching the ICM.",
           "fate": "The placenta and extra-embryonic membranes; TE cells do not contribute to foetal tissues. In this case, however, the biopsy is used for genetic analysis.",
-          "diagnostic": "The measured heteroplasmy level is an average across the sampled cells. Published data indicate that 5–10 cells are needed for a reliable estimate [@rubens2025].",
+          "diagnostic": "The heteroplasmy level in the biopsy is the proportion of mtDNA molecules carrying the variant in the sample as a whole. The authors of one study suggested that a reliable estimate requires 5–10 trophectoderm cells [@rubens2025].",
           "caveat": "This is a sample of cells from the lineage that will form the placenta, taken at one time point. The laboratory defines and validates the cell number, biopsy procedure and analytical methods."
         }
       }
@@ -831,30 +831,30 @@ const en: Dict = {
         "paragraphs": [
           "Mitochondria help supply cells with energy. They contain a small genome of their own, called mitochondrial DNA (mtDNA), which children inherit from their mother.",
           "Cells typically contain hundreds or thousands of mtDNA copies. A pathogenic variant is a change that can cause disease. It is usually inherited from the mother, although it can arise for the first time. Often, only some mtDNA copies carry the variant. Their proportion is called the heteroplasmy level and is expressed as a percentage.",
-          "In the same woman, heteroplasmy levels may differ between blood, urine, muscle and individual eggs (oocytes). A mother can pass on a variant even if the proportion of altered mtDNA in her blood is very low. For some variants, such as m.3243A>G, a urine test may show a higher level than a blood test.",
-          "PGT-mt is useful when a woman carries a pathogenic mtDNA variant in a heteroplasmic state: some copies carry the variant and others do not. If every copy carries it (homoplasmy), testing cannot identify an embryo with a lower proportion. If the disease is caused by a variant in a nuclear gene, a different test, PGT-M, is needed. Men do not pass mtDNA variants to their children."
+          "In the same woman, heteroplasmy levels may differ between blood, urine, muscle and individual eggs (oocytes). A very low level in a mother’s blood today does not rule out transmission to her children many years earlier [@kobayashi2026]. For some variants, such as m.3243A>G, a urine test may show a higher level than a blood test [@okazaki2026].",
+          "PGT-mt may be an option if some, but not all, of your mtDNA copies carry the disease-causing variant. This is called heteroplasmy. If every copy carries it (homoplasmy), testing cannot identify an embryo with a lower proportion. If the disease is caused by a variant in a nuclear gene, a different test, PGT-M, is needed. Men do not pass mtDNA variants to their children."
         ]
       },
       {
         "title": "How PGT-mt works",
         "paragraphs": [
           "During in vitro fertilisation (IVF), cells are sampled on day 3 or days 5–6. Usually, this means one blastomere (an early embryo cell) on day 3, or several trophectoderm cells on days 5–6. Trophectoderm is the outer layer that contributes to the placenta. The laboratory measures the proportion of mtDNA carrying the variant in this sample.",
-          "Embryos from the same woman may have different heteroplasmy levels. Testing helps identify the embryo with the lowest level, provided it falls below a cut-off agreed beforehand with the clinical geneticist for the specific variant. If all embryos exceed that cut-off, transfer is generally not recommended.",
+          "Embryos from the same woman may have different heteroplasmy levels. You and your clinical team can discuss a cut-off for your particular variant in advance. If more than one embryo meets that criterion, your team can use the results to see which has the lowest measured level. If all embryos exceed that cut-off, transfer is generally not recommended.",
           "The outcome cannot be predicted precisely before a cycle begins. The number of embryos with low heteroplasmy varies between patients and treatment cycles; some cycles yield none."
         ]
       },
       {
-        "title": "Why is a percentage not a diagnosis?",
+        "title": "What does the percentage in my report mean?",
         "paragraphs": [
           "PGT-mt compares embryo heteroplasmy levels against an agreed cut-off. It cannot determine whether a future child will develop mitochondrial disease.",
-          "The test measures the proportion of mtDNA carrying the variant in one or a few cells at a single time point. The child’s health depends on how that variant is distributed across tissues and organs later in development.",
-          "There is no universal “safe” heteroplasmy percentage. Published reference values come from different types of evidence: 18% is an estimate based on muscle measurements in adult carriers, whereas 30% is an embryo-selection criterion used by one clinical programme. Thresholds differ between mtDNA variants, and no value guarantees a healthy child. Chapter 6 of the fundamentals course explains these distinctions."
+          "The test measures the proportion of mtDNA carrying the variant in one or a few cells at a single time point. The risk of disease depends in part on the specific variant and its level in different tissues as the child develops.",
+          "There is no universally safe percentage. The estimate of 18% comes from measurements in muscle tissue in a family study [@hellebrekers2012]. The Newcastle programme gave preference to embryos with heteroplasmy below 30% for transfer [@hyslop2025]. Cut-offs vary by mtDNA variant. No percentage guarantees a healthy child. See [[Chapter 6|fundamentals/interpretation-and-limitations/]]."
         ]
       },
       {
         "title": "PGT-mt and chromosome testing (PGT-A)",
         "paragraphs": [
-          "Chromosome number also affects the chances of pregnancy and the child’s health. PGT-mt can be combined on the same sample with preimplantation genetic testing for aneuploidy (PGT-A), which assesses chromosome number. The doctor and family decide whether to use it, taking maternal age into account.",
+          "Chromosome number also affects the chances of pregnancy and the child’s health. The laboratory can also use the same sample to check the number of chromosomes. This test is called preimplantation genetic testing for aneuploidy (PGT-A). The doctor and family decide whether to use it, taking maternal age into account.",
           "As maternal age increases, the proportion of embryos with the expected chromosome number falls. This often limits embryo selection more than mtDNA heteroplasmy does."
         ]
       },
@@ -862,7 +862,7 @@ const en: Dict = {
         "title": "The risk is reduced, not removed",
         "paragraphs": [
           "Published data indicate that PGT-mt reduces the risk of transmitting mitochondrial disease, but does not eliminate it.",
-          "Discuss prenatal diagnosis with your doctor before any PGT-mt transfer, including when the variant was not detected in the biopsy sample. “Not detected” means that the test did not detect the variant within its analytical limits; it does not establish “0%”.",
+          "Before embryo transfer, ask your doctor about prenatal testing, even if the laboratory did not detect the variant in the biopsy sample [@steffann2021; @mavraki2023]. “Not detected” means the laboratory did not find the variant in the sample it tested. If very few mtDNA copies carried the variant, the test might have missed it. The result does not tell us that the level was zero.",
           "There may be no embryo in which the variant is entirely absent. Doctors therefore plan follow-up during pregnancy and after birth in advance.",
           "Your doctor can also help prepare an individual plan for monitoring your child’s health and development after birth."
         ]
@@ -874,7 +874,7 @@ const en: Dict = {
         ],
         "items": [
           "Prenatal diagnosis — testing during pregnancy, using chorionic villi or amniotic fluid. For a homoplasmic variant, measuring its proportion alone cannot predict whether the child will be affected.",
-          "Donor eggs — using oocytes from a healthy donor. The child will inherit nuclear DNA and mtDNA from the egg donor rather than the intended mother.",
+          "Donor eggs. The donor egg provides the child’s mitochondrial DNA and one set of nuclear chromosomes. The sperm provides the other set of nuclear chromosomes.",
           "Mitochondrial donation — transferring the patient’s nuclear material into a donor oocyte or zygote containing mtDNA without the pathogenic variant. Availability depends on national legislation. A small amount of maternal mtDNA may be carried over with the nuclear material, so the risk is reduced rather than eliminated."
         ],
         "closingTitle": "How do you choose?",
@@ -888,7 +888,7 @@ const en: Dict = {
         {
           "title": "About your situation",
           "items": [
-            "“Which pathogenic mtDNA variant do I carry, and what does current evidence tell us about it?”",
+            "“Which pathogenic mtDNA variant do I carry? What could it mean for my child?”",
             "“What proportion of my mtDNA carries the variant in samples of blood, urine or cells from inside my cheek? Should another sample type be tested? What can these results tell us about passing the variant on to my eggs?”"
           ]
         },
@@ -896,7 +896,7 @@ const en: Dict = {
           "title": "About PGT and embryo selection",
           "items": [
             "“Which heteroplasmy cut-off do you recommend for embryo selection in my circumstances, and why?”",
-            "“Will PGT-mt be performed at the same time as PGT-A (testing for chromosome abnormalities)?”"
+            "“Will you also check the number of chromosomes in the embryos (PGT-A) when you test for the mtDNA variant?”"
           ]
         },
         {
@@ -963,17 +963,17 @@ const en: Dict = {
   "interfaceCopy": {
     "Methods": {
       "collectedTitle": "Data collection",
-      "datasetSummary": "Individual embryo heteroplasmy values were extracted from published studies. The current dataset contains {{v0}} values for {{v1}} mtDNA variants; {{v2}} blastocysts with measurements from several samples (TE biopsy, ICM, remaining TE or combined ICM+TE); and prenatal or postnatal measurements from {{v3}} foetuses and children with a matched heteroplasmy result from the transferred embryo. Primary publications were used where available. Values obtained from reviews because the primary source was unavailable are explicitly identified.",
+      "datasetSummary": "The Atlas compiles data on individual embryos from original studies and reviews. Each record describes how its value was obtained. Section 01 includes {{v0}} observations for {{v1}} mtDNA variants. Section 02 compares samples from different parts of the same embryo ({{v2}} blastocysts). Residual samples vary in composition across studies. Section 03 includes comparisons for {{v3}} foetuses and children.",
       "incompleteCycles": "Studies do not always report every embryo in a cycle, so the dataset does not represent all embryos from the included cycles. Pooling published cases does not provide a clinical success rate for PGT-mt.",
       "sizeTitle": "Dataset size",
       "measure": "Measure",
       "count": "Count",
       "representationTitle": "How values are represented",
-      "undetectedMeaning": "Where “0” represents a result reported as not detected, it does not establish complete molecular absence of the variant. The limit of detection is shown only when reported by the source.",
+      "undetectedMeaning": "“Not detected” means that the method did not detect the variant in the sample. It does not establish a level of zero. The limit of detection is shown when reported.",
       "intervalMeaning": "If only an interval was published, its bounds are stored; no midpoint is imputed.",
       "derivationMeaning": "Each value is accompanied by information on how it was obtained. A derivation label is assigned only when the corresponding rule is documented in the supplementary workbook:",
       "landscapeValues": "Values in the “Between different embryos” section",
-      "pointProvenance": "Every point leads back to its row in the supplementary workbook and to the publication (DOI).",
+      "pointProvenance": "Each point links to the source of the value. The DOI is included where available.",
       "guidesTitle": "Reference lines on the charts",
       "checked": "Checked",
       "guideCaveat": "None of these values defines a safe threshold for an individual embryo. The three published reference values (18, 15–30 and 30%) address different questions and derive from different tissues, methods and outcomes.",
@@ -982,9 +982,9 @@ const en: Dict = {
       "publicationBias": "Successful cycles are published more often than unsuccessful ones; there are no data to correct for this bias.",
       "dependentEmbryos": "Embryos are not independent observations. Many come from the same patient and cycle, and variants are unevenly represented. A pooled proportion does not estimate individual risk.",
       "dependentChildSamples": "In embryo–child comparisons several measurements belong to the same child (different tissues, ages, methods, laboratories).",
-      "scenarioModel": "The PGT-mt × PGT-A model calculates scenarios rather than individual predictions. Dependence between embryos is an assumed scenario parameter, not a correlation estimated from family data.",
+      "scenarioModel": "The joint PGT-mt and PGT-A model describes scenarios. At ρ = 0, outcomes for different blastocysts are assumed independent. At ρ > 0, the user specifies a positive correlation between outcomes of meeting both criteria. Within-family correlation was not estimated from Atlas data. The model does not provide an individual prognosis.",
       "classificationTitle": "Variant classification",
-      "classificationMeaning": "Variant classifications are taken from the supplementary workbook. The Atlas does not independently classify variants, including on the basis of heteroplasmy level. Each classification is accompanied by its supporting statement in the primary publication and the date checked. This review did not cross-check the variants against MITOMAP or ClinVar.",
+      "classificationMeaning": "The Atlas reports published classifications where available. Heteroplasmy levels are not used to assign a class. Sources and verification dates are given when available. Unverified classifications are marked separately. MITOMAP and ClinVar were not checked.",
       "variant": "Variant",
       "variantClass": "Class",
       "basis": "Basis",
@@ -1010,7 +1010,7 @@ const en: Dict = {
     "Offspring": {
       "panelA": "A",
       "panelB": "B",
-      "comparisonSummary": "Of {{v0}} comparisons with low embryo heteroplasmy, {{v1}} had low tissue heteroplasmy or a result reported as not detected. All comparisons classified here as discordant ({{v2}}) concern one child whose postnatal samples were analysed using a different method.",
+      "comparisonSummary": "In {{v0}} comparisons, the embryo level was at most 18% or the variant was not detected. The tissue result met the same descriptive criterion in {{v1}} comparisons. The remaining results ({{v2}}) concern one child. If the detection limit is unknown, “not detected” cannot establish that the level was at most 18%.",
       "referenceView": "In the reference view",
       "yes": "yes",
       "no": "no"
@@ -1025,14 +1025,14 @@ const en: Dict = {
   },
   "methodLabels": {
     "countLabels": {
-      "landscape_values": "embryo heteroplasmy values",
+      "landscape_values": "embryo heteroplasmy records",
       "landscape_variants": "mtDNA variants in the heteroplasmy landscape",
       "concordance_blastocysts": "blastocysts with measurements from several samples",
       "concordance_records": "blastocyst sample records",
       "cleavage_embryos": "cleavage-stage embryos (two blastomeres)",
       "offspring_records": "embryo → offspring records",
       "offspring_children": "foetuses and children in all embryo–offspring records (including excluded records)",
-      "offspring_children_exact_pair": "foetuses and children with matched embryo–tissue pairs in the plotted dataset",
+      "offspring_children_exact_pair": "Foetuses and children with embryo–tissue comparisons",
       "publications": "publications"
     },
     "thresholdRoles": {

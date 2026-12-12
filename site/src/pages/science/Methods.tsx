@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { publicationText } from '../../i18n/arabic-text'
 import { observationText, scientificText } from '../../i18n/scientificText'
 import { sourceText } from '../../i18n/source-text-en'
@@ -8,6 +9,13 @@ import { useCountWord, useLang, useT } from '../../i18n'
 import { fmt } from '../../lib/format'
 import { PageTitle } from '../../components/Layout'
 
+const sourceClass = {
+  ru: 'Класс из исходной таблицы, по статье не подтверждён',
+  en: 'Classification in the source spreadsheet, unverified in the paper',
+  es: 'Clasificación de la tabla original, sin confirmar en el artículo',
+  'zh-Hans': '分类引自原始数据表，未在原文中核实',
+  ar: 'التصنيف الوارد في الجدول الأصلي، ولم يُتحقّق منه في المقالة',
+}
 export default function Methods() {
   const t = useT()
   const word = useCountWord()
@@ -90,8 +98,15 @@ export default function Methods() {
             {Object.entries(atlas.variant_classes).map(([v, x]) => (
               <tr key={v}>
                 <td>{observationText(v, lang)}</td>
-                <td>{label('variant_class', x.class, lang)}</td>
-                <td className="small">{t(`common.classBasis.${x.status}`, { source: publicationText(pubById[x.publication]?.short ?? x.publication, lang), locator: sourceText(x.locator ?? '', lang), date: x.checked })}</td>
+                <td>{label('variant_class', x.class, lang)}
+                  {x.status === 'not_verified' && <div className="small">{sourceClass[lang]}</div>}
+                </td>
+                <td className="small">
+                  <Link to={`/${lang}/science/sources/#${x.publication}`}>
+                    {x.status === 'not_verified' && <>{publicationText(pubById[x.publication].short, lang)} · </>}
+                    {t(`common.classBasis.${x.status}`, { source: publicationText(pubById[x.publication].short, lang), locator: sourceText(x.locator ?? '', lang), date: x.checked })}
+                  </Link>
+                </td>
               </tr>
             ))}
           </tbody>

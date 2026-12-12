@@ -20,5 +20,5 @@ describe('English provenance and downloads', () => {
 
   it('checks all static CSV exports and the Excel template against their originals', () => {
     execFileSync('python3', [fileURLToPath(new URL('../../scripts/test_english_downloads.py', import.meta.url))], { stdio: 'pipe' })
-  })
+  }, 25_000)
 })

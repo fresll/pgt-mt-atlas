@@ -10,6 +10,7 @@ labels:
     arrested:    {ru: Остановившийся / дегенерирующий эмбрион, en: Arrested / degenerating embryo}
     unspecified: {ru: Стадия не указана в наборе, en: Stage not specified in dataset}
   sample_type:
+    te_with_cf: {ru: Биоптаты ТЭ и цитоплазматические фрагменты, en: TE biopsies and cytoplasmic fragments}
     te_biopsy:              {ru: Биоптат ТЭ, en: TE biopsy}
     te_icm_multiple:        {ru: Несколько биоптатов ТЭ и ВКМ (среднее), en: Multiple TE and ICM biopsies (mean)}
     single_blastomeres:     {ru: Одиночные бластомеры, en: Single blastomeres}
@@ -21,10 +22,14 @@ labels:
   fraction:
     te_biopsy:     {ru: Биоптат ТЭ, en: TE biopsy}
     icm:           {ru: ВКМ, en: ICM}
+    residual_embryo: {ru: Остаток эмбриона после биопсии ТЭ, en: Embryo remaining after TE biopsy}
+    residual_cells: {ru: Остаток после отбора проб (состав различается), en: Cells remaining after sampling (composition varies)}
+    icm_plus: {ru: ВКМ с прилегающими клетками ТЭ (ICM+), en: ICM with adjacent TE cells (ICM+)}
     remaining_te:  {ru: Оставшаяся ТЭ, en: Remaining TE}
     combined_te_icm: {ru: 'ВКМ+ТЭ (объединённая часть)', en: 'ICM+TE (combined part)'}
   tissue:
     amniotic_fluid: {ru: Амниотическая жидкость, en: Amniotic fluid}
+    fetal_placental_mean: {ru: Среднее по пяти тканям плода и двум пробам плаценты, en: Mean across five foetal tissues and two placental samples}
     fetal_tissue:   {ru: Ткани плода, en: Fetal tissues}
     cord_blood:     {ru: Пуповинная кровь, en: Cord blood}
     blood:          {ru: Кровь, en: Blood}
@@ -39,6 +44,7 @@ labels:
     less_than:    {ru: Меньше указанного значения, en: Below the stated value}
     interval:     {ru: Опубликован только интервал, en: Only an interval was published}
   derivation:
+    mean_te_with_cf: {ru: Среднее по биоптатам ТЭ и цитоплазматическим фрагментам, en: Mean across TE biopsies and cytoplasmic fragments}
     as_reported_in_dataset:  {ru: Способ получения не указан, en: Derivation not recorded}
     mean_blastomeres_and_te: {ru: Среднее бластомеров и ТЭ, en: Mean of blastomeres and TE}
     mean_of_blastomeres:     {ru: Среднее двух бластомеров, en: Mean of two blastomeres}

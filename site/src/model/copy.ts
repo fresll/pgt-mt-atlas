@@ -1,0 +1,85 @@
+import type { Lang } from '../data/atlas'
+
+/** Text common to the scenario, the observed landscape and the record card. */
+export function modelCopy(lang: Lang) {
+  const local = (ru: string, en: string, es: string, zh: string, ar: string) => ({ ru, en, es, 'zh-Hans': zh, ar })[lang]
+  return {
+    none: local('По выбранным условиям нет данных.', 'No observations match the filters.', 'No hay datos para los filtros seleccionados.', '没有符合筛选条件的记录。', 'لا توجد بيانات تطابق شروط التصفية.'),
+    whole: local('Весь набор', 'Full dataset', 'Conjunto completo', '完整数据集', 'مجموعة البيانات الكاملة'),
+    current: local('Текущая выборка', 'Current sample', 'Muestra seleccionada', '当前样本', 'العينة المحددة'),
+    data: local('Версия данных', 'Dataset version', 'Versión de los datos', '数据版本', 'إصدار البيانات'),
+    mismatch: local('В ссылке указана другая версия. Расчёт выполнен по текущим данным и формулам.', 'The link specifies a different version. The current data and formulas are used.', 'El enlace indica otra versión. El cálculo utiliza los datos y las fórmulas actuales.', '链接中的版本不同。此处使用当前数据和公式计算。', 'يشير الرابط إلى إصدار مختلف. يستند الحساب إلى البيانات والمعادلات الحالية.'),
+    pass: local('Критерий выполнен', 'Criterion met', 'Cumplen el criterio', '符合条件', 'تستوفي المعيار'),
+    fail: local('Не выполнен', 'Not met', 'No lo cumplen', '不符合条件', 'لا تستوفي المعيار'),
+    unknown: local('Не установлено', 'Indeterminate', 'Sin determinar', '无法确定', 'غير محدد'),
+    sensitivity: local('Возможные доли при разной классификации', 'Range across possible classifications', 'Intervalo según la clasificación', '不同分类下的比例范围', 'نطاق النسب باختلاف التصنيف'),
+    ndRule: local(
+      'Н/в — вариант не выявлен. Это не измеренный ноль. Если указан предел обнаружения, результат трактуется как значение ниже этого предела. В сценариях 18% и 30% все н/в условно засчитаны, даже при неизвестном пределе. Для интервалов берём верхнюю границу.',
+      'ND means not detected. It is not a measured zero. Where a detection limit is reported, the result is treated as below that limit. The 18% and 30% scenarios count all ND results as passing, even when the limit is unknown. Intervals are assessed using their upper endpoint.',
+      'ND significa que no se ha detectado la variante. No equivale a un valor medido del 0 %. Si se conoce el límite de detección, se considera que el valor es inferior a ese límite. Para los umbrales del 18 % y del 30 % se supone que todos los resultados ND cumplen el criterio, incluso si se desconoce el límite. En los intervalos se utiliza el extremo superior.',
+      '未检出（ND）不代表实测值为零。若文献报告了检出限，则按低于该限值处理。在18%和30%两种情景中，所有未检出结果均假定符合条件，即使检出限未知。区间数据按上限判断。',
+      'تعني ND أن المتغيّر لم يُكتشف، ولا تعني أن القيمة المقاسة صفر. عند ذكر حدّ الكشف تُعدّ القيمة أدنى منه. في سيناريوهَي 18% و30% نفترض أن جميع نتائج ND تستوفي المعيار حتى عند غياب حدّ الكشف. ونستخدم الحدّ الأعلى للقيم الواردة على شكل مجال.'),
+    nd: local('Н/в', 'ND', 'ND', '未检出', 'ND'),
+    counts: local(
+      'Числа ниже показывают классификацию до допущения о н/в. Границы возможной доли учитывают все неопределённые результаты. Это не доверительный интервал.',
+      'The counts below precede the ND assumption. The range allows for every indeterminate result. It is not a confidence interval.',
+      'Los recuentos se muestran antes de aplicar el supuesto sobre los resultados ND. El intervalo abarca todas las clasificaciones posibles de los resultados dudosos. No es un intervalo de confianza.',
+      '下表列出对未检出结果作上述假设之前的计数。比例范围考虑了所有分类不确定的记录，并非置信区间。',
+      'تُعرض الأعداد قبل تطبيق الافتراض المتعلق بنتائج ND. يراعي نطاق النسب جميع النتائج غير المحددة، وهو ليس فاصل ثقة.'),
+    mixed: local(
+      'Heindryckx и соавт. В таблице 1 для шести эмбрионов есть измерения в цитоплазматических фрагментах (CF), в разделе 3.2 упомянуты пять. Весь набор сохраняет опубликованное среднее. Для ТЭ берём сумму числовых значений биоптатов ТЭ, делённую на их число. CF и пропуски NR исключены. На эмбрион приходится одна запись.',
+      'Heindryckx et al. report cytoplasmic fragments (CF) for six embryos in Table 1 and mention five in section 3.2. The full dataset retains the published mean. The TE subset uses the sum of numeric TE biopsy values divided by their count, excluding CF and missing values (NR). Each embryo contributes one record.',
+      'En la tabla 1 de Heindryckx y colaboradores figuran fragmentos citoplasmáticos (CF) de seis embriones. El apartado 3.2 menciona cinco. El conjunto completo conserva la media publicada. Para el trofoectodermo (TE) se suman los valores numéricos de sus biopsias y se divide la suma por el número de valores. Se excluyen los CF y los datos ausentes (NR). Cada embrión aporta un solo registro.',
+      'Heindryckx等的表1列出6枚胚胎的细胞质碎片（CF）测量结果，正文第3.2节则提到5枚。完整数据集保留原文均值。仅分析滋养外胚层（TE）时，将各活检数值之和除以数值个数，排除CF和缺失值（NR）。每枚胚胎只计一次。',
+      'يعرض الجدول 1 من دراسة Heindryckx وزملائه قياسات لشظايا السيتوبلازم (CF) في ستة أجنة، فيما يذكر القسم 3.2 خمسة أجنة. تحتفظ المجموعة الكاملة بالمتوسط المنشور. وفي تحليل خزعات الأديم الظاهر الغاذي (TE) وحدها نقسم مجموع القيم العددية للخزعات على عددها بعد استبعاد الشظايا والقيم المفقودة (NR). لكل جنين سجل واحد.'),
+    derived: local('Расчёт только по ТЭ', 'TE-only calculation', 'Cálculo solo con biopsias del TE', '仅按TE活检值计算', 'الحساب لخزعات TE وحدها'),
+    maternal: local('В исследованных образцах матери', 'In maternal samples tested', 'En las muestras maternas analizadas', '受检母体样本', 'في العيّنات المفحوصة من الأم'),
+    detected: local('Вариант выявлен', 'Variant detected', 'Variante detectada', '检出变异', 'اكتُشف المتغيّر'),
+    participants: local('Участницы по публикациям. Числа не суммировать.', 'Participants by study. Do not add these counts.', 'Participantes por estudio. No sumar las cifras.', '各研究的受试者人数（不可相加）', 'عدد المشاركات في كل دراسة. لا تُجمع الأعداد.'),
+    represented: local('Участницы, представленные в выборке', 'Participants represented in this sample', 'Participantes representadas en la muestra', '当前样本涉及的受试者人数', 'عدد المشاركات الممثّلات في العيّنة'),
+    confirmedGroup: local(
+      'Spath, только участницы с вариантом, выявленным в исследованных материнских образцах. Счётчики относятся к опубликованным группам. При неизвестном пределе все н/в условно включены.',
+      'Spath, only participants with the variant detected in maternal samples. Counts refer to published groups. ND results are assumed to pass even if the detection limit is unknown.',
+      'Spath, solo las participantes en cuyas muestras maternas se detectó la variante. Se muestran los recuentos por grupo publicado. Se supone que los resultados ND cumplen el criterio aunque se desconozca el límite de detección.',
+      'Spath研究中仅纳入母体样本检出变异的受试者。计数按原文分组。检出限未知时仍假设未检出结果符合条件。',
+      'دراسة Spath، المشاركات اللواتي كُشف عن المتغيّر في عيّناتهنّ فقط. الأعداد بحسب المجموعات المنشورة. نفترض أن نتائج ND تستوفي المعيار حتى عند غياب حدّ الكشف.'),
+    bracket: local('В квадратных скобках — диапазон P(≥1) при тех же E, ρ и N.', 'Brackets show the range of P(≥1) at fixed E, ρ and N.', 'Entre corchetes se muestra el intervalo de P(≥1) para los mismos valores de E, ρ y N.', '方括号内为固定E、ρ和N时P(≥1)的范围。', 'يبيّن ما بين المعقوفين نطاق P(≥1) عند تثبيت E وρ وN.'),
+    informative: local('Результат ПГТ-А неинформативен', 'Inconclusive PGT-A result', 'Resultado no concluyente del PGT-A', 'PGT-A结果不明确', 'نتيجة PGT-A غير حاسمة'),
+    spath: local(
+      'Spath и соавт. Вариант выявлен в исследованных образцах пациенток A и D, у B и C он не выявлен. По m.8993T>G из 15 биоптатов ТЭ один относится к A, 14 — к B. Во всех 15 вариант не выявлен. Восемь записей m.10191T>C относятся к C. Для совпадающих результатов без однозначной связи с пациенткой её код не указан.',
+      'Spath et al. detected the respective variant in maternal samples from A and D, but not from B or C. For m.8993T>G, one of the 15 TE biopsies came from A and 14 from B. All 15 were ND. All eight m.10191T>C records came from C. Patient codes are omitted when matching results cannot be uniquely assigned.',
+      'Spath y colaboradores detectaron la variante correspondiente en las muestras de A y D. No la detectaron en las de B ni C. De las 15 biopsias del TE para m.8993T>G, una corresponde a A y 14 a B. En ninguna se detectó la variante. Los ocho registros de m.10191T>C corresponden a C. Se omite el código de la paciente cuando los resultados coincidentes impiden identificarla.',
+      '在Spath等的研究中，A和D的母体样本检出相应变异，B和C的样本未检出。m.8993T>G的15份TE活检样本中，1份来自A，14份来自B，均未检出变异。m.10191T>C的8条记录均来自C。结果相同且无法确定归属时，不标注受试者编号。',
+      'في دراسة Spath وزملائه كُشف عن المتغيّر المعنيّ في عينات المريضتين A وD ولم يُكتشف في عينات B وC. من أصل 15 خزعة من TE لفحص m.8993T>G، تعود واحدة إلى A و14 إلى B. لم يُكتشف المتغيّر في أي منها. تعود سجلات m.10191T>C الثمانية إلى C. يُحذف رمز المريضة إذا تعذّر إسناد النتائج المتطابقة إليها بيقين.'),
+    threePN: local('Весь набор после исключения трёх эмбрионов с тремя пронуклеусами (3PN)', 'Full dataset after excluding three tripronuclear (3PN) embryos', 'Conjunto completo tras excluir tres embriones con tres pronúcleos (3PN)', '从完整数据集中排除3枚三原核（3PN）胚胎后', 'مجموعة البيانات الكاملة بعد استبعاد ثلاثة أجنة لكل منها ثلاث نوى أولية (3PN)'),
+    example: local('Фиксированный пример для всего набора. Настройки на него не влияют.', 'Fixed example using the full dataset. Controls do not affect it.', 'Ejemplo fijo con todos los datos. Los ajustes no lo modifican.', '以下示例使用完整数据集，不随设置变化。', 'مثال ثابت يشمل مجموعة البيانات الكاملة ولا يتأثر بالإعدادات.'),
+    independent: local('Независимые исходы у разных бластоцист', 'Independent outcomes across blastocysts', 'Resultados independientes entre blastocistos', '各囊胚的检测结果相互独立', 'نتائج مستقلة بين الكيسات الأريمية'),
+    maximum: local(
+      'При фиксированных q и N независимость даёт наибольшую вероятность в этой модели с общей Q. При других видах зависимости она может быть выше.',
+      'For fixed q and N, independence maximises the probability within this shared-Q model. Other dependence structures may yield a higher probability.',
+      'Para valores fijos de q y N, la independencia maximiza la probabilidad en este modelo con una Q común. Con otros tipos de dependencia, la probabilidad puede ser mayor.',
+      '固定q和N时，在共享Q的模型中，独立情形的概率最大。其他相关结构下的概率可能更高。',
+      'عند تثبيت q وN يعطي الاستقلال أعلى احتمال ضمن هذا النموذج ذي القيمة المشتركة Q. وقد يكون الاحتمال أعلى في أنماط أخرى من الترابط.'),
+    thresholds: local('Ориентир по мышечной ткани', 'Reference from muscle tissue', 'Referencia basada en tejido muscular', '根据肌肉组织估算的参考值', 'قيمة مرجعية مستمدة من النسيج العضلي'),
+    newcastle: local('Newcastle, приоритет по результату анализа бластомера третьего дня', 'Newcastle programme, priority based on a day 3 blastomere result', 'Programa de Newcastle, criterio de prioridad según el resultado de un blastómero del día 3', '纽卡斯尔项目依据第3天卵裂球的检测结果优先选择', 'برنامج نيوكاسل، تحديد الأولوية وفق نتيجة فحص قسيمة أرومية في اليوم الثالث'),
+    guide: local('Эти значения не задают универсального порога безопасности.', 'Neither value is a universal safety threshold.', 'Ninguno de estos valores constituye un umbral de seguridad universal.', '两者均不是普遍适用的安全阈值。', 'لا تمثل أي من القيمتين عتبة أمان عامة.'),
+    solid: local('Сплошная линия', 'Solid line', 'Línea continua', '实线', 'خط متصل'),
+    dashed: local('Штриховая линия', 'Dashed line', 'Línea discontinua', '虚线', 'خط متقطّع'),
+    equal: local('При совпадении долей показана одна кривая для обеих границ.', 'Equal fractions share one curve for both thresholds.', 'Si las proporciones coinciden, una sola curva representa ambos umbrales.', '比例相同时，两个阈值共用一条曲线。', 'عندما تتساوى النسب يمثّل منحنى واحد العتبتين.'),
+    age: local('Зависимость эуплоидии от возраста, рис. 2', 'Euploidy by age, Fig. 2', 'Euploidía según la edad, fig. 2', '整倍体率与年龄的关系，图2', 'العلاقة بين سوائية الصيغة الصبغية والعمر، الشكل 2'),
+    selection: local(
+      'В общий набор входят разные стадии развития, эмбрионы 3PN и серии только перенесённых эмбрионов. Предварительный отбор по низкой гетероплазмии может завышать H.',
+      'The full dataset includes several developmental stages, 3PN embryos and series restricted to transferred embryos. Prior selection for low heteroplasmy can increase H.',
+      'El conjunto completo incluye distintas etapas del desarrollo, embriones 3PN y series limitadas a embriones transferidos. La selección previa por baja heteroplasmia puede elevar H.',
+      '完整数据集包含不同发育阶段的胚胎、3PN胚胎及仅纳入已移植胚胎的系列。预先选择异质性水平低的胚胎可能使H偏高。',
+      'تشمل البيانات الكاملة مراحل نمو مختلفة وأجنة 3PN وسلاسل تقتصر على الأجنة المنقولة. قد يؤدي الانتقاء المسبق لانخفاض نسبة التغاير إلى رفع H.'),
+    series: local(
+      'Фиксированный критерий для каждой серии — эуплоидный результат ПГТ-А и указанный ниже уровень гетероплазмии. В знаменателе все бластоцисты с биопсией ТЭ. Эти данные не калибруют прогноз для других семей.',
+      'Each series uses a fixed criterion, a euploid PGT-A result and the heteroplasmy level shown below. The denominator includes all blastocysts with a TE biopsy. These data do not calibrate predictions for other families.',
+      'El criterio es fijo para todas las series. Se exige un resultado euploide en el PGT-A y el nivel de heteroplasmia indicado. El denominador incluye todos los blastocistos con biopsia del TE. Estos datos no permiten calibrar predicciones para otras familias.',
+      '各系列采用固定标准，即PGT-A结果为整倍体且异质性水平符合下表条件。分母包括所有接受TE活检的囊胚。这些数据未用于校准其他家庭的预测。',
+      'المعيار ثابت في كل سلسلة، وهو نتيجة PGT-A سوية الصيغة الصبغية ومستوى التغاير المبيّن أدناه. يشمل المقام جميع الكيسات الأريمية التي أُخذت منها خزعة TE. لا تُستخدم هذه البيانات لمعايرة تنبؤات تخصّ أسراً أخرى.'),
+    ji: local('Одна участница, два цикла. Эуплоидных среди информативных результатов ПГТ-А', 'One participant, two cycles. Euploid among informative PGT-A results', 'Una paciente, dos ciclos. Resultados euploides entre los resultados informativos del PGT-A', '1名受试者，2个周期。有效PGT-A结果中的整倍体比例', 'مشاركة واحدة ودورتان. نسبة النتائج السوية بين نتائج PGT-A القابلة للتفسير'),
+    last: local('Последняя точка графика', 'Last point on the plot', 'Último punto de la gráfica', '图中最后一个点', 'النقطة الأخيرة في الرسم'),
+  }
+}

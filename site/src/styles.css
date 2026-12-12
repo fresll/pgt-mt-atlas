@@ -848,6 +848,8 @@ body:has(.fd-layout) { background: var(--sk-paper); }
 .fd-text strong { color: var(--sk-ink); font-weight: 600; }
 .fd-cite { font-family: var(--font); font-size: 0.82em; color: var(--sk-muted); white-space: normal; }
 .fd-cite a { color: var(--sk-ink); text-decoration: none; border-bottom: 1px dotted var(--sk-rule); }
+.fd-cite a[id] { scroll-margin-block: calc(var(--header-h, 70px) + 78px); }
+.fd-cite a:target { background: color-mix(in srgb, var(--sk-red) 16%, transparent); outline: 2px solid var(--sk-red); outline-offset: 3px; }
 .fd-cite a:hover { color: var(--sk-red); border-bottom-color: var(--sk-red); }
 .fd-list { list-style: none; margin: 0 0 1.2rem; padding: 0; }
 .fd-list li { position: relative; padding: 8px 0 8px 26px; border-bottom: 1px dashed var(--sk-rule); }
