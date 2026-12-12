@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ReviewLinks } from '../../components/EvidenceLink'
-import { pairedCopy } from '../../i18n/paired'
+import { locatorText, pairedCopy } from '../../i18n/paired'
 import { publicationText } from '../../i18n/arabic-text'
 import { sourceText } from '../../i18n/source-text-en'
 import { useState } from 'react'
@@ -87,7 +87,7 @@ export default function Sources() {
                 <td data-label={t('sources.colRoles')}>{[...new Set(p.roles.map(roleShort))].join(', ') || '—'}</td>
                 <td className="sources-ids" data-label="DOI / PMID">
                   {p.doi ? <a href={doiUrl(p.doi)} target="_blank" rel="noreferrer">doi:{p.doi}</a> : <span className="muted">{t('common.noDoi')}</span>}
-                  {p.id === 'tofilo2026' && <><br /><a href="https://link.springer.com/article/10.1007/s10815-026-04012-y" target="_blank" rel="noreferrer"><bdi>ESM 1 · Fig. S2 / ESM 2 · Table S2</bdi></a></>}
+                  {p.id === 'tofilo2026' && <><br /><a href="https://link.springer.com/article/10.1007/s10815-026-04012-y" target="_blank" rel="noreferrer"><bdi>{locatorText('ESM 1 · Fig. S2 / ESM 2 · Table S2', lang)}</bdi></a></>}
                   {p.pmid && <><br />PMID <a href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`} target="_blank" rel="noreferrer">{p.pmid}</a></>}
                 </td>
               </tr>

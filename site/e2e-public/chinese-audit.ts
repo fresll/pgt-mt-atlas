@@ -1,7 +1,7 @@
 import raw from '../src/data/atlas.json' with { type: 'json' }
 const recordIds = [...new Set([...raw.fig3, ...raw.fig4, ...raw.fig5, ...raw.cleavage].flatMap(row => Object.entries(row).filter(([key,value]) => ['id','embryo','child','legacy_id'].includes(key) && typeof value === 'string').map(([,value]) => String(value))))].sort((a,b)=>b.length-a.length)
 /** Scientific notation and source attribution that are deliberately preserved. */
-const allowed = new Set(`A B C H E N P Q SD CI K Bin TE ICM HV2 DNA mtDNA PGT mt M PNG JSON LoD VUS X Y PN ND
+const allowed = new Set(`A B C h H E N P Q SD CI K Bin TE ICM HV2 DNA mtDNA PGT mt M PNG JSON LoD VUS X Y PN ND
 Monnot Spath Treff Heindryckx Hyslop Sallevelt Tofilo Steffann Thorburn Ji Mizuguchi Hu Hellebrekers
 Rubens Janssen Mitalipov Otten Rossignol Wright Fisher Kimura et al
 EC HL CL C5g C5e C5f C5h C5a C5b C5c C12a C12b C2
