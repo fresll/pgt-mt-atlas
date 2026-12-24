@@ -13,6 +13,7 @@ test('all English pages, expanded tables, 468 details and chart text contain no 
   let selections = 0
   for (const path of paths) {
     await page.goto(`en/${path}`)
+    await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await page.evaluate(() => document.querySelectorAll('details').forEach(el => { el.open = true }))
     await expect(page.locator('body'), path).not.toContainText(/[А-Яа-яЁё]/)
@@ -63,6 +64,7 @@ test('static English CSV links and downloaded visible rows are English', async (
   }
   for (const path of ['science/data/', 'science/heteroplasmy-landscape/', 'science/embryo-concordance/', 'science/embryo-to-offspring/', 'science/cases/']) {
     await page.goto(`en/${path}`)
+    await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
     await page.evaluate(() => document.querySelectorAll('details').forEach(el => { el.open = true }))
     const downloadPromise = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Download visible rows (CSV)' }).first().click()

@@ -1,10 +1,24 @@
 import { expect, test } from './fixtures'
+import { labelProblems } from './sketch'
+import { checkSketches } from '../e2e-public/sketch-language'
+import ar from '../src/i18n/ar'
 test.skip(process.env.ATLAS_ARABIC_E2E !== '1', 'Arabic is checked only in its private review build')
 const noForeignWords = /[А-Яа-яЁё\u3400-\u9fff]|\b(?:heteroplasmy|remaining|biopsy|blastocyst|median|range|wild-type|prenatal|postnatal|tissue|Zoom|Reset|Download)\b/i
+// Разделы 01–03 — рисованные графики: подписи, подсказка каждой записи, все расположения, три размера экрана
+test('Arabic hand-drawn charts keep Arabic labels, right-to-left tooltips and separate captions', async ({page}, info) => {
+ test.setTimeout(120000)
+ const errors: string[]=[];page.on('pageerror',e=>errors.push(e.message))
+ await checkSketches(page,'ar',words=>expect(words.join(' ')).not.toMatch(noForeignWords),name=>info.outputPath(name))
+ await page.locator('.sk-plot').first().focus();await page.keyboard.press('Home')
+ await expect(page.locator('.sketch-tip')).toHaveAttribute('dir','rtl')
+ // сам рисунок не зеркалится: ось гетероплазмии всегда идёт слева направо
+ await expect(page.locator('.sketch-frame').first()).toHaveAttribute('dir','ltr')
+ expect(errors).toEqual([])
+})
 test('Arabic charts keep Arabic labels when expanded, zoomed, hovered and reset', async ({page}) => {
  const errors: string[]=[];page.on('pageerror',e=>errors.push(e.message))
  await page.setViewportSize({width:1600,height:1100})
- for(const route of ['embryo-concordance','embryo-to-offspring','heteroplasmy-landscape','pgt-mt-pgt-a-model']) {
+ for(const route of ['pgt-mt-pgt-a-model']) {
   await page.goto(`ar/science/${route}/`)
   const plots=page.locator('.js-plotly-plot');await plots.first().waitFor()
   for(let i=0;i<await plots.count();i++) {
@@ -30,7 +44,7 @@ test('Arabic charts keep Arabic labels when expanded, zoomed, hovered and reset'
    }
    if(hovered) {await page.waitForTimeout(100);expect((await plot.locator('.hoverlayer text').allTextContents()).join(' ')).not.toMatch(noForeignWords)}
    await page.keyboard.press('Escape');await expect(frame).toHaveAttribute('role','figure')
-   await frame.getByRole('button',{name:'العودة إلى العرض الأصلي'}).click()
+   await expect(frame.getByRole('button',{name:ar.common.resetChartView})).toHaveCount(0)
   }
  }
  expect(errors).toEqual([])
@@ -54,6 +68,12 @@ test('Arabic scientific charts keep category labels apart on portrait and landsc
   await page.setViewportSize({width,height})
   for(const route of ['heteroplasmy-landscape','embryo-concordance','embryo-to-offspring','pgt-mt-pgt-a-model']) {
    await page.goto(`ar/science/${route}/`)
+   if(route!=='pgt-mt-pgt-a-model') {
+    await page.locator('.sk-plot').first().waitFor()
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    await expect.poll(()=>labelProblems(page),`${route} ${width}x${height}`).toEqual([])
+    continue
+   }
    await page.locator('.js-plotly-plot').first().waitFor()
    await expect.poll(()=>page.locator('.js-plotly-plot').first().evaluate((e:any)=>!!e._fullLayout)).toBe(true)
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
@@ -85,7 +105,7 @@ test('Arabic expanded plots scroll on small portrait and landscape screens witho
  test.setTimeout(120000)
  for(const [width,height] of [[390,844],[844,390]]) {
   await page.setViewportSize({width,height})
-  for(const route of ['heteroplasmy-landscape','embryo-concordance','embryo-to-offspring','pgt-mt-pgt-a-model']) {
+  for(const route of ['pgt-mt-pgt-a-model']) {
    await page.goto(`ar/science/${route}/`)
    await page.locator('.js-plotly-plot').first().waitFor()
    if(route==='pgt-mt-pgt-a-model' && width===390) {

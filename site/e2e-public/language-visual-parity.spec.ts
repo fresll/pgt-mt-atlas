@@ -1,6 +1,7 @@
 import { drawing } from './drawing-contract'
 import { expect, test, stubCounter } from '../e2e/fixtures'
 import type { Page } from '@playwright/test'
+import { ANY_PLOT, markCentre } from '../e2e/sketch'
 import en from '../src/i18n/en'
 import ru from '../src/i18n/ru'
 import es from '../src/i18n/es'
@@ -12,11 +13,12 @@ const VIEWS = [
   { name: '200-percent', viewport: { width: 800, height: 550 }, deviceScaleFactor: 2 },
 ] as const
 const ROUTES = [
-  ['', 0, '.sk-hero-figure .sk-plate, .sk-side-figure .sk-illustration, .sk-data-figure .sk-illustration', 3],
+  ['', 1, '.sk-hero-figure .sk-plate, .sk-side-figure .sk-illustration, .sk-data-figure .sk-illustration', 3],
+  ['', 1, '.sk-field .sk-plot', 1],
   ['contribute/', 0, '.sk-c-figure .sk-plate', 1],
-  ['science/heteroplasmy-landscape/', 1, '.js-plotly-plot', 1],
-  ['science/embryo-concordance/', 3, '.js-plotly-plot', 3],
-  ['science/embryo-to-offspring/', 2, '.js-plotly-plot', 2],
+  ['science/heteroplasmy-landscape/', 1, '.sk-plot', 1],
+  ['science/embryo-concordance/', 2, '.sk-plot', 2],
+  ['science/embryo-to-offspring/', 1, '.sk-plot', 1],
   ['science/pgt-mt-pgt-a-model/', 3, '.js-plotly-plot', 3],
   ['fundamentals/mtdna-and-maternal-inheritance/', 0, '.fd-het-plate', 1],
   ['fundamentals/heteroplasmy-and-threshold-effects/', 0, '.fd-chart', 1],
@@ -29,7 +31,7 @@ async function ready(page: Page, route: string, lang: string, plots: number) {
   await page.goto(`${lang}/${route}`)
   await expect(page.locator('html')).toHaveAttribute('lang', lang)
   if (route.startsWith('fundamentals/')) await expect(page.locator('.fd-levels')).toHaveAttribute('data-level', 'essentials')
-  await expect(page.locator('.js-plotly-plot')).toHaveCount(plots)
+  await expect(page.locator(ANY_PLOT)).toHaveCount(plots)
   for (const chart of await page.locator('.js-plotly-plot').all()) await expect(chart.locator('.main-svg').first()).toBeAttached()
   await page.evaluate(() => document.fonts.ready)
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' })
@@ -37,7 +39,7 @@ async function ready(page: Page, route: string, lang: string, plots: number) {
 
 
 for (const [route, plots, selector, count] of ROUTES) {
-  test(`EN/RU/ES have identical drawings: ${route || 'home'}`, async ({ browser }, info) => {
+  test(`EN/RU/ES have identical drawings: ${route || 'home'} ${selector}`, async ({ browser }, info) => {
     test.setTimeout(180_000)
     for (const view of VIEWS) {
       const context = await browser.newContext({ ...view, colorScheme: view.name === 'phone-dark' ? 'dark' : 'light', reducedMotion: 'reduce' })
@@ -69,11 +71,6 @@ for (const [route, plots, selector, count] of ROUTES) {
           const capture = route === 'fundamentals/embryo-development-and-biopsy/' && i === 0 ? figure.locator('xpath=ancestor::figure[1]') : figure
           await capture.screenshot({ ...CAPTURE, path: info.outputPath(`${view.name}-${lang}-${i + 1}.png`) })
         }
-        if (view.name === '200-percent' && route === 'science/heteroplasmy-landscape/') {
-          const scroller = figures.first().locator('xpath=ancestor::div[contains(concat(" ",normalize-space(@class)," ")," chart-viewport ")][1]')
-          await scroller.evaluate((el) => { el.scrollLeft = el.scrollWidth })
-          await scroller.screenshot({ ...CAPTURE, path: info.outputPath(`${view.name}-${lang}-1-right.png`) })
-        }
       }
       if (route.includes('model') && view.name === 'phone-dark') {
         for (const lang of ['en', 'ru', 'es'] as const) {
@@ -96,10 +93,10 @@ for (const [route, plots, selector, count] of ROUTES) {
   })
 }
 
-test('changing language preserves filters, selection, zoom, pan and reset on every scientific panel', async ({ page }) => {
+test('changing language preserves filters and selection on every scientific panel, and zoom, pan and reset on the model', async ({ page }) => {
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1600, height: 1100 })
-  for (const [route, plots] of ROUTES.filter(([, n]) => n > 0)) {
+  for (const [route, plots] of ROUTES.filter(([r]) => r.startsWith('science/'))) {
     await ready(page, route, 'en', plots)
     if (route.includes('landscape')) {
       await page.getByRole('button', { name: 'Explore', exact: true }).click()
@@ -115,10 +112,25 @@ test('changing language preserves filters, selection, zoom, pan and reset on eve
       await page.getByRole('checkbox', { name: en.model.showRange }).uncheck()
       await page.getByTestId('model-n').fill('5')
     }
-    const charts = page.locator('.js-plotly-plot')
+    const charts = page.locator(ANY_PLOT)
     // Select a real observation; its highlighted marker must survive translation too.
-    if (!route.includes('model')) await charts.first().locator('.scatterlayer .point').first().click({ force: true })
-    const ranges = () => charts.evaluateAll((els) => els.map((el: any) => [el._fullLayout.xaxis.range, el._fullLayout.yaxis.range]))
+    const picked = page.locator('.sk-plot .is-selected')
+    if (!route.includes('model')) {
+      const id = (await charts.first().locator('[data-id]').nth(3).getAttribute('data-id'))!
+      if (route.includes('landscape')) {
+        const at = await markCentre(page, id)
+        await page.mouse.click(at.x, at.y)
+      } else {
+        await charts.first().focus()
+        await page.keyboard.press('Home')
+        await page.keyboard.press('ArrowRight')
+      }
+      await page.mouse.move(0, 0)
+      await expect(picked.first()).toBeAttached()
+      await expect(page.locator('.detail')).toBeVisible()
+    }
+    const selected = await picked.evaluateAll((els) => els.map((el) => el.getAttribute('data-id')))
+    const ranges = () => page.locator('.js-plotly-plot').evaluateAll((els) => els.map((el: any) => [el._fullLayout.xaxis.range, el._fullLayout.yaxis.range]))
     const initialRanges = await ranges()
     for (const chart of await charts.all()) {
       const zoom = chart.getByRole('button', { name: 'Zoom in', exact: true })
@@ -150,8 +162,9 @@ test('changing language preserves filters, selection, zoom, pan and reset on eve
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
       // Wait for Plotly to paint translated axes, rather than reading the previous language's frame.
       const dict = { en, ru, es }[lang]
-      const title = route.includes('landscape') ? dict.landscape.yAxis : route.includes('concordance') ? dict.concordance.yA : route.includes('offspring') ? dict.offspring.yA : dict.model.yAxis
-      await expect(charts.first().locator('.ytitle')).toHaveText(title)
+      if (route.includes('model')) await expect(charts.first().locator('.ytitle')).toHaveText(dict.model.yAxis)
+      else await expect(page.locator('h1')).toHaveText(route.includes('landscape') ? dict.landscape.title : route.includes('concordance') ? dict.concordance.title : dict.offspring.title)
+      expect(await picked.evaluateAll((els) => els.map((el) => el.getAttribute('data-id')))).toEqual(selected)
       await expect.poll(async () => Promise.all((await charts.all()).map(drawing))).toEqual(baseline)
       expect(await controls()).toEqual(state)
     }

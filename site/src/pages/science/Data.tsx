@@ -3,9 +3,12 @@ import { scientificText } from '../../i18n/scientificText'
 import { sourceText } from '../../i18n/source-text-en'
 import { useEffect, useMemo, useState } from 'react'
 import { DataTable } from '../../components/DataTable'
+import { SignIcon } from '../../components/EmbryoSign'
+import { ScientificText } from '../../components/ScientificText'
 import { ObservedBadge } from '../../components/ui'
 import { atlas, doiUrl, findObservation, label, pubById } from '../../data/atlas'
 import { useLang, useT } from '../../i18n'
+import { signOf } from '../../figures/sign'
 import { obsValueText } from '../../lib/obs'
 import { asset } from '../../lib/base'
 import { ObservationDetail } from './Landscape'
@@ -121,6 +124,7 @@ export default function Data() {
         rowKey={(o) => o.id}
         selected={selected}
         onSelect={(o) => select(o.id)}
+        maxHeight="min(72vh, 760px)"
         csvName="pgt-mt-atlas_embryos.csv"
         csvRow={(o) => ({ id: o.id, legacy_id: o.legacy_id, variant: o.variant, value_pct: o.q === 'not_detected' ? null : o.value, qualifier: o.q,
           te_only_pct: o.te_only_pct, te_values_pct: o.te_values_pct, cf_values_pct: o.cf_values_pct,
@@ -128,15 +132,15 @@ export default function Data() {
         columns={[
           { key: 'id', header: lang === 'ar' ? 'المعرّف' : 'ID', render: (o) => o.id, sort: (o) => o.id },
           { key: 'v', header: t('common.variant'), render: (o) => o.variant, sort: (o) => o.variant },
-          { key: 'val', header: t('common.value'), render: (o) => obsValueText(o, lang, t), sort: (o) => (o.q === 'interval' ? o.high : o.q === 'not_detected' ? null : o.value), num: true },
+          { key: 'val', header: t('common.value'), render: (o) => <span className="with-sign"><SignIcon s={signOf(o)} size={22} />{lang === 'ar' ? <ScientificText text={obsValueText(o, lang, t)} /> : obsValueText(o, lang, t)}</span>, sort: (o) => (o.q === 'interval' ? o.high : o.q === 'not_detected' ? null : o.value) },
           { key: 'p', header: t('common.source'), render: (o) => publicationText(pubById[o.pub].short, lang), sort: (o) => o.pub },
-          { key: 'doi', header: 'DOI', render: (o) => { const doi = pubById[o.pub].doi; return doi ? <a href={doiUrl(doi)} dir="ltr" target="_blank" rel="noreferrer">{doi}</a> : '—' }, sort: (o) => pubById[o.pub].doi },
-          { key: 'pmid', header: 'PMID', render: (o) => { const pmid = pubById[o.pub].pmid; return pmid ? <a href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`} dir="ltr" target="_blank" rel="noreferrer">{pmid}</a> : '—' }, sort: (o) => pubById[o.pub].pmid },
-          { key: 'atlasrow', header: t('data.atlasRow', { row: '' }), render: (o) => o.src.row },
-          { key: 'locator', header: t('data.locator'), render: (o) => sourceText(o.source_locator ?? '—', lang) },
           { key: 'st', header: t('common.stage'), render: (o) => label('stage', o.stage, lang), sort: (o) => o.stage },
           { key: 'sm', header: t('common.sample'), render: (o) => label('sample_type', o.sample, lang), sort: (o) => o.sample },
           { key: 'd', header: t('common.derivation'), render: (o) => label('derivation', o.derivation, lang), sort: (o) => o.derivation },
+          { key: 'doi', header: 'DOI', render: (o) => { const doi = pubById[o.pub].doi; return doi ? <a href={doiUrl(doi)} dir="ltr" target="_blank" rel="noreferrer">{doi}</a> : '—' }, sort: (o) => pubById[o.pub].doi },
+          { key: 'pmid', header: 'PMID', render: (o) => { const pmid = pubById[o.pub].pmid; return pmid ? <a href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`} dir="ltr" target="_blank" rel="noreferrer">{pmid}</a> : '—' }, sort: (o) => pubById[o.pub].pmid },
+          { key: 'atlasrow', header: t('data.atlasRow', { row: '' }), render: (o) => o.src.row },
+          { key: 'locator', header: t('data.locator'), render: (o) => sourceText(o.source_locator ?? '—', lang), wide: true },
         ]}
       />
 

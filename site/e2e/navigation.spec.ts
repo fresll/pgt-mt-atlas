@@ -56,7 +56,7 @@ test('footer names the creator and curator, the Atlas update date, the disclaime
     const footer = page.locator('footer.site')
     const curator = footer.getByRole('link', { name: 'Создатель и куратор — Илья Мазунин' })
     await expect(curator, p).toHaveAttribute('href', /\/ru\/ilya-mazunin\/$/)
-    await expect(footer.locator('p.muted'), p).toHaveText(/^Атлас обновлён 12 декабря 2026 г\.$/)
+    await expect(footer.locator('p.muted'), p).toHaveText(/^Атлас обновлён 24 декабря 2026 г\.$/)
     await expect(footer, p).toContainText('Атлас ПГТ-мт не заменяет консультацию врача-генетика. Создатель и куратор Атласа ПГТ-мт не оказывает медицинских консультаций.')
     await expect(footer.getByRole('navigation').getByRole('link'), p).toHaveText(['О проекте', 'Методы и ограничения', 'Источники', 'Исследователям: передать данные'])
   }

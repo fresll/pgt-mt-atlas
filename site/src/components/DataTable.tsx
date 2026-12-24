@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { downloadCsv } from '../lib/csv'
 import { useLang, useT } from '../i18n'
 import { englishRows } from '../i18n/english-text'
+import { TableFrame } from './TableFrame'
 
 export interface Column<R> {
   key: string
@@ -10,6 +11,8 @@ export interface Column<R> {
   render: (r: R) => ReactNode
   sort?: (r: R) => number | string | null
   num?: boolean
+  /** Длинный текст: переносится по словам; остальные столбцы — в одну строку */
+  wide?: boolean
 }
 
 export function DataTable<R>({ rows, columns, rowKey, selected, onSelect, csvName, csvRow, maxHeight = 420 }: {
@@ -20,7 +23,7 @@ export function DataTable<R>({ rows, columns, rowKey, selected, onSelect, csvNam
   onSelect?: (r: R) => void
   csvName?: string
   csvRow?: (r: R) => Record<string, unknown>
-  maxHeight?: number
+  maxHeight?: number | string
 }) {
   const t = useT()
   const lang = useLang()
@@ -48,8 +51,8 @@ export function DataTable<R>({ rows, columns, rowKey, selected, onSelect, csvNam
           <span className="muted small">n = {rows.length}</span>
         </p>
       )}
-      <div className="table-wrap" style={{ maxHeight }}>
-        <table className="data">
+      <TableFrame maxHeight={maxHeight}>
+        <table className="data records">
           <thead>
             <tr>
               {columns.map((c) => (
@@ -89,7 +92,7 @@ export function DataTable<R>({ rows, columns, rowKey, selected, onSelect, csvNam
                   }}
                 >
                   {columns.map((c) => (
-                    <td key={c.key} className={c.num ? 'num' : undefined}>
+                    <td key={c.key} className={c.num ? 'num' : c.wide ? 'wide' : undefined}>
                       {lang === 'ar' && typeof c.render(r) === 'string' ? <ScientificText text={c.render(r) as string} /> : <bdi>{c.render(r)}</bdi>}
                     </td>
                   ))}
@@ -98,7 +101,7 @@ export function DataTable<R>({ rows, columns, rowKey, selected, onSelect, csvNam
             })}
           </tbody>
         </table>
-      </div>
+      </TableFrame>
     </div>
   )
 }

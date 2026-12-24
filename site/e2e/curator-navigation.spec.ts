@@ -46,24 +46,24 @@ test('virtual oocyte count choices stay together at every viewport width', async
   }
 })
 
-test('landscape bands show 0–18, 18–30 and 30–100 and the reset button restores a zoomed chart', async ({ page }) => {
+test('landscape marks 18% and 30% as published reference lines, without safe or unsafe colouring', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('ru/science/heteroplasmy-landscape/')
-  const frame = page.locator('.chart-frame').first()
-  const plot = frame.locator('.js-plotly-plot')
-  await expect(plot).toBeVisible()
-  const ranges = await plot.evaluate((el: any) => el.layout.shapes.filter((s: any) => s.type === 'rect').map((s: any) => [s.y0, s.y1, s.fillcolor]))
-  expect(ranges.map((r: unknown[]) => r.slice(0, 2))).toEqual([[0, 18], [18, 30], [30, 100]])
-  expect(new Set(ranges.map((r: unknown[]) => r[2])).size).toBe(3)
-  const initial = await plot.evaluate((el: any) => [...el._fullLayout.yaxis.range])
-  await plot.scrollIntoViewIfNeeded()
-  const box = await frame.locator('.nsewdrag').first().boundingBox()
-  expect(box).not.toBeNull()
-  await page.mouse.move(box!.x + 40, box!.y + box!.height * 0.3)
-  await page.mouse.down()
-  await page.mouse.move(box!.x + 120, box!.y + box!.height * 0.7, { steps: 8 })
-  await page.mouse.up()
-  await expect.poll(() => plot.evaluate((el: any) => el._fullLayout.yaxis.range[1])).toBeLessThan(initial[1])
-  await frame.getByRole('button', { name: 'Вернуться к исходному варианту', exact: true }).click()
-  await expect.poll(() => plot.evaluate((el: any) => [...el._fullLayout.yaxis.range])).toEqual(initial)
+  const plot = page.locator('.field-frame .sk-plot')
+  await expect(plot.locator('.guide')).toHaveCount(2)
+  await expect(plot.locator('.guide').nth(0)).toContainText('18%')
+  await expect(plot.locator('.guide').nth(1)).toContainText('30%')
+  // единственная подложка — зона «не выявлено», она вне числовой оси
+  await expect(plot.locator('.axis rect')).toHaveCount(1)
+  await expect(plot.locator('.axis rect.nd-zone')).toHaveCount(1)
+})
+
+test('model charts keep fixed scientific axes and offer no zoom reset that would do nothing', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('ru/science/pgt-mt-pgt-a-model/')
+  const plots = page.locator('.chart-frame .js-plotly-plot')
+  await expect(plots).toHaveCount(3)
+  await expect(plots.first().locator('.main-svg').first()).toBeVisible()
+  for (const plot of await plots.all()) expect(await plot.evaluate((el: any) => [el._fullLayout.xaxis.fixedrange, el._fullLayout.yaxis.fixedrange])).toEqual([true, true])
+  await expect(page.getByRole('button', { name: 'Сбросить масштаб' })).toHaveCount(0)
 })

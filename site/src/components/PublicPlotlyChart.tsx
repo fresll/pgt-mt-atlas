@@ -1,3 +1,4 @@
+import { isZoomable } from '../lib/chartView'
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import type { Layout } from 'plotly.js'
 import type { PlotParams } from 'react-plotly.js'
@@ -77,7 +78,7 @@ export function PublicPlotlyChart({ ariaLabel, height = 420, minWidth = 0, ...pr
       {scrollable && <p className="scroll-hint">{t('common.chartScrollHint')}</p>}
       <div ref={viewport} className="chart-viewport" role="region" aria-label={ariaLabel} tabIndex={scrollable ? 0 : undefined} dir="ltr">
     <div ref={frame} className="chart-frame" role="figure" aria-label={ariaLabel} style={{ minWidth: minWidth || undefined }}>
-      <div className="chart-actions">
+      {isZoomable(props.layout) && <div className="chart-actions">
         <button type="button" className="ghost" disabled={!Plot} onClick={() => {
           view.current = {}
           paintedLang.current = lang
@@ -85,7 +86,7 @@ export function PublicPlotlyChart({ ariaLabel, height = 420, minWidth = 0, ...pr
         }}>
           {t('common.resetChartView')}
         </button>
-      </div>
+      </div>}
       {Plot ? (
         <Plot
           key={reset}

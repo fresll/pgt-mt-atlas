@@ -1,3 +1,4 @@
+import { TableFrame } from '../../components/TableFrame'
 import { useMemo, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { sourceText } from '../../i18n/source-text-en'
@@ -125,6 +126,57 @@ export default function Model() {
     <PageContents items={[{ id: 'model-1', text: t('model.meaningTitle') }, { id: 'model-2', text: t('model.tableTitle') }, { id: 'model-3', text: t('model.formula') }, { id: 'model-4', text: t('model.boundsTitle') }, { id: 'model-5', text: t('model.evidenceTitle') }]} />
     <h2 id="model-1">{t('model.meaningTitle')}</h2>
     <p data-testid="model-meaning">{t('model.meaning')} <bdi dir="ltr">{criteria}</bdi></p>
+    <div className="controls">
+      <label><input type="checkbox" checked={teOnly} onChange={e => change({ te: e.target.checked })} data-testid="model-te-only" /> {t('model.teOnly')}</label>
+      <span>{t('common.threshold')} <Seg label={t('common.threshold')} value={cut} onChange={(v: ModelSettings['cut']) => change({ cut: v })} options={[
+        { v: 'both', label: <bdi dir="ltr">18% + 30%</bdi> }, { v: '18', label: <bdi dir="ltr">{label(18)}</bdi> }, { v: '30', label: <bdi dir="ltr">{label(30)}</bdi> },
+      ]} /></span>
+      <span>{t('model.boundary')} <Seg label={t('model.boundary')} value={rule} onChange={(v: ModelSettings['rule']) => change({ rule: v })} options={[
+        { v: 'inclusive', label: <>{lang === 'ar' && 'أقل من أو يساوي '}<bdi dir="ltr">≤</bdi></> },
+        { v: 'strict', label: <>{lang === 'ar' && 'أقل من '}<bdi dir="ltr">&lt;</bdi></> },
+        { v: 'mixed', label: <bdi dir="ltr">≤18% · &lt;30%</bdi> },
+      ]} /></span>
+      <label>{t('model.rhoLabel')} <select value={rho} onChange={e => change({ rho: Number(e.target.value) })} aria-describedby="rho-help" data-testid="model-rho">
+        {correlations.map(value => <option key={value} value={value}>{fmtFixed(value, lang)}{value === 0 ? ` — ${c.independent}` : ''}</option>)}
+      </select></label>
+      <label><input type="checkbox" checked={showRange} onChange={e => change({ range: e.target.checked })} /> {t('model.showRange')}</label>
+    </div>
+    <p data-testid="model-selected"><strong>{c.current}</strong> · {teOnly ? t('model.teOnly') : c.whole} · <bdi dir="ltr">n = {selected.n}</bdi> · {t('model.sourceCount', { n: selected.sources })} · {t('model.ndCount', { n: selected.ndWithoutLod })}</p>
+    {showRange && <div className="callout small" data-testid="interval-note">{t('model.intervalNote')}</div>}
+    <div className="legend-row">
+      {lines.map(x => <span key={x.v} data-symbol={x.symbol} data-color={x.color}>
+        <strong style={{ color: x.color }} aria-hidden="true">{x.glyph}</strong>{' '}
+        <bdi dir="ltr">{x.v} · {cuts.map(threshold => {
+          const f = x.at(threshold)
+          return `${label(threshold)}: ${f.k}/${f.n}`
+        }).join(' / ')}</bdi>
+      </span>)}
+    </div>
+    <p className="small">{cuts.includes(18) && <>{c.solid} <bdi dir="ltr">{label(18)}</bdi>. </>}{cuts.includes(30) && <>{c.dashed} <bdi dir="ltr">{label(30)}</bdi>. </>}{cut === 'both' && c.equal}</p>
+    <div className="panel-tabs" role="group" aria-label={t('model.panelTabs')}>
+      {panels.map((p, i) => <button key={p.id} type="button" aria-pressed={i === panelIdx} onClick={() => change({ panel: i })}>{panelLabel(p.pe)}</button>)}
+    </div>
+    <div className="grid-3 model-panels">
+      {panels.map((p, i) => <div key={p.id} className={i === panelIdx ? 'is-active' : 'is-inactive'}>
+        <h3>{panelLabel(p.pe)}</h3>
+        <PlotlyChart arMinWidth={850} ariaLabel={panelLabel(p.pe)} height={360} data={p.data as never} layout={p.layout as never} />
+      </div>)}
+    </div>
+    <details>
+      <summary>{c.last} · <bdi dir="ltr">N = {m.n_max}</bdi></summary>
+      <TableFrame><table className="data">
+        <thead><tr><th>{t('common.variant')}</th><th>{t('common.threshold')}</th>{m.p_eupl.map(a => <th key={a.id}>{panelLabel(a.value)}</th>)}</tr></thead>
+        <tbody>{lines.flatMap(x => cuts.map(threshold => <tr key={x.v + threshold}><td dir="ltr">{x.v}</td><td dir="ltr">{label(threshold)}</td>{m.p_eupl.map(a => <td dir="ltr" key={a.id}>{result(x.at(threshold), a.value, m.n_max)}</td>)}</tr>))}</tbody>
+      </table></TableFrame>
+    </details>
+    <ul className="small">
+      <li>{t('model.pHet')} <bdi dir="ltr">{criteria}</bdi></li>
+      <li data-testid="p-eupl">{t('model.pEupl')} {t('model.scenarioNote')} (<LiuReference />). {c.age} — <PubRef id={m.p_eupl_publication} /></li>
+    </ul>
+    <p className="small">{c.ndRule}</p>
+    <p className="small"><SpathContext /></p>
+    <p className="small" id="rho-help" data-testid="rho-note">{t('model.rhoNote')}</p>
+    <ThresholdReferences />
     <p>{t('model.symbols')}</p>
     <p data-testid="model-input-summary">{t('model.inputSummary', { n: full.n, sources: full.sources, blastocysts: full.blastocysts, unspecified: full.unspecifiedStage, nd: full.ndWithoutLod })}</p>
     <details>
@@ -152,57 +204,6 @@ export default function Model() {
       </p>
       <p data-testid="model-without-3pn">{c.threePN} · <bdi dir="ltr">m.14487T&gt;C · h ≤18% · H = {without3PN.k}/{without3PN.n}</bdi>. <PubRef id="sallevelt2017" /></p>
     </details>
-    <div className="controls">
-      <label><input type="checkbox" checked={teOnly} onChange={e => change({ te: e.target.checked })} data-testid="model-te-only" /> {t('model.teOnly')}</label>
-      <span>{t('common.threshold')} <Seg label={t('common.threshold')} value={cut} onChange={(v: ModelSettings['cut']) => change({ cut: v })} options={[
-        { v: 'both', label: <bdi dir="ltr">18% + 30%</bdi> }, { v: '18', label: <bdi dir="ltr">{label(18)}</bdi> }, { v: '30', label: <bdi dir="ltr">{label(30)}</bdi> },
-      ]} /></span>
-      <span>{t('model.boundary')} <Seg label={t('model.boundary')} value={rule} onChange={(v: ModelSettings['rule']) => change({ rule: v })} options={[
-        { v: 'inclusive', label: <>{lang === 'ar' && 'أقل من أو يساوي '}<bdi dir="ltr">≤</bdi></> },
-        { v: 'strict', label: <>{lang === 'ar' && 'أقل من '}<bdi dir="ltr">&lt;</bdi></> },
-        { v: 'mixed', label: <bdi dir="ltr">≤18% · &lt;30%</bdi> },
-      ]} /></span>
-      <label>{t('model.rhoLabel')} <select value={rho} onChange={e => change({ rho: Number(e.target.value) })} aria-describedby="rho-help" data-testid="model-rho">
-        {correlations.map(value => <option key={value} value={value}>{fmtFixed(value, lang)}{value === 0 ? ` — ${c.independent}` : ''}</option>)}
-      </select></label>
-      <label><input type="checkbox" checked={showRange} onChange={e => change({ range: e.target.checked })} /> {t('model.showRange')}</label>
-    </div>
-    <ThresholdReferences />
-    <p data-testid="model-selected"><strong>{c.current}</strong> · {teOnly ? t('model.teOnly') : c.whole} · <bdi dir="ltr">n = {selected.n}</bdi> · {t('model.sourceCount', { n: selected.sources })} · {t('model.ndCount', { n: selected.ndWithoutLod })}</p>
-    <p className="small">{c.ndRule}</p>
-    <p className="small"><SpathContext /></p>
-    <p className="small" id="rho-help" data-testid="rho-note">{t('model.rhoNote')}</p>
-    {showRange && <div className="callout small" data-testid="interval-note">{t('model.intervalNote')}</div>}
-    <div className="legend-row">
-      {lines.map(x => <span key={x.v} data-symbol={x.symbol} data-color={x.color}>
-        <strong style={{ color: x.color }} aria-hidden="true">{x.glyph}</strong>{' '}
-        <bdi dir="ltr">{x.v} · {cuts.map(threshold => {
-          const f = x.at(threshold)
-          return `${label(threshold)}: ${f.k}/${f.n}`
-        }).join(' / ')}</bdi>
-      </span>)}
-    </div>
-    <p className="small">{cuts.includes(18) && <>{c.solid} <bdi dir="ltr">{label(18)}</bdi>. </>}{cuts.includes(30) && <>{c.dashed} <bdi dir="ltr">{label(30)}</bdi>. </>}{cut === 'both' && c.equal}</p>
-    <div className="panel-tabs" role="group" aria-label={t('model.panelTabs')}>
-      {panels.map((p, i) => <button key={p.id} type="button" aria-pressed={i === panelIdx} onClick={() => change({ panel: i })}>{panelLabel(p.pe)}</button>)}
-    </div>
-    <div className="grid-3 model-panels">
-      {panels.map((p, i) => <div key={p.id} className={i === panelIdx ? 'is-active' : 'is-inactive'}>
-        <h3>{panelLabel(p.pe)}</h3>
-        <PlotlyChart arMinWidth={850} ariaLabel={panelLabel(p.pe)} height={360} data={p.data as never} layout={p.layout as never} />
-      </div>)}
-    </div>
-    <details>
-      <summary>{c.last} · <bdi dir="ltr">N = {m.n_max}</bdi></summary>
-      <div className="table-wrap"><table className="data">
-        <thead><tr><th>{t('common.variant')}</th><th>{t('common.threshold')}</th>{m.p_eupl.map(a => <th key={a.id}>{panelLabel(a.value)}</th>)}</tr></thead>
-        <tbody>{lines.flatMap(x => cuts.map(threshold => <tr key={x.v + threshold}><td dir="ltr">{x.v}</td><td dir="ltr">{label(threshold)}</td>{m.p_eupl.map(a => <td dir="ltr" key={a.id}>{result(x.at(threshold), a.value, m.n_max)}</td>)}</tr>))}</tbody>
-      </table></div>
-    </details>
-    <ul className="small">
-      <li>{t('model.pHet')} <bdi dir="ltr">{criteria}</bdi></li>
-      <li data-testid="p-eupl">{t('model.pEupl')} {t('model.scenarioNote')} (<LiuReference />). {c.age} — <PubRef id={m.p_eupl_publication} /></li>
-    </ul>
 
     <h2 id="model-2">{t('model.tableTitle')}</h2>
     <div className="controls"><label>{t('model.tableN')} <input type="number" min={0} max={m.n_max} value={nTable} data-testid="model-n" onChange={e => {
@@ -210,7 +211,7 @@ export default function Model() {
       if (Number.isFinite(value)) change({ n: Math.min(m.n_max, Math.max(0, Math.round(value))) })
     }} /></label></div>
     <p className="small" data-testid="input-interval-note">{c.selection} <PubRef id="hyslop2025" /> · <EvidenceLink pub="thorburn2009" />. {c.sensitivity}. {c.bracket}</p>
-    <div className="table-wrap"><table className="data" data-testid="model-table">
+    <TableFrame><table className="data" data-testid="model-table">
       <thead><tr><th>{t('common.variant')}</th>{[18, 30].map(x => <th key={x} dir="ltr">H (h {label(x)})</th>)}<th>{t('model.sampleComposition')}</th>{m.p_eupl.map(a => <th key={a.id}>{panelLabel(a.value)}</th>)}</tr></thead>
       <tbody>{rows.map(({ v, f18, f30, at }) =>
         <tr key={v} data-variant={v}>
@@ -229,7 +230,7 @@ export default function Model() {
           })}</td>)}
         </tr>
       )}</tbody>
-    </table></div>
+    </table></TableFrame>
 
     <h2 id="model-3">{t('model.formula')}</h2>
     <p dir="ltr"><span className="formula">q = H × E</span> · <span className="formula">ρ = 0 → P(≥1) = 1 − (1 − q)^N</span></p>
@@ -242,7 +243,7 @@ export default function Model() {
     <h2 id="model-4">{t('model.boundsTitle')}</h2>
     <p>{t('model.boundsNote')}</p>
     <p className="formula" dir="ltr">max(0, H + E − 1) ≤ q ≤ min(H, E)</p>
-    <div className="table-wrap"><table className="data" data-testid="joint-bounds">
+    <TableFrame><table className="data" data-testid="joint-bounds">
       <thead><tr><th>{t('common.variant')}</th><th>{t('common.threshold')}</th>{m.p_eupl.map(a => <th key={a.id} dir="ltr">E = {fmt(a.value, lang)}</th>)}</tr></thead>
       <tbody>{rows.flatMap(row => cuts.map(threshold => {
         const h = row.at(threshold).fraction
@@ -251,16 +252,16 @@ export default function Model() {
           return <td className="num" dir="ltr" key={a.id}>{b ? `${fmtFixed(b.low, lang, 3)}–${fmtFixed(b.high, lang, 3)}` : '—'}</td>
         })}</tr>
       }))}</tbody>
-    </table></div>
+    </table></TableFrame>
 
     <h2 id="model-5">{t('model.evidenceTitle')}</h2>
     <p>{c.series} <bdi dir="ltr">h ≤18%</bdi></p>
-    <div className="table-wrap"><table className="data" data-testid="joint-evidence">
+    <TableFrame><table className="data" data-testid="joint-evidence">
       <thead><tr><th>{t('common.source')}</th><th>{t('common.variant')}</th><th dir="ltr">h ≤18% (k/n)</th><th>{t('model.confirmedEuploid')}</th><th>{t('model.jointPass')}</th></tr></thead>
       <tbody>{jointEvidence.map(r => <tr key={r.key}><td><PubRef id={r.publication} /><div className="small">{sourceText(r.locator, lang)}</div>
         <div className="small">{r.key === 'ji' ? <>{c.ji} <bdi dir="ltr">{r.confirmedEuploid}/{r.informative}</bdi>. {c.informative} · <bdi dir="ltr">1.11 (h = {fmt(99.4, lang)}%)</bdi></> : t(`model.evidence.${r.key}`)}</div></td>
         <td dir="ltr">{r.variant}</td><td className="num" dir="ltr">{r.h}/{r.n}</td><td className="num" dir="ltr">{r.confirmedEuploid}/{r.n}</td><td className="num" dir="ltr">{r.joint}/{r.n}</td></tr>)}</tbody>
-    </table></div>
+    </table></TableFrame>
     <p className="small"><SpathContext /></p>
     <p className="small" data-testid="sallevelt-note">{t('model.salleveltNote')} <PubRef id="sallevelt2017" /> — {sourceText('pp. 700–701; Supplementary Table SI.', lang)}</p>
     <BackToTop />

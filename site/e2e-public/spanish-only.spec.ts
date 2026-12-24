@@ -34,6 +34,7 @@ test('all Spanish pages, expanded tables, 468 details and chart text contain no 
   const foreign: string[] = []
   for (const path of paths) {
     await page.goto(`es/${path}`)
+    await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
     await expect(page.locator('html')).toHaveAttribute('lang', 'es')
     await page.evaluate(() => document.querySelectorAll('details').forEach(el => { el.open = true }))
     await expect(page.locator('body'), path).not.toContainText(/[А-Яа-яЁё]/)

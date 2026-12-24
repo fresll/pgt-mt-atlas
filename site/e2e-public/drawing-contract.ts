@@ -21,7 +21,9 @@ export async function drawing(element: Locator) {
       ticks: [...root.querySelectorAll('.xtick text, .ytick text')].map((n) => n.getAttribute('transform')).sort(),
       controls: [...root.querySelectorAll('.modebar-btn')].map((n) => [n.getAttribute('data-attr'), n.getAttribute('data-val')]),
     }
-    return { size: size(root), geometry: geometry(root), svgs: [...root.querySelectorAll('svg')].map((n) => [n.getAttribute('viewBox'), size(n)]) }
+    // рисованные графики: место и запись каждого знака
+    const marks = [...root.querySelectorAll<SVGGElement>('g[data-id]')].map((n) => [n.dataset.id, n.dataset.range, n.style.transform || n.getAttribute('transform')])
+    return { size: size(root), geometry: geometry(root), marks, svgs: [...root.querySelectorAll('svg')].map((n) => [n.getAttribute('viewBox'), size(n)]) }
   })
 }
 

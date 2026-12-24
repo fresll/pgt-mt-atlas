@@ -4,10 +4,11 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { Head } from 'vite-react-ssg'
 import type { Lang } from '../data/atlas'
 import { LangProvider, useT } from '../i18n'
+import { SignSprite } from './EmbryoSign'
 import { Illustration } from './Sketch'
 import { arabicEnabled, chineseEnabled, englishEnabled } from '../lib/languages'
 
-export const ATLAS_UPDATED_ON = '2026-12-12'
+export const ATLAS_UPDATED_ON = '2026-12-24'
 
 type Theme = 'system' | 'light' | 'dark'
 
@@ -312,6 +313,7 @@ function ShellInner({ lang }: { lang: Lang }) {
         {indexing && languages.map(language => <link key={language} rel="alternate" hrefLang={language} href={new URL(route.replace(/^(?:ru|en|es|zh-Hans|ar)\//, `${language}/`), canonicalBase).href} />)}
       </Head>
       <div lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} className="locale-shell">
+      <SignSprite />
       <a className="skip" href="#content">
         {t('site.skip')}
       </a>

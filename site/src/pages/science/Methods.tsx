@@ -1,3 +1,4 @@
+import { TableFrame } from '../../components/TableFrame'
 import { Link } from 'react-router-dom'
 import { publicationText } from '../../i18n/arabic-text'
 import { observationText, scientificText } from '../../i18n/scientificText'
@@ -39,7 +40,7 @@ export default function Methods() {
 
       <p>{t('data.countSummary', { records: atlas.offspring.length, pairs: atlas.stats.fig5.n_pairs, children: atlas.stats.fig5.n_children, pubs: atlas.publications.length, embryoPubs: new Set(atlas.landscape.map(o => o.pub)).size })}</p>
       <h2 id="methods-2">{t('interfaceCopy.Methods.sizeTitle')}</h2>
-      <div className="table-wrap">
+      <TableFrame>
         <table className="data" data-testid="release-counts">
           <thead><tr><th>{t('interfaceCopy.Methods.measure')}</th><th>{t('interfaceCopy.Methods.count')}</th></tr></thead>
           <tbody>
@@ -48,7 +49,7 @@ export default function Methods() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableFrame>
 
       <h2 id="methods-3">{t('interfaceCopy.Methods.representationTitle')}</h2>
       <ul>
@@ -91,7 +92,7 @@ export default function Methods() {
       <p>
         {t('interfaceCopy.Methods.classificationMeaning')}
       </p>
-      <div className="table-wrap">
+      <TableFrame>
         <table className="data" data-testid="variant-classes">
           <thead><tr><th>{t('interfaceCopy.Methods.variant')}</th><th>{t('interfaceCopy.Methods.variantClass')}</th><th>{t('interfaceCopy.Methods.basis')}</th></tr></thead>
           <tbody>
@@ -111,7 +112,7 @@ export default function Methods() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableFrame>
 
       <h2 id="methods-7">{t('interfaceCopy.Methods.reportingTitle')}</h2>
       <ol>

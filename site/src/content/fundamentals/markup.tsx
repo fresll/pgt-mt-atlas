@@ -1,3 +1,4 @@
+import { TableFrame } from '../../components/TableFrame'
 import { ScientificText } from '../../components/ScientificText'
 import { Fragment, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -200,7 +201,7 @@ export function Blocks({ blocks, lang, preceding = [] }: { blocks: Block[]; lang
         return (
           <figure key={i} className="fd-table">
             <p className="fd-table-label">{b.label}</p>
-            <div className="table-wrap">
+            <TableFrame>
               <table className="data">
                 <thead>
                   <tr>{b.head.map((h, k) => <th key={k} scope="col">{h}</th>)}</tr>
@@ -211,7 +212,7 @@ export function Blocks({ blocks, lang, preceding = [] }: { blocks: Block[]; lang
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableFrame>
           </figure>
         )
       case 'caution':

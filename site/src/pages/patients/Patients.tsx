@@ -63,10 +63,10 @@ export default function Patients() {
             {section.items && <ul>{section.items.map((item) => <li key={item}><Inline s={item} lang={lang} bibliography={fd + 'references/'} /></li>)}</ul>}
             {section.closingTitle && <h3>{section.closingTitle}</h3>}
             {section.closing && <p>{section.closing}</p>}
+            {i === 0 && <Widget id="heteroplasmy" />}
+            {i === 1 && <Widget id="blastocyst" showReferences={false} />}
           </section>
         ))}
-        <Widget id="heteroplasmy" />
-        <Widget id="blastocyst" showReferences={false} />
         <section id="p-glossary">
           <h2>{c.glossary.title}</h2>
           <dl>{c.glossary.items.map(([term, definition]) => <div key={term}><dt><strong>{term}</strong></dt><dd><Inline s={definition} lang={lang} bibliography={fd + 'references/'} /></dd></div>)}</dl>

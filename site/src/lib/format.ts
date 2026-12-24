@@ -39,3 +39,6 @@ export function plural(n: number, lang: Lang, forms: [string, string, string]): 
   const c = new Intl.PluralRules('ru-RU').select(n)
   return c === 'one' ? forms[0] : c === 'few' ? forms[1] : forms[2]
 }
+
+/** Подпись, стоящая отдельно (заголовок, начало строки), начинается с прописной буквы. */
+export const sentence = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1)

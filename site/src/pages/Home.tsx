@@ -1,16 +1,28 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { Dive } from '../components/Dive'
+import { EmbryoField, SignLegend } from '../components/EmbryoField'
+import { SignIcon } from '../components/EmbryoSign'
 import { HandRule, Illustration } from '../components/Sketch'
+import { signOf } from '../figures/sign'
+import { figureCopy } from '../i18n/figures'
+import { publicationText } from '../i18n/arabic-text'
+import { obsValueText } from '../lib/obs'
 import { plural } from '../lib/format'
 import { REFS } from '../content/fundamentals/references'
-import { atlas } from '../data/atlas'
+import { atlas, pubById } from '../data/atlas'
 import { useCountWord, useLang, useT } from '../i18n'
 import labels from '../illustrations/labels.json'
+
+const VARIANTS = atlas.landscape_blocks.map((b) => b.variant)
 
 export default function Home() {
   const t = useT()
   const word = useCountWord()
   const lang = useLang()
+  const figure = figureCopy(lang)
+  const [selected, setSelected] = useState<string | null>(null)
+  const chosen = selected ? atlas.landscape.find((o) => o.id === selected) : null
   const s = atlas.stats
   const sci = `/${lang}/science/`
   const sections: [string, string, string, boolean][] = [
@@ -80,6 +92,27 @@ export default function Home() {
             <Link to={sci}>{t('home.sciTitle')}</Link>
           </h2>
           <p>{t('home.sciText')}</p>
+        </div>
+      </section>
+
+      <Dive />
+
+      <section className="sk-section sk-field" aria-labelledby="sk-field">
+        <header className="sk-field-head">
+          <h2 id="sk-field">{figure.fieldTitle}</h2>
+          <p className="sk-note">{figure.fieldNote}</p>
+          <p className="sk-lead">{figure.fieldText}</p>
+        </header>
+        <EmbryoField obs={atlas.landscape} view="all" thresholds={[]} order={VARIANTS} selected={selected} onSelect={setSelected} ariaLabel={figure.fieldTitle} />
+        <div className="sk-field-foot">
+          {chosen
+            ? <p className="sk-field-pick" role="status">
+                <SignIcon s={signOf(chosen)} size={54} />
+                <span><strong>{obsValueText(chosen, lang, t)}</strong> · <bdi dir="ltr">{chosen.variant}</bdi> · {publicationText(pubById[chosen.pub].short, lang)}<br />
+                  <Link to={`${sci}data/?id=${encodeURIComponent(chosen.id)}`}>{figure.showRecord}</Link></span>
+              </p>
+            : <SignLegend />}
+          <Link className="sk-btn" to={`${sci}heteroplasmy-landscape/`}>{figure.openField} <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 

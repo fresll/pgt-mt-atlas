@@ -1,3 +1,4 @@
+import { TableFrame } from '../../components/TableFrame'
 import { Link } from 'react-router-dom'
 import { ReviewLinks } from '../../components/EvidenceLink'
 import { locatorText, pairedCopy } from '../../i18n/paired'
@@ -50,7 +51,7 @@ export default function Sources() {
         />
       </div>
       <p className="small muted">{t('sources.verificationSummary')}</p>
-      <div className="table-wrap">
+      <TableFrame>
         <table className="data sources-table">
           <thead>
             <tr>
@@ -94,7 +95,7 @@ export default function Sources() {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableFrame>
     </article>
   )
 }

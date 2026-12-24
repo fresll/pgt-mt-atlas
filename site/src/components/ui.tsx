@@ -62,7 +62,7 @@ export function PubRef({ id, showStatus = false }: { id: string; showStatus?: bo
   )
 }
 
-export function Detail({ title, rows, onClose, children }: { title: ReactNode; rows: [ReactNode, ReactNode][]; onClose?: () => void; children?: ReactNode }) {
+export function Detail({ title, rows, onClose, lead, children }: { title: ReactNode; rows: [ReactNode, ReactNode][]; onClose?: () => void; lead?: ReactNode; children?: ReactNode }) {
   const t = useT()
   const lang = useLang()
   return (
@@ -75,6 +75,7 @@ export function Detail({ title, rows, onClose, children }: { title: ReactNode; r
           </button>
         )}
       </div>
+      {lead}
       <dl>
         {rows
           .filter(([, v]) => v !== null && v !== undefined && v !== '')

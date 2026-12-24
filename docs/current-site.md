@@ -1,6 +1,6 @@
 # Текущая рабочая версия Atlas
 
-[Атлас ПГТ-мт](https://atlas.mazunin.science/ru/) · [GitHub Pages](https://fresll.github.io/pgt-mt-atlas/ru/) · [Редакция от 12 декабря 2026 года](release-2026-12-12.md)
+[Атлас ПГТ-мт](https://atlas.mazunin.science/ru/) · [GitHub Pages](https://fresll.github.io/pgt-mt-atlas/ru/) · [Оформление от 24 декабря 2026 года](release-2026-12-24.md) · [Редакция данных от 12 декабря 2026 года](release-2026-12-12.md)
 
 Основная ветка и источник публикации GitHub Pages — `main`.
 Опубликованы пять локализаций: `/ru/`, `/en/`, `/es/`, `/zh-Hans/`, `/ar/` (22 страницы на язык).

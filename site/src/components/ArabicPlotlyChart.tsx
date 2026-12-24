@@ -1,3 +1,4 @@
+import { isZoomable } from '../lib/chartView'
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import type { Layout } from 'plotly.js'
 import type { PlotParams } from 'react-plotly.js'
@@ -105,13 +106,13 @@ export function ArabicPlotlyChart({ ariaLabel, height = 420, arMinWidth = 0, ...
         <button ref={expandButton} type="button" className="ghost" disabled={!Plot} aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
           {t(expanded ? 'common.collapseChart' : 'common.expandChart')}
         </button>
-        <button type="button" className="ghost" disabled={!Plot} onClick={() => {
+        {isZoomable(props.layout) && <button type="button" className="ghost" disabled={!Plot} onClick={() => {
           view.current = {}
           paintedLang.current = lang
           setReset(v => v + 1)
         }}>
           {t('common.resetChartView')}
-        </button>
+        </button>}
       </div>
       {lang === 'ar' && arMinWidth > frameWidth && <p className="ar-chart-scroll-hint">{t('common.scrollHint')}</p>}
       <ArabicViewport enabled={lang === 'ar'} scrollable={arMinWidth > frameWidth} label={ariaLabel}>

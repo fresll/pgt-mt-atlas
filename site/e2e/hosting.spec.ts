@@ -1,4 +1,5 @@
 import { expect, test, type Page } from './fixtures'
+import { ANY_PLOT } from './sketch'
 
 // Собранный сайт в условиях реального размещения (раунд 1 рецензии):
 // фото, SVG и все четыре графика при прямом входе, без завершающего слеша, после перезагрузки,
@@ -8,7 +9,7 @@ const HOSTS = {
   'GitHub Pages /pgt-mt-atlas/': 'http://localhost:4174/pgt-mt-atlas/',
   'other hosting path /': 'http://localhost:4175/',
 }
-const CHARTS: Record<string, number> = { 'science/heteroplasmy-landscape/': 1, 'science/embryo-concordance/': 3, 'science/embryo-to-offspring/': 2, 'science/pgt-mt-pgt-a-model/': 3 }
+const CHARTS: Record<string, number> = { 'science/heteroplasmy-landscape/': 1, 'science/embryo-concordance/': 2, 'science/embryo-to-offspring/': 1, 'science/pgt-mt-pgt-a-model/': 3 }
 
 function watch(page: Page) {
   const problems: string[] = []
@@ -47,7 +48,7 @@ for (const [host, root] of Object.entries(HOSTS)) {
       await expectPhoto(page, 'img.portrait')
       for (const [p, n] of Object.entries(CHARTS)) {
         await open(p)
-        await expect(page.locator('.chart-frame .js-plotly-plot'), p).toHaveCount(n, { timeout: 20_000 })
+        await expect(page.locator(`.chart-frame ${ANY_PLOT}`), p).toHaveCount(n, { timeout: 20_000 })
         await expect(page.locator('.chart-placeholder')).toHaveCount(0)
         await expectIllustration(page)
       }
@@ -118,27 +119,31 @@ test('user path: home → specialists → chart → old English link → reload 
   await page.goto(`${root}ru/`)
   await page.locator('nav.primary').getByRole('link', { name: 'Данные для специалистов' }).click()
   await page.locator('nav.side a[href$="heteroplasmy-landscape/"]').click()
-  await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(1, { timeout: 20_000 })
+  await expect(page.locator(`.chart-frame ${ANY_PLOT}`)).toHaveCount(1, { timeout: 20_000 })
   // взаимодействие: режим исследования и пользовательская граница пересчитывают график
   await page.locator('.controls .seg button', { hasText: 'Исследовать' }).click()
   await page.locator('.controls input[type=number]').fill('25')
   await expect(page.locator('.chart-frame')).toContainText('25')
   await page.evaluate(() => history.replaceState(null, '', `${location.pathname}#content`))
   await page.locator('nav.side a[href$="embryo-concordance/"]').click()
-  await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(3, { timeout: 20_000 })
+  await expect(page.locator(`.chart-frame ${ANY_PLOT}`)).toHaveCount(2, { timeout: 20_000 })
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed') // рисунок виден до гидратации, поэтому ждём её явно
   // прежняя английская ссылка открывает тот же раздел на русском и сохраняет query и hash
   await page.goto(`${root}en/science/embryo-concordance/?from=en#content`)
   await expect(page).toHaveURL(`${root}ru/science/embryo-concordance/?from=en#content`)
   await expect(page.locator('h1')).toHaveText('Разные части одного эмбриона')
-  await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(3, { timeout: 20_000 })
+  await expect(page.locator(`.chart-frame ${ANY_PLOT}`)).toHaveCount(2, { timeout: 20_000 })
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.reload()
-  await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(3, { timeout: 20_000 })
+  await expect(page.locator(`.chart-frame ${ANY_PLOT}`)).toHaveCount(2, { timeout: 20_000 })
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.goBack()
   await expect(page).toHaveURL(/\/ru\/science\/embryo-concordance\/$/)
-  await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(3, { timeout: 20_000 })
+  await expect(page.locator(`.chart-frame ${ANY_PLOT}`)).toHaveCount(2, { timeout: 20_000 })
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.goBack()
   await expect(page).toHaveURL(/\/ru\/science\/heteroplasmy-landscape\//)
-  await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(1, { timeout: 20_000 })
+  await expect(page.locator(`.chart-frame ${ANY_PLOT}`)).toHaveCount(1, { timeout: 20_000 })
   // страница куратора — из подвала; адрес для связи — на странице «Поделиться данными»
   await page.locator('footer.site a[href$="ilya-mazunin/"]').click()
   await expectPhoto(page, 'img.portrait')
@@ -171,7 +176,7 @@ test('pages fit phone and wide screens with visible illustrations, portrait and 
     await page.setViewportSize({ width, height: 900 })
     for (const p of ['ru/', 'ru/ilya-mazunin/', 'ru/science/heteroplasmy-landscape/', 'ru/science/pgt-mt-pgt-a-model/']) {
       await page.goto(`http://localhost:4174/pgt-mt-atlas/${p}`)
-      if (p.includes('science')) await expect(page.locator('.chart-frame .js-plotly-plot').first()).toBeVisible({ timeout: 20_000 })
+      if (p.includes('science')) await expect(page.locator(`.chart-frame ${ANY_PLOT}`).first()).toBeVisible({ timeout: 20_000 })
       else if (p.includes('ilya')) await expectPhoto(page, 'img.portrait')
       else await expectIllustration(page)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

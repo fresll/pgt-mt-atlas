@@ -58,6 +58,30 @@ describe('launch remains an explicit build choice', () => {
     } finally { rmSync(root, { recursive: true, force: true }) }
   }, 25_000)
 
+  it('adds link previews with absolute addresses to indexed pages only', () => {
+    const root = mkdtempSync(join(tmpdir(), 'atlas-share-'))
+    const script = join(root, 'scripts/postbuild.mjs')
+    const page = join(root, 'dist/es/about/index.html')
+    const html = '<html><head><title data-rh="true">Acerca — Atlas</title><meta data-rh="true" name="description" content="Datos &amp; fuentes"></head><body></body></html>'
+    try {
+      mkdirSync(join(root, 'scripts')); mkdirSync(join(root, 'dist/es/about'), { recursive: true }); mkdirSync(join(root, 'dist/share'))
+      writeFileSync(join(root, 'dist/share/es.png'), '')
+      copyFileSync(fileURLToPath(new URL('../../scripts/postbuild.mjs', import.meta.url)), script)
+      const run = (launch: string) => {
+        writeFileSync(page, html)
+        execFileSync(process.execPath, [script], { env: { ...process.env, ATLAS_BASE: '/', ATLAS_SOFT_LAUNCH: '', ATLAS_PUBLIC_LAUNCH: launch, VITE_ATLAS_PRIVATE_PREVIEW: '', ATLAS_CANONICAL_BASE: 'https://atlas.example/preview/' } })
+        return readFileSync(page, 'utf8')
+      }
+      expect(run('')).not.toContain('og:')
+      const out = run('1')
+      expect(out).toContain('<meta property="og:title" content="Acerca — Atlas">')
+      expect(out).toContain('<meta property="og:description" content="Datos &amp; fuentes">')
+      expect(out).toContain('<meta property="og:url" content="https://atlas.example/preview/es/about/">')
+      expect(out).toContain('<meta property="og:image" content="https://atlas.example/preview/share/es.png">')
+      expect(out).toContain('summary_large_image')
+    } finally { rmSync(root, { recursive: true, force: true }) }
+  }, 25_000)
+
   it('indexes both published languages with reciprocal hreflang and excludes closed English', () => {
     const root = mkdtempSync(join(tmpdir(), 'atlas-bilingual-indexing-'))
     const script = join(root, 'scripts/postbuild.mjs')

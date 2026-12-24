@@ -5,7 +5,8 @@
 //  2. Адрес страницы без завершающего слеша (/ru/about) до загрузки ресурсов заменяется на /ru/about/:
 //     иначе серверы без перенаправления (vite preview и др.) отдают чужой HTML и гидратация падает (React #418).
 //  3. 404.html для GitHub Pages: неизвестный путь → выбор языка.
-import { rmSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+//  4. Публичная сборка: название, описание и карточка public/share/{язык}.png для превью ссылок (Open Graph).
+import { existsSync, realpathSync, rmSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -25,6 +26,24 @@ export function relativizeHtml(html, depth, siteBase = base) {
     .replace(/<head>/, `<head>${SLASH_SCRIPT}`)
 }
 
+const LOCALE = { ru: 'ru_RU', en: 'en_GB', es: 'es_ES', 'zh-Hans': 'zh_CN', ar: 'ar_AR' }
+
+/** Метаданные превью ссылки: те же <title> и description, что у страницы; адреса — абсолютные, иначе карточку не покажут. */
+export function shareMeta(html, { lang, url, image }) {
+  const title = /<title[^>]*>([^<]*)<\/title>/.exec(html)?.[1]
+  const description = /<meta[^>]*name="description"[^>]*content="([^"]*)"/.exec(html)?.[1]
+  if (!title || html.includes('property="og:title"')) return ''
+  const safe = (value) => value.replaceAll('"', '&quot;')
+  return [
+    '<meta property="og:type" content="website">',
+    `<meta property="og:title" content="${safe(title)}">`,
+    description ? `<meta property="og:description" content="${description}">` : '',
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:locale" content="${LOCALE[lang]}">`,
+    image ? `<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : '',
+  ].join('')
+}
+
 function* htmlFiles(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name)
@@ -33,7 +52,8 @@ function* htmlFiles(dir) {
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+// realpath: временные папки macOS — ссылки, и сравнение путей как строк не узнавало бы запущенный файл
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
   const softLaunch = process.env.ATLAS_SOFT_LAUNCH === '1'
   const englishEnabled = process.env.VITE_ATLAS_PRIVATE_PREVIEW === '1'
     ? process.env.VITE_ATLAS_ENGLISH_REVIEW === '1'
@@ -66,6 +86,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       const alternates = languages.map(lang => ({ lang, url: new URL(route.replace(/^(?:ru|en|es|zh-Hans|ar)\//, `${lang}/`).replace(/index\.html$/, ''), canonicalBase).href }))
       if (!out.includes('rel="canonical"')) out = out.replace('</head>', `<link rel="canonical" href="${canonical}"></head>`)
       if (!out.includes('rel="alternate"')) out = out.replace('</head>', alternates.map(({ lang, url }) => `<link rel="alternate" hreflang="${lang}" href="${url}">`).join('') + '</head>')
+      const lang = route.split('/')[0]
+      const card = `share/${lang}.png`
+      out = out.replace('</head>', `${shareMeta(out, { lang, url: canonical, image: existsSync(join(dist, card)) ? new URL(card, canonicalBase).href : '' })}</head>`)
       sitemap.push({ canonical, alternates })
     }
     if (route.startsWith('en/') && !englishEnabled) {

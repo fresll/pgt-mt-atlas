@@ -37,6 +37,7 @@ test('all 22 Chinese pages and every data detail: language and disclosure audit'
   for (const path of paths) {
     await page.goto(`zh-Hans/${path}`)
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans')
+    await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
     await page.evaluate(() => document.querySelectorAll('details').forEach(el => { el.open = true }))
     const texts = await page.locator('main').innerText()
     const attr = await page.locator('main').evaluate(node => [...node.querySelectorAll('[title],[aria-label],[alt],[placeholder]')].map(el => ['title','aria-label','alt','placeholder'].map(a => el.getAttribute(a)).filter(Boolean).join(' ')))

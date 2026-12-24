@@ -1,11 +1,9 @@
 import es from '../src/i18n/es'
 import { expect, test, stubCounter } from '../e2e/fixtures'
 import type { Locator } from '@playwright/test'
+import { checkSketches, sketchWords } from './sketch-language'
 
 const PLOTS = [
-  ['heteroplasmy-landscape', 1],
-  ['embryo-concordance', 3],
-  ['embryo-to-offspring', 2],
   ['pgt-mt-pgt-a-model', 3],
 ] as const
 const CAPTURE = { style: 'header.site, .fd-level-switch { visibility: hidden !important; }', animations: 'disabled' as const }
@@ -138,18 +136,22 @@ for (const [slug, count] of PLOTS) {
       await chart.scrollIntoViewIfNeeded()
       expect(JSON.stringify(await surface(chart))).not.toMatch(FOREIGN)
       await chart.screenshot({ ...CAPTURE, path: info.outputPath(`${slug}-${i + 1}-enlarged-200.png`) })
-      if (slug === 'heteroplasmy-landscape') {
-        const scroller = chart.locator('xpath=ancestor::div[contains(concat(" ",normalize-space(@class)," ")," chart-viewport ")][1]')
-        await scroller.evaluate((el) => { el.scrollLeft = el.scrollWidth })
-        expect(await scroller.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
-        await scroller.screenshot({ ...CAPTURE, path: info.outputPath(`${slug}-${i + 1}-enlarged-200-right.png`) })
-      }
     }
     await enlargedContext.close()
     expect(errors).toEqual([])
     await info.attach('chart-labels-and-controls.json', { body: JSON.stringify(observations, null, 2), contentType: 'application/json' })
   })
 }
+
+const clean = (words: string[]) => expect(words.join(' ')).not.toMatch(FOREIGN)
+
+test('Spanish hand-drawn charts: labels, every tooltip, views and sizes', async ({ page }, info) => {
+  test.setTimeout(120_000)
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await checkSketches(page, 'es', clean, (file) => info.outputPath(file))
+  expect(errors).toEqual([])
+})
 
 test('Spanish expanded views preserve translated labels with filters and model parameters', async ({ page }) => {
   await page.goto('es/science/heteroplasmy-landscape/')
@@ -158,15 +160,15 @@ test('Spanish expanded views preserve translated labels with filters and model p
   const threshold = page.getByLabel('Valor de corte personalizado, %')
   await threshold.fill('25')
   await expect(page.locator('.badge.warn').first()).toBeVisible()
-  expect(JSON.stringify(await surface(page.locator('.js-plotly-plot')))).not.toMatch(FOREIGN)
+  clean(await sketchWords(page))
   await page.goto('es/science/embryo-concordance/')
   await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.getByLabel('Mostrar HV2', { exact: true }).uncheck()
-  for (const chart of await page.locator('.js-plotly-plot').all()) expect(JSON.stringify(await surface(chart))).not.toMatch(FOREIGN)
+  clean(await sketchWords(page))
   await page.goto('es/science/embryo-to-offspring/')
   await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.getByLabel('Mostrar el límite superior de C5d').check()
-  for (const chart of await page.locator('.js-plotly-plot').all()) expect(JSON.stringify(await surface(chart))).not.toMatch(FOREIGN)
+  clean(await sketchWords(page))
   await page.goto('es/science/pgt-mt-pgt-a-model/')
   await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   for (const cutoff of ['≤30%', '≤18%', '18% + 30%']) {

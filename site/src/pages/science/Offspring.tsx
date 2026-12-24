@@ -1,28 +1,20 @@
 import { pairedCopy } from '../../i18n/paired'
 import { EvidenceLink, PairSources, ReviewLinks } from '../../components/EvidenceLink'
-import { differenceText, pairCsv, pairDifference, pairPositions } from '../../lib/pairs'
+import { differenceText, pairCsv, pairDifference } from '../../lib/pairs'
 import { ScientificText } from '../../components/ScientificText'
 import { publicationText } from '../../i18n/arabic-text'
 import { scientificText } from '../../i18n/scientificText'
 import { sourceText } from '../../i18n/source-text-en'
 import { useMemo, useState } from 'react'
 import { DataTable } from '../../components/DataTable'
-import { PlotlyChart } from '../../components/PlotlyChart'
+import { BOTH_ND, MaterialIcon, PairsChart } from '../../components/PairsChart'
 import { Detail, ObservedBadge, PubRef } from '../../components/ui'
 import { atlas, label, pubById, type OffspringPair } from '../../data/atlas'
 import { useCountWord, useLang, useT } from '../../i18n'
+import { figureCopy } from '../../i18n/figures'
 import { fmt, plural } from '../../lib/format'
 import { pairValueText } from '../../lib/obs'
-import { axis, baseLayout, useChartTheme, type ChartTheme } from '../../lib/theme'
 import { PageTitle } from '../../components/Layout'
-
-// Форма маркера — категория материала (правило Рисунок_5.py::shape)
-export function materialCat(p: OffspringPair): 0 | 1 | 2 {
-  if (p.phase === 'prenatal') return 0
-  if (p.tissue === 'blood' || p.tissue === 'cord_blood') return 1
-  return 2
-}
-const SYMBOL = ['circle', 'square', 'triangle-up'] as const
 
 // Случаи вне количественного набора (правила включения — лист «Рисунок 5»!A29:A35 исходной таблицы)
 const NOT_INCLUDED = [
@@ -32,10 +24,8 @@ const NOT_INCLUDED = [
   { pub: 'hyslop2025', ru: 'Table 1 содержит значения в тестовом бластомере и крови для 10 детей. Восемь пар одиночных переносов включены; двойной перенос не сопоставляется с отдельным ребёнком.', en: 'Table 1 reports test-blastomere and blood values for 10 children. Eight single-transfer pairs are included; double transfers cannot be linked to individual children.' },
 ]
 
-// Цвет — вариант (не более 3 категориальных цветов на точечном графике; m.3697G>A — нейтральный тон, пространственно отделён)
-function variantColor(v: string, th: ChartTheme) {
-  return ({ 'm.8993T>G': th.s1, 'm.3243A>G': th.s2, 'm.3250T>C': th.s3 } as Record<string, string>)[v] ?? th.ink2
-}
+// Дети, у которых результат в ткани расходится с эмбрионом (правило набора): выделяются на графике
+const DISCORDANT = new Set(atlas.offspring.filter((p) => atlas.stats.fig5.discordant_ids.includes(p.id)).map((p) => p.child))
 
 /** Ребёнок с наибольшим числом сопоставлений на графике (сопоставления одного ребёнка не независимы). */
 function largestChildGroup(): { top: string; k: number } {
@@ -50,124 +40,52 @@ export default function Offspring() {
   const t = useT()
   const word = useCountWord()
   const lang = useLang()
-  const th = useChartTheme()
+  const figure = figureCopy(lang)
   const copy = pairedCopy(lang)
   const exclusion = (p: OffspringPair) => p.id === 'C13' ? copy.c13Reason : p.id === 'C5d' ? copy.c5dReason : sourceText(p.on_plot_raw, lang)
   const [group, setGroup] = useState<string[]>([])
   const [showExcluded, setShowExcluded] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
-  const plotted = atlas.offspring.filter((p) => p.in_figure)
   const excluded = atlas.offspring.filter((p) => !p.in_figure)
-  const catName = [t('offspring.prenatal'), t('offspring.blood'), t('offspring.otherPost')]
-  const hover = (p: OffspringPair) =>
-    `<b>${p.id}</b> · ${t('common.child')} ${p.child}<br>${p.variant} · ${publicationText(pubById[p.pub].short, lang)}<br>` +
-    `${t('common.embryo')}: ${pairValueText(p.emb, p.emb_q, p.emb_raw, lang, t, p.emb_lod)}<br>` +
-    `${label('tissue', p.tissue, lang)}: ${pairValueText(p.value, p.q, p.value_raw, lang, t, p.lod)}` +
-    (p.age ? `<br>${t('common.age')}: ${sourceText(p.age, lang)}` : '')
-  const pick = (e: { points?: { customdata?: unknown }[] }) => {
-    const id = e.points?.[0]?.customdata
-    if (typeof id !== 'string') return
-    const ids = id.split(' ')
+  const drawn = useMemo(() => atlas.offspring.filter((p) => p.in_figure || (showExcluded && p.id === 'C5d')), [showExcluded])
+  const pick = (id: string | null) => {
+    const ids = id === BOTH_ND ? drawn.filter((p) => p.emb_q === 'not_detected' && p.q === 'not_detected').map((p) => p.id) : []
     setGroup(ids.length > 1 ? ids : [])
-    setSelected(ids[0])
+    setSelected(ids[0] ?? id)
   }
-
-  const panelA = useMemo(() => {
-    const pts = [...plotted, ...(showExcluded ? excluded.filter((p) => p.id === 'C5d') : [])]
-    const data = pairPositions(pts).map(({ x, y, xaxis, yaxis, pairs }) => {
-      const p = pairs[0]
-      const ids = pairs.map(r => r.id)
-      const active = selected !== null && ids.includes(selected)
-      const shared = pairs.length > 1
-      const censored = p.q === 'less_than'
-      const text = shared ? `<b>×${pairs.length}</b> · ${copy.group}<br>${ids.map((id, i) => (i === 0 ? '' : i % 4 === 0 ? '<br>' : ', ') + id).join('')}` : hover(p) + (censored ? `<br><i>${t('badge.outsideArticle')}</i>` : '')
-      return {
-        type: 'scatter', mode: shared ? 'markers+text' : 'markers', x: [x], xaxis, y: [y], yaxis,
-        customdata: [ids.join(' ')], text: [shared ? `×${pairs.length}` : ''], textposition: 'middle right',
-        hovertemplate: text + '<extra></extra>',
-        marker: {
-          symbol: shared ? 'diamond-open' : censored ? 'triangle-down-open' : p.q === 'not_detected' ? `${SYMBOL[materialCat(p)]}-open` : SYMBOL[materialCat(p)],
-          size: active ? 13 : shared ? 11 : 8,
-          color: shared ? th.ink : variantColor(p.variant, th),
-          line: { width: active ? 2.5 : 1, color: active ? th.accent : th.surface },
-        },
-      }
-    })
-    const lab = (x: number, y: number, text: string, xanchor = 'left') => ({ x, y, text, xanchor, showarrow: false, font: { size: 12, color: th.ink2 } })
-    return {
-      data,
-      layout: {
-        ...baseLayout(th),
-        shapes: [
-          { type: 'rect', xref: 'paper', yref: 'paper', x0: 0, x1: 1, y0: 0, y1: 0.1, fillcolor: th.grid, opacity: 0.45, line: { width: 0 }, layer: 'below' },
-          { type: 'line', x0: 0, y0: 0, x1: 66, y1: 66, line: { color: th.muted, dash: 'dash', width: 1 }, layer: 'below' },
-          { type: 'line', x0: 12, x1: 12, y0: 0, y1: 52, line: { color: variantColor('m.3243A>G', th), width: 1.4 }, opacity: 0.7, layer: 'below' },
-        ],
-        annotations: [
-          lab(13.6, 52, 'C5g'), lab(9.4, 47, 'C5e', 'right'), lab(14.4, 45.2, 'C5f'), lab(13.6, 42, 'C5h'),
-          lab(10.3, 15, 'C5a', 'right'), lab(2.5, 7.4, 'C2', 'center'), lab(4, 1.5, 'C14a'),
-          lab(55.5, 50.3, 'C12a'), lab(55.5, 46.6, 'C12b'), { x: 0.055, xref: 'paper', y: 0.14, yref: 'paper', text: 'ND', showarrow: false },
-          { x: 0.95, xref: 'paper', y: 0.05, yref: 'paper', yanchor: 'middle', text: t('offspring.ndBand'), showarrow: false },
-          ...(showExcluded ? [lab(13.6, 10, 'C5d (<10%)')] : []),
-        ],
-        xaxis: axis(th, { domain: [0.22, 1], range: [0, 66], tickvals: [0, 10, 20, 30, 40, 50, 60], title: { text: t('offspring.xA') }, zeroline: false }),
-        xaxis2: { domain: [0, 0.15], anchor: 'y2', range: [0, 1], showticklabels: false, showgrid: false, zeroline: false, fixedrange: true },
-        yaxis2: { domain: [0, 0.1], anchor: 'x2', range: [0, 1], showticklabels: false, showgrid: false, zeroline: false, fixedrange: true },
-        yaxis: axis(th, { domain: [0.18, 1], range: [-1, 66], title: { text: t('offspring.yA') }, zeroline: false }),
-      },
-    }
-  }, [plotted, excluded, showExcluded, selected, th, lang])
-
-  const panelB = useMemo(() => {
-    const data: Record<string, unknown>[] = []
-    const ann: Record<string, unknown>[] = []
-    const rank = ['C12', 'C1', 'C14', 'C2', 'C3', 'C6', 'C9', 'C5']
-    ;[0, 1, 2].forEach((g) => {
-      const rows = plotted.filter((p) => materialCat(p) === g).sort((a, b) => rank.indexOf(a.child) - rank.indexOf(b.child) || a.id.localeCompare(b.id))
-      const placed: { x: number; y: number }[] = []
-      const bothND = rows.filter(p => p.q === 'not_detected' && p.emb_q === 'not_detected').length
-      for (const p of rows) {
-        if (p.q === 'not_detected' && p.emb_q === 'not_detected') continue
-        const d = pairDifference(p).value
-        if (d === null) continue
-        let x = g
-        for (let j = 0; j < 30; j++) {
-          x = g + (j === 0 ? 0 : (j % 2 ? 1 : -1) * Math.ceil(j / 2) * 0.1)
-          if (!placed.some((q) => Math.abs(q.x - x) < 0.095 && Math.abs(q.y - d) < 1.6)) break
-        }
-        placed.push({ x, y: d })
-        if (p.q === 'not_detected' || p.emb_q === 'not_detected') {
-          const lower = p.q === 'not_detected'
-          ann.push({ x, y: d + (lower ? 3 : -3), ax: x, ay: d, xref: 'x', yref: 'y', axref: 'x', ayref: 'y', showarrow: true, arrowhead: 2, arrowcolor: variantColor(p.variant, th), text: '' })
-        }
-        data.push({
-          type: 'scatter', mode: 'markers', x: [x], y: [d], customdata: [p.id], text: [`${hover(p)}<br>${differenceText(p, lang, '', true)} ${t('common.pp')}`],
-          hovertemplate: '%{text}<extra></extra>',
-          marker: { symbol: p.q === 'not_detected' || p.emb_q === 'not_detected' ? `${SYMBOL[g]}-open` : SYMBOL[g], size: p.id === selected ? 14 : 10, color: variantColor(p.variant, th), line: { width: p.id === selected ? 2.5 : 1, color: p.id === selected ? th.accent : th.surface } },
-        })
-      }
-      ann.push({ x: g, y: -15, text: `n = ${rows.length}${bothND ? `<br>${t('offspring.bothND', { n: bothND })}` : ''}`, showarrow: false, font: { size: 12, color: th.muted } })
-    })
-    return {
-      data,
-      layout: {
-        ...baseLayout(th),
-        shapes: [
-          { type: 'rect', x0: -0.6, x1: 2.6, y0: -5, y1: 5, fillcolor: th.grid, opacity: 0.45, line: { width: 0 }, layer: 'below' },
-          { type: 'line', x0: -0.6, x1: 2.6, y0: 0, y1: 0, line: { color: th.muted, dash: 'dash', width: 1 }, layer: 'below' },
-        ],
-        annotations: ann,
-        xaxis: axis(th, { range: [-0.6, 2.6], tickvals: [0, 1, 2], ticktext: catName.map((c) => c.replace(' / ', ' /<br>').replace(/ (материал|ткани|tissues|material)$/, '<br>$1')), tickangle: 0, showgrid: false, fixedrange: true }),
-        margin: { l: 64, r: 16, t: 24, b: 70 },
-        yaxis: axis(th, { range: [-20, 44], title: { text: t('offspring.yB') }, zeroline: false }),
-      },
-    }
-  }, [plotted, selected, th, lang])
 
   const sel = selected ? atlas.offspring.find((p) => p.id === selected) : null
   const s = atlas.stats.fig5
-  const variants = [...new Set(plotted.map(p => p.variant))]
-  const swatch: Record<string, string> = { 'm.8993T>G': 'var(--s1)', 'm.3243A>G': 'var(--s2)', 'm.3250T>C': 'var(--s3)', 'm.3697G>A': 'var(--ink-2)' }
+
+  const pairPicker = group.length > 1 && <div className="controls" data-testid="shared-pairs">
+      <span>{copy.group}</span>
+      {group.map(id => <button key={id} type="button" className="ghost" aria-pressed={id === selected} onClick={() => setSelected(id)}>{id}</button>)}
+  </div>
+  const pairCard = sel && (
+    <Detail
+      title={`${sel.id} · ${t('common.child')} ${sel.child}`}
+      onClose={() => { setSelected(null); setGroup([]) }}
+      rows={[
+        [t('common.variant'), sel.variant],
+        [t('common.source'), <PubRef id={sel.pub} showStatus />],
+        [t('common.embryo'), pairValueText(sel.emb, sel.emb_q, sel.emb_raw, lang, t, sel.emb_lod)],
+        [t('data.locator'), sel.reviews.length ? <ReviewLinks reviews={sel.reviews} /> : <EvidenceLink pub={sel.embryo_publication} locator={sel.embryo_locator} />],
+        [t('common.phase'), label('phase', sel.phase, lang)],
+        [t('common.tissue'), sel.components_pct ? label('tissue', sel.tissue, lang) : sourceText(sel.tissue_raw, lang)],
+        [t('common.value'), pairValueText(sel.value, sel.q, sel.value_raw, lang, t, sel.lod)],
+        [t('data.locator'), sel.reviews.length ? <ReviewLinks reviews={sel.reviews} /> : <EvidenceLink pub={sel.pub} locator={sel.outcome_locator} />],
+        [copy.mean, sel.components_pct?.map(v => fmt(v, lang)).join(' · ')],
+        [t('common.delta'), sel.in_figure ? <bdi dir="ltr">{differenceText(sel, lang, t('offspring.bothNDPair'))}</bdi> : null],
+        [t('common.age'), sourceText(sel.age ?? '', lang)],
+        [t('common.method'), sourceText(sel.method ?? '', lang)],
+        [t('common.note'), copy.notes[sel.id] ?? copy.notes[sel.child]],
+        [t('common.provenance'), sel.linkage === 'double_transfer_concordant_category' ? copy.noIdentity : null],
+        [t('data.embryoSample'), sel.emb_sample === 'single_blastomere' ? t('data.day3Blastomere') : '—'],
+        [t('interfaceCopy.Offspring.referenceView'), sel.in_figure ? (t('interfaceCopy.Offspring.yes')) : `${t('interfaceCopy.Offspring.no')} · ${exclusion(sel)}`],
+        [t('common.provenance'), t('common.sheetRow', { sheet: sourceText(sel.src.sheet, lang), row: sel.src.row })],
+      ]}
+    />
+  )
 
   return (
     <article>
@@ -191,56 +109,19 @@ export default function Offspring() {
         </label>
         {showExcluded && <span className="badge warn">{t('badge.outsideArticle')}</span>}
       </div>
-      <div className="legend-row">
-        <span>{t('offspring.colorByVariant')}</span>
-        {variants.map((v) => (
-          <span key={v}><span className="sw" style={{ background: swatch[v] ?? 'var(--ink-2)' }} />{v}</span>
-        ))}
-        <span>◇ ×n · {copy.group}</span>
-        <span>● {t('offspring.prenatal')}</span>
-        <span>■ {t('offspring.blood')}</span>
-        <span>▲ {t('offspring.otherPost')}</span>
-        <span>- - {t('offspring.identity')}</span>
-      </div>
-      <div className="grid-2">
-        <div><h3>{t('interfaceCopy.Offspring.panelA')}</h3><PlotlyChart arMinWidth={930} minWidth={720} ariaLabel={t('offspring.subtitle')} height={460} data={panelA.data as never} layout={panelA.layout as never} onClick={pick} /></div>
-        <div><h3>{t('interfaceCopy.Offspring.panelB')}</h3><PlotlyChart arMinWidth={1050} minWidth={520} ariaLabel={t('offspring.yB')} height={460} data={panelB.data as never} layout={panelB.layout as never} onClick={pick} /></div>
-      </div>
-      <p className="small muted">{t('common.clickHint')} {t('offspring.lowSpread')} {t('offspring.deltaBound')}</p>
+      <ul className="sign-legend">
+        <li><MaterialIcon cat={0} /><span>{t('offspring.prenatal')}</span></li>
+        <li><MaterialIcon cat={1} /><span>{t('offspring.blood')}</span></li>
+        <li><MaterialIcon cat={2} /><span>{t('offspring.otherPost')}</span></li>
+      </ul>
+      <PairsChart pairs={drawn} highlight={DISCORDANT} selected={selected} onSelect={pick} ariaLabel={t('offspring.subtitle')} fileName="pgt-mt-atlas_embryo-to-offspring" />
+      <p className="small muted">{t('common.clickHint')} {figure.keys} {figure.children} {t('offspring.lowSpread')} {t('offspring.deltaBound')}</p>
+      {pairPicker}
+      {pairCard}
       <p className="small"><strong>{t('offspring.dependency', { pairs: s.n_pairs, children: s.n_children, ...topChild })}</strong>{' '}
         {t('interfaceCopy.Offspring.comparisonSummary', { v0: s.n_low_embryo, v1: s.n_concordant_low, v2: s.discordant_ids.join(', '), comparisons: word(s.n_low_embryo, 'comparison') })}{' '}{t('offspring.childSummary', { low: s.n_low_children, all: s.n_children, concordant: s.n_concordant_children })}
       </p>
       <p className="small"><ScientificText text={copy.low} /></p>
-      {group.length > 1 && <div className="controls" data-testid="shared-pairs">
-        <span>{copy.group}</span>
-        {group.map(id => <button key={id} type="button" className="ghost" aria-pressed={id === selected} onClick={() => setSelected(id)}>{id}</button>)}
-      </div>}
-      {sel && (
-        <Detail
-          title={`${sel.id} · ${t('common.child')} ${sel.child}`}
-          onClose={() => { setSelected(null); setGroup([]) }}
-          rows={[
-            [t('common.variant'), sel.variant],
-            [t('common.source'), <PubRef id={sel.pub} showStatus />],
-            [t('common.embryo'), pairValueText(sel.emb, sel.emb_q, sel.emb_raw, lang, t, sel.emb_lod)],
-            [t('data.locator'), sel.reviews.length ? <ReviewLinks reviews={sel.reviews} /> : <EvidenceLink pub={sel.embryo_publication} locator={sel.embryo_locator} />],
-            [t('common.phase'), label('phase', sel.phase, lang)],
-            [t('common.tissue'), sel.components_pct ? label('tissue', sel.tissue, lang) : sourceText(sel.tissue_raw, lang)],
-            [t('common.value'), pairValueText(sel.value, sel.q, sel.value_raw, lang, t, sel.lod)],
-            [t('data.locator'), sel.reviews.length ? <ReviewLinks reviews={sel.reviews} /> : <EvidenceLink pub={sel.pub} locator={sel.outcome_locator} />],
-            [copy.mean, sel.components_pct?.map(v => fmt(v, lang)).join(' · ')],
-            [t('common.delta'), sel.in_figure ? <bdi dir="ltr">{differenceText(sel, lang, t('offspring.bothNDPair'))}</bdi> : null],
-            [t('common.age'), sourceText(sel.age ?? '', lang)],
-            [t('common.method'), sourceText(sel.method ?? '', lang)],
-            [t('common.note'), copy.notes[sel.id] ?? copy.notes[sel.child]],
-            [t('common.provenance'), sel.linkage === 'double_transfer_concordant_category' ? copy.noIdentity : null],
-            [t('data.embryoSample'), sel.emb_sample === 'single_blastomere' ? t('data.day3Blastomere') : '—'],
-            [t('interfaceCopy.Offspring.referenceView'), sel.in_figure ? (t('interfaceCopy.Offspring.yes')) : `${t('interfaceCopy.Offspring.no')} · ${exclusion(sel)}`],
-            [t('common.provenance'), t('common.sheetRow', { sheet: sourceText(sel.src.sheet, lang), row: sel.src.row })],
-          ]}
-        />
-      )}
-
       <h2>{copy.excluded}</h2>
       <ul className="small prose">
         {excluded.map((p) => (

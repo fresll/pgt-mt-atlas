@@ -1,4 +1,5 @@
 import { expect, stubCounter, test } from '../e2e/fixtures'
+import { ANY_PLOT } from '../e2e/sketch'
 
 const ROOTS = ['http://localhost:4174/pgt-mt-atlas/', 'http://localhost:4175/']
 const PAGES = ['', 'patients/', 'about/', 'ilya-mazunin/', 'contribute/', 'science/', 'science/data/',
@@ -74,12 +75,12 @@ for (const root of ROOTS) {
   })
 }
 
-for (const [path, count] of Object.entries({ 'heteroplasmy-landscape': 1, 'embryo-concordance': 3, 'embryo-to-offspring': 2, 'pgt-mt-pgt-a-model': 3 })) {
+for (const [path, count] of Object.entries({ 'heteroplasmy-landscape': 1, 'embryo-concordance': 2, 'embryo-to-offspring': 1, 'pgt-mt-pgt-a-model': 3 })) {
   test(`English ${path}: interactive charts load after language switching`, async ({ page }) => {
     await page.goto(`${ROOTS[0]}ru/science/${path}/`)
     await page.locator('header .language-switch a[lang=en]').click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-    await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(count, { timeout: 30_000 })
+    await expect(page.locator(`.chart-frame ${ANY_PLOT}`)).toHaveCount(count, { timeout: 30_000 })
     await expect(page.locator('.chart-placeholder')).toHaveCount(0)
   })
 }

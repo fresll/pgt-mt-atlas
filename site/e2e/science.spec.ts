@@ -1,26 +1,9 @@
 import { expect, test, type Page } from './fixtures'
+import { markCentre } from './sketch'
 
-// Научная сверка раунда 1: группы ×n (B3), корректировки по ESM 2 (A3), версии и ID (B2),
+// Научная сверка раунда 1: совпадающие значения (B3), корректировки по ESM 2 (A3), версии и ID (B2),
 // модель (A4), ориентиры (A5), роли источников и основания классификации (раздел 7).
 // Английская версия закрыта (64f6686): проверяются русские страницы.
-
-/** Имитирует щелчок Plotly по точке с данной customdata (точки ×n несут ID всех наблюдений группы). */
-async function clickPoint(page: Page, pick: 'group' | 'single') {
-  return page.evaluate((mode) => {
-    const gd = document.querySelector('.chart-frame .js-plotly-plot') as unknown as {
-      data: { customdata?: string[] }[]
-      emit: (ev: string, d: unknown) => void
-    }
-    for (const tr of gd.data) {
-      const cd = (tr.customdata ?? []).find((c) => (mode === 'group' ? c.includes(' ') : !c.includes(' ')))
-      if (cd) {
-        gd.emit('plotly_click', { points: [{ customdata: cd }] })
-        return cd.split(' ')
-      }
-    }
-    return []
-  }, pick)
-}
 
 /** Простой разбор CSV из раздела «Таблица значений» (поля без переводов строк). */
 function parseCsv(text: string): Record<string, string>[] {
@@ -52,36 +35,25 @@ async function csvFromDataPage(page: Page, name: string) {
   return parseCsv(await res.text())
 }
 
-test('×n point opens every observation of the group; table and filters stay consistent (B3)', async ({ page }) => {
+// Совпадающие значения больше не сливаются в одну точку ×n: у каждого наблюдения свой знак.
+test('identical values stay separate: every observation of the largest tie can be opened (B3)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('ru/science/heteroplasmy-landscape/')
-  await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(1, { timeout: 20_000 })
-  const ids = await clickPoint(page, 'group')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
+  const ids = await page.locator('.embryo:has(.sg.nd)').evaluateAll((marks) => marks.map((m) => (m as SVGGElement).dataset.id!).filter((id) => id.startsWith('HL-spath2021')))
   expect(ids.length).toBeGreaterThanOrEqual(6)
-  const panel = page.locator('.obs-group')
-  await expect(panel).toHaveAttribute('data-group-size', String(ids.length))
-  await expect(panel.locator('.obs-group-list li')).toHaveCount(ids.length)
-  // каждое наблюдение группы доступно для выбора
   for (const id of [ids[0], ids[ids.length - 1]]) {
-    await panel.getByRole('button', { name: id }).click()
+    const at = await markCentre(page, id)
+    await page.mouse.click(at.x, at.y)
     await expect(page.locator('.detail').filter({ hasText: id }).locator('dl')).toContainText('Прежний ID')
   }
-  // таблица показывает ровно эту группу
-  await expect(page.locator('table.data tbody tr')).toHaveCount(ids.length)
-  await panel.getByRole('button', { name: 'Показать все наблюдения' }).click()
-  await expect(page.locator('.obs-group')).toHaveCount(0)
-  // смена фильтра (объединение ×n) сбрасывает группу
-  await clickPoint(page, 'group')
-  await expect(page.locator('.obs-group')).toHaveCount(1)
-  await page.getByLabel('Объединять ≥6 совпадающих значений (×n)').uncheck()
-  await expect(page.locator('.obs-group')).toHaveCount(0)
-  // одиночная точка по-прежнему открывает одну карточку
-  const single = await clickPoint(page, 'single')
-  await expect(page.locator('.detail')).toContainText(single[0])
+  await expect(page.locator('details.table-details tbody tr')).toHaveCount(187)
 })
 
 // Основные значения и пояснение к исходным пробам сверяются независимо.
 test('Tofilo 2026 corrections follow ESM 2 and keep the source value (A3)', async ({ page }) => {
   await page.goto('ru/science/embryo-concordance/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   // зависимые статистики пересчитаны из исправленного набора (по исходной таблице было бы 2,1 п.п.)
   await expect(page.locator('article')).toContainText('Медиана размаха: 2,2 п. п. (21 бластоциста с патогенным вариантом)')
   await page.locator('summary', { hasText: 'Таблица данных' }).click()

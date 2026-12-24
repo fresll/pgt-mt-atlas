@@ -1,4 +1,5 @@
 import { expect, test, type Page } from './fixtures'
+import { ANY_PLOT } from './sketch'
 
 // Английская версия закрыта (64f6686): все страницы проверяются на русском; для прежних английских адресов —
 // перенаправление на тот же русский раздел с сохранением query и hash.
@@ -6,7 +7,7 @@ import { expect, test, type Page } from './fixtures'
 // Основы ПГТ-мт: оглавление, шесть глав и библиография
 const FUNDAMENTALS = ['fundamentals/', 'fundamentals/mtdna-and-maternal-inheritance/', 'fundamentals/heteroplasmy-and-threshold-effects/', 'fundamentals/mitochondrial-genetic-bottleneck/', 'fundamentals/embryo-development-and-biopsy/', 'fundamentals/how-pgt-mt-works/', 'fundamentals/interpretation-and-limitations/', 'fundamentals/references/']
 const PAGES = ['', 'science/', 'science/data/', 'science/heteroplasmy-landscape/', 'science/embryo-concordance/', 'science/embryo-to-offspring/', 'science/pgt-mt-pgt-a-model/', 'science/cases/', 'science/sources/', 'science/methods/', 'patients/', 'contribute/', 'about/', 'ilya-mazunin/', ...FUNDAMENTALS]
-const CHARTS: Record<string, number> = { 'science/heteroplasmy-landscape/': 1, 'science/embryo-concordance/': 3, 'science/embryo-to-offspring/': 2, 'science/pgt-mt-pgt-a-model/': 3 }
+const CHARTS: Record<string, number> = { 'science/heteroplasmy-landscape/': 1, 'science/embryo-concordance/': 2, 'science/embryo-to-offspring/': 1, 'science/pgt-mt-pgt-a-model/': 3 }
 
 function collectErrors(page: Page) {
   const errors: string[] = []
@@ -21,7 +22,7 @@ for (const p of PAGES) {
     await page.goto(`ru/${p}`)
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru')
     await expect(page.locator('h1').first()).toBeVisible()
-    if (CHARTS[p]) await expect(page.locator('.chart-frame .js-plotly-plot')).toHaveCount(CHARTS[p], { timeout: 20_000 })
+    if (CHARTS[p]) await expect(page.locator(`.chart-frame ${ANY_PLOT}`)).toHaveCount(CHARTS[p], { timeout: 20_000 })
     expect(errors).toEqual([])
   })
 }
@@ -50,6 +51,7 @@ test('observed vs model badges are separated', async ({ page }) => {
 test('Tofilo 2026 observations show the confirmed DOI and published status', async ({ page }) => {
   await page.goto('ru/science/data/')
   await expect(page.locator('h1')).toHaveText('Таблица значений')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed') // гидратация завершена, иначе выбор теряется
   // фильтр «Источник» (первый select на странице теперь — скрытый на широком экране выбор раздела)
   await page.locator('.controls label', { hasText: /^Источник/ }).locator('select').selectOption('tofilo2026')
   await expect(page.locator('table.data tbody tr')).toHaveCount(6)
@@ -62,7 +64,7 @@ test('Tofilo 2026 observations show the confirmed DOI and published status', asy
 
 test('heteroplasmy landscape shows reference fractions', async ({ page }) => {
   await page.goto('ru/science/heteroplasmy-landscape/')
-  const svg = page.locator('.chart-frame .main-svg').first()
+  const svg = page.locator('.chart-frame .sk-plot').first()
   await expect(svg).toBeVisible({ timeout: 20_000 })
   const text = (await page.locator('.chart-frame').innerText()).replace(/\s+/g, '')
   // на русской странице — десятичная запятая
@@ -72,6 +74,7 @@ test('heteroplasmy landscape shows reference fractions', async ({ page }) => {
 // Карточка эмбриона показывает исходные значения в отдельном блоке. Сверка опубликована в verification.csv.
 test('embryo concordance: ESM 2 discrepancies are resolved and recorded in verification.csv', async ({ page }) => {
   await page.goto('ru/science/embryo-concordance/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed')
   await page.locator('summary', { hasText: 'Таблица данных' }).click()
   const row = page.locator('table.data tbody tr', { hasText: 'Tofilo_6' })
   await expect(row).not.toContainText('⚠')
@@ -126,6 +129,7 @@ test('curator page keeps the biography and selected publications', async ({ page
 
 test('contribute page: template download, review statuses and a working e-mail contact', async ({ page, request }) => {
   await page.goto('ru/')
+  await expect(page.locator('header.site')).toHaveAttribute('data-menu', 'closed') // до гидратации ссылки ещё относительные
   // «Поделиться данными» перенесено из основного меню в подвал
   await expect(page.locator('nav.primary').getByRole('link', { name: 'Поделиться данными' })).toHaveCount(0)
   await page.locator('footer.site').getByRole('link', { name: 'Исследователям: передать данные' }).click()
