@@ -19,7 +19,6 @@ export function figureCopy(lang: Lang) {
     passport: local('паспорт эмбриона', 'embryo record', 'ficha del embrión', '胚胎档案', 'بطاقة الجنين'),
     openRecord: local('Постоянный адрес записи', 'Permanent link to this record', 'Enlace permanente a este registro', '此记录的固定链接', 'رابط دائم لهذا السجل'),
     showRecord: local('Открыть запись', 'Open the record', 'Abrir el registro', '打开该记录', 'فتح السجل'),
-    diveLabel: local('Бластоциста, клетка трофэктодермы, митохондрия и кольца мтДНК', 'Blastocyst, trophectoderm cell, mitochondrion and mtDNA rings', 'Blastocisto, célula del trofoectodermo, mitocondria y anillos de ADNmt', '囊胚、滋养外胚层细胞、线粒体和环状mtDNA', 'كيسة أريمية وخلية من الأديم الظاهر المغذّي وميتوكوندريا وحلقات mtDNA'),
     tableHint: local('Таблица шире экрана: прокрутите её вбок →', 'The table is wider than the screen: scroll sideways →', 'La tabla es más ancha que la pantalla: desplácela lateralmente →', '表格宽于屏幕，可横向滚动查看 →', 'الجدول أعرض من الشاشة: مرّره أفقيًا ←'),
     savePicture: local('Скачать рисунок (PNG)', 'Download picture (PNG)', 'Descargar imagen (PNG)', '下载图片（PNG）', 'تنزيل الصورة (PNG)'),
     pictureError: local('Не удалось сохранить рисунок.', 'The picture could not be saved.', 'No se pudo guardar la imagen.', '无法保存图片。', 'تعذّر حفظ الصورة.'),
@@ -45,16 +44,6 @@ export function figureCopy(lang: Lang) {
       'El relleno rojo muestra la proporción de ADNmt con la variante. Un círculo discontinuo indica que la variante no se detectó. Cada símbolo remite a su fuente y a la forma en que se obtuvo el valor.',
       '红色填充表示携带变异的mtDNA比例。虚线圆表示未检出变异。每个图标均对应数据来源和取值方式。',
       'تُظهر التعبئة الحمراء نسبة mtDNA الحامل للمتغيّر. وتعني الدائرة المتقطعة أنه لم يُكشف عن المتغيّر. ولكل رمز مصدره والطريقة التي حُدّدت بها قيمته.'),
-    dive: [
-      [local('Эмбрион', 'Embryo', 'Embrión', '胚胎', 'الجنين'),
-        local('Бластоциста на 5–6-й день. Снаружи трофэктодерма, внутри скопление клеток — внутренняя клеточная масса.', 'A blastocyst on day 5–6. The trophectoderm is on the outside; the cluster of cells inside is the inner cell mass.', 'Un blastocisto en el día 5–6. Por fuera, el trofoectodermo; el grupo de células del interior es la masa celular interna.', '第5–6天的囊胚。外层是滋养外胚层，内部的细胞团是内细胞团。', 'كيسة أريمية في اليوم 5–6. في الخارج الأديم الظاهر المغذّي، وفي الداخل تجمّع خلايا هو الكتلة الخلوية الداخلية.')],
-      [local('Клетка', 'Cell', 'Célula', '细胞', 'الخلية'),
-        local('На анализ берут несколько клеток трофэктодермы. В каждой есть ядро и митохондрии.', 'A few trophectoderm cells are taken for testing. Each has a nucleus and mitochondria.', 'Para el análisis se toman unas pocas células del trofoectodermo. Cada una tiene núcleo y mitocondrias.', '取数个滋养外胚层细胞进行检测。每个细胞都有细胞核和线粒体。', 'تؤخذ للتحليل بضع خلايا من الأديم الظاهر المغذّي. لكل منها نواة وميتوكوندريا.')],
-      [local('Митохондрия', 'Mitochondrion', 'Mitocondria', '线粒体', 'الميتوكوندريا'),
-        local('Внутри лежат кольца мтДНК. Во многих клетках их сотни или тысячи.', 'Inside are rings of mtDNA. Many cells contain hundreds or thousands of them.', 'En su interior hay anillos de ADNmt. Muchas células contienen cientos o miles de ellos.', '内部是环状mtDNA。许多细胞含有数百至数千个拷贝。', 'في داخلها حلقات mtDNA. وفي كثير من الخلايا مئات أو آلاف منها.')],
-      [local('Доля красных колец', 'The share of red rings', 'La proporción de anillos rojos', '红色环的比例', 'نسبة الحلقات الحمراء'),
-        local('Красные копии несут патогенный вариант. Их доля среди всех копий и есть уровень гетероплазмии. Дальше её показывает заливка каждого знака.', 'Red copies carry the pathogenic variant. Their share among all copies is the level of heteroplasmy. Below, the fill of each symbol shows it.', 'Las copias rojas llevan la variante patogénica. Su proporción entre todas las copias es el nivel de heteroplasmia. A continuación la muestra el relleno de cada símbolo.', '红色拷贝携带致病性变异。其在全部拷贝中的比例即异质性水平。下方各图标的填充即表示该比例。', 'تحمل النسخ الحمراء المتغيّر الممرض. ونسبتها بين جميع النسخ هي مستوى تغاير البلازمية. وتوضحها أدناه تعبئة كل رمز.')],
-    ] as [string, string][],
     openField: local('Открыть поле с источниками', 'Open the field with sources', 'Abrir el gráfico con las fuentes', '打开带来源的图表', 'فتح الرسم مع المصادر'),
   }
 }

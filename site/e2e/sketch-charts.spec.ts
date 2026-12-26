@@ -131,14 +131,8 @@ test('a chart is saved as a readable PNG', async ({ page }) => {
   await expect(page.locator('.sketch-actions [role=alert]')).toHaveCount(0)
 })
 
-test('home page: the drawing follows the text and the field leads to the record', async ({ page }) => {
+test('home page: the field leads to the record', async ({ page }) => {
   await page.goto('ru/')
-  const stage = page.locator('.sk-dive-stage')
-  await expect(stage.locator('svg')).toBeAttached()
-  for (let i = 0; i < 4; i++) {
-    await page.locator('[data-step]').nth(i).evaluate((el) => { const r = el.getBoundingClientRect(); scrollBy(0, r.top + r.height / 2 - innerHeight / 2) })
-    await expect(stage).toHaveAttribute('data-shot', String(i))
-  }
   await expect(page.locator('.sk-field .embryo')).toHaveCount(187)
   const id = atlas.fig3.find((o) => o.q === 'interval')!.id
   const point = await markCentre(page, id, '.sk-field .sk-plot')

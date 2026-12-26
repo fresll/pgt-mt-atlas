@@ -1,6 +1,5 @@
 import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { Dive } from '../components/Dive'
 import { EmbryoField, SignLegend } from '../components/EmbryoField'
 import { SignIcon } from '../components/EmbryoSign'
 import { HandRule, Illustration } from '../components/Sketch'
@@ -94,8 +93,6 @@ export default function Home() {
           <p>{t('home.sciText')}</p>
         </div>
       </section>
-
-      <Dive />
 
       <section className="sk-section sk-field" aria-labelledby="sk-field">
         <header className="sk-field-head">

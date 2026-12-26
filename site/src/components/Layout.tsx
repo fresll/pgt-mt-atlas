@@ -8,7 +8,7 @@ import { SignSprite } from './EmbryoSign'
 import { Illustration } from './Sketch'
 import { arabicEnabled, chineseEnabled, englishEnabled } from '../lib/languages'
 
-export const ATLAS_UPDATED_ON = '2026-12-24'
+export const ATLAS_UPDATED_ON = '2026-12-26'
 
 type Theme = 'system' | 'light' | 'dark'
 

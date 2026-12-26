@@ -1426,26 +1426,7 @@ table.data.records td.wide { white-space: normal; min-width: 30em; }
 [dir="rtl"] .table-shell.has-more::after { background: linear-gradient(to left, transparent, var(--sk-paper)); }
 .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ——— Главная: погружение и поле ——— */
-.sk-dive { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: start; }
-.sk-dive-steps { list-style: none; margin: 0; padding: 0; }
-.sk-dive-steps li { padding: 0 0 28px; }
-.sk-dive-steps h2 { margin-bottom: 14px; }
-.sk-dive-steps .sk-lead { margin: 0; }
-.sk-dive:not(.is-live) { grid-template-columns: 1fr; }
-.sk-dive:not(.is-live) .sk-dive-stage { display: none; }
-.sk-dive.is-live li { min-height: 68vh; padding: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0.34; transition: opacity 0.5s; }
-.sk-dive.is-live li.is-on { opacity: 1; }
-.sk-dive-stage { position: sticky; top: calc(var(--header-h, 70px) + 2vh); height: calc(94vh - var(--header-h, 70px)); display: flex; align-items: center; }
-.sk-dive-stage .sk-illustration, .sk-dive-stage svg { width: 100%; }
-.sk-dive-stage svg { height: min(74vh, 640px); overflow: hidden; }
-.sk-dive-stage svg path, .sk-dive-stage svg circle { vector-effect: non-scaling-stroke; }
-/* в кадре только то, о чём говорит шаг */
-.sk-dive-stage svg > g { transition: opacity 0.7s; }
-/* последний кадр — внутри митохондрии: поле зрения круглое и мягко гаснет к краям */
-.sk-dive-stage[data-shot="3"] svg { -webkit-mask: radial-gradient(circle closest-side, #000 78%, transparent 100%); mask: radial-gradient(circle closest-side, #000 78%, transparent 100%); }
-.sk-dive-stage[data-shot="0"] [data-magnification], .sk-dive-stage[data-shot="1"] :is(.blastocyst, [data-magnification="mitochondrion"]),
-.sk-dive-stage:is([data-shot="2"], [data-shot="3"]) :is(.blastocyst, [data-magnification="cell"]) { opacity: 0; }
+/* ——— Главная: поле ——— */
 .sk-field { display: block; }
 .sk-field-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 0 clamp(20px, 4.5vw, 96px); }
 .sk-field-head .sk-lead { grid-column: 2; grid-row: 1 / span 2; margin: 0 0 8px; }
@@ -1454,12 +1435,7 @@ table.data.records td.wide { white-space: normal; min-width: 30em; }
 .sk-field-pick { display: flex; align-items: center; gap: 18px; margin: 0; font-size: calc(1rem * var(--text-scale)); }
 .sk-field-pick strong { font-family: var(--font-display); font-size: 1.5em; color: var(--sk-ink); font-variant-numeric: lining-nums; }
 @media (max-width: 860px) {
-  .sk-dive { grid-template-columns: 1fr; gap: 0; }
-  .sk-dive-stage { order: -1; top: var(--header-h, 70px); z-index: 2; height: 37vh; background: var(--sk-paper); border-bottom: 1px solid var(--sk-rule); }
-  .sk-dive-stage svg { height: 35vh; }
-  .sk-dive.is-live li { min-height: 44vh; }
   .sk-field-head { grid-template-columns: 1fr; }
   .sk-field-head .sk-lead { grid-column: 1; grid-row: auto; margin-top: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .sk-dive.is-live li { transition: none; } }
-@media print { .sk-dive.is-live li { min-height: 0; opacity: 1; padding-bottom: 16px; } .sketch-tip { display: none; } }
+@media print { .sketch-tip { display: none; } }
